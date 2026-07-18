@@ -236,11 +236,11 @@ export const defaultSEO: Metadata = {
   applicationName: siteName,
   themeColor: "#2A1C15",
   title: {
-    default: "Genesis Connect | Studio numerique premium",
+    default: "Genesis Connect | Sites premium et experiences 3D",
     template: "%s | Genesis Connect",
   },
   description:
-    "Genesis Connect est un studio numerique premium specialise dans les experiences web immersives, les sites haut de gamme, le developpement web et la performance digitale.",
+    "Studio numerique premium : creation de sites internet haut de gamme et experiences 3D immersives pour marques exigeantes.",
   keywords: [siteName, ...studioKeywords, ...targetCities],
   authors: [{ name: siteName }],
   creator: siteName,
@@ -269,9 +269,9 @@ export const defaultSEO: Metadata = {
     locale: "fr_FR",
     url: siteUrl,
     siteName,
-    title: "Genesis Connect | Studio numerique premium",
+    title: "Genesis Connect | Sites premium et experiences 3D",
     description:
-      "Experiences web immersives, sites haut de gamme, developpement sur mesure et performance digitale.",
+      "Sites internet haut de gamme et experiences 3D immersives pour marques exigeantes.",
     images: [
       {
         url: absoluteUrl("/opengraph-image"),
@@ -283,9 +283,9 @@ export const defaultSEO: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Genesis Connect | Studio numerique premium",
+    title: "Genesis Connect | Sites premium et experiences 3D",
     description:
-      "Studio numerique premium : experiences immersives, web haut de gamme et performance.",
+      "Sites internet haut de gamme et experiences 3D immersives pour marques exigeantes.",
     images: [absoluteUrl("/twitter-image")],
   },
   robots: {
