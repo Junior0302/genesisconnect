@@ -108,6 +108,11 @@ const nextConfig: NextConfig = {
         destination: "/fr",
         permanent: true,
       },
+      {
+        source: "/:locale(fr|en|zh)/cookies",
+        destination: "/:locale/privacy",
+        permanent: true,
+      },
     ];
   },
 };

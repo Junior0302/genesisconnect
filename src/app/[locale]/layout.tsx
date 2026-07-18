@@ -5,7 +5,6 @@ import "../globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CustomCursor from "@/components/ui/CustomCursor";
-import CookieConsent from "@/components/ui/CookieConsent";
 import ContentProtection from "@/components/ui/ContentProtection";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import ScrollControls from "@/components/ui/ScrollControls";
@@ -117,7 +116,6 @@ export default async function LocaleLayout({
               <Navbar />
               <main className="content-offset flex-grow">{children}</main>
               <Footer />
-              <CookieConsent />
             </TransitionProvider>
           </SoundProvider>
         </NextIntlClientProvider>

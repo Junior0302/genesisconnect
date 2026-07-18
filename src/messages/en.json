@@ -280,8 +280,8 @@
       },
       "Cookies": {
         "title": "05. Cookies",
-        "text1": "Browsing the site may cause cookie(s) to be installed on the user's computer. A cookie is a small file which does not allow the identification of the user but records information relating to the navigation of a computer on a site.",
-        "text2": "You have the option to refuse cookies by configuring your web browser."
+        "text1": "This website does not use analytics cookies or advertising trackers.",
+        "text2": "No third-party analytics tools are loaded. Only technical elements required for the site to function may be used by the host."
       }
     }
   },

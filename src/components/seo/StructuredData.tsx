@@ -33,7 +33,6 @@ const pageLabels: Record<SeoLocale, Record<string, string>> = {
     "/help": "Help",
     "/legal": "Mentions legales",
     "/privacy": "Confidentialite",
-    "/cookies": "Cookies",
     "/blog": "Blog",
   },
   en: {
@@ -49,7 +48,6 @@ const pageLabels: Record<SeoLocale, Record<string, string>> = {
     "/help": "Help",
     "/legal": "Legal",
     "/privacy": "Privacy",
-    "/cookies": "Cookies",
     "/blog": "Blog",
   },
   zh: {
@@ -65,7 +63,6 @@ const pageLabels: Record<SeoLocale, Record<string, string>> = {
     "/help": "帮助",
     "/legal": "法律信息",
     "/privacy": "隐私",
-    "/cookies": "Cookies",
     "/blog": "博客",
   },
 };

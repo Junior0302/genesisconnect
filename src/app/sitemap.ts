@@ -17,7 +17,6 @@ const staticRoutes = [
   "/help",
   "/legal",
   "/privacy",
-  "/cookies",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

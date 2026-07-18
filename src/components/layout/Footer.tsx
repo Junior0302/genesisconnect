@@ -39,7 +39,6 @@ export default function Footer() {
                 <TransitionLink href="/services" className="hover:text-[#FAF9F6] transition-colors">{t('services')}</TransitionLink>
                 <TransitionLink href="/help" className="hover:text-[#FAF9F6] transition-colors">{t('help')}</TransitionLink>
                 <TransitionLink href="/privacy" className="hover:text-[#FAF9F6] transition-colors">{t('privacy')}</TransitionLink>
-                <TransitionLink href="/cookies" className="hover:text-[#FAF9F6] transition-colors">{t('cookies')}</TransitionLink>
              </div>
         </div>
 

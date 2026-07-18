@@ -280,8 +280,8 @@
       },
       "Cookies": {
         "title": "05. Cookies",
-        "text1": "La navigation sur le site est susceptible de provoquer l'installation de cookie(s) sur l'ordinateur de l'utilisateur. Un cookie est un fichier de petite taille, qui ne permet pas l'identification de l'utilisateur, mais qui enregistre des informations relatives à la navigation d'un ordinateur sur un site.",
-        "text2": "Vous avez la possibilité de refuser les cookies en configurant votre navigateur web."
+        "text1": "Ce site n'utilise pas de cookies de mesure d'audience ni de traceurs publicitaires.",
+        "text2": "Aucun outil d'analytics tiers n'est chargé. Seuls les éléments techniques nécessaires au fonctionnement du site peuvent être utilisés par l'hébergeur."
       }
     }
   },

@@ -9,30 +9,32 @@ export default async function PrivacyPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const safeLocale: Locale = ["fr", "en", "zh"].includes(locale as Locale) ? (locale as Locale) : "fr";
+  const safeLocale: Locale = ["fr", "en", "zh"].includes(locale as Locale)
+    ? (locale as Locale)
+    : "fr";
 
   const page = {
     fr: {
       eyebrow: "Confidentialité",
       title: "Politique de confidentialité",
       intro:
-        "Genesis Connect respecte la confidentialité. Cette page décrit les principes généraux sur la collecte, l’utilisation et la protection des informations.",
+        "Genesis Connect est une vitrine. Nous ne collectons pas de données personnelles via des formulaires, cookies analytics ou outils de tracking.",
       sections: [
         {
           title: "Données collectées",
-          text: "Nous pouvons collecter des informations transmises volontairement (email de contact) et des données techniques nécessaires au fonctionnement et à la mesure d’audience (selon consentement).",
+          text: "Aucune donnée personnelle n’est collectée automatiquement. Si vous nous écrivez par email, seules les informations que vous choisissez d’envoyer sont reçues.",
+        },
+        {
+          title: "Cookies & mesure d’audience",
+          text: "Ce site n’utilise pas Google Analytics ni cookies de tracking. Aucune bannière de consentement n’est nécessaire.",
         },
         {
           title: "Finalités",
-          text: "Répondre aux demandes, améliorer l’expérience, analyser les performances et sécuriser le site.",
-        },
-        {
-          title: "Conservation",
-          text: "Les données sont conservées uniquement le temps nécessaire aux finalités décrites, puis supprimées ou anonymisées.",
+          text: "Le site sert uniquement à présenter le studio et à permettre une prise de contact par email.",
         },
         {
           title: "Vos droits",
-          text: "Vous pouvez demander l’accès, la rectification ou la suppression de vos données en nous contactant par email.",
+          text: "Pour toute question relative à un email que vous nous avez envoyé, contactez-nous à l’adresse ci-dessous.",
         },
       ],
       contact: "Contacter Genesis Connect",
@@ -41,23 +43,23 @@ export default async function PrivacyPage({
       eyebrow: "Privacy",
       title: "Privacy policy",
       intro:
-        "Genesis Connect respects privacy. This page outlines the general principles about data collection, use and protection.",
+        "Genesis Connect is a showcase site. We do not collect personal data through forms, analytics cookies or tracking tools.",
       sections: [
         {
           title: "Collected data",
-          text: "We may collect information you voluntarily provide (contact email) and technical data required for operation and analytics (depending on consent).",
+          text: "No personal data is collected automatically. If you email us, we only receive the information you choose to send.",
+        },
+        {
+          title: "Cookies & analytics",
+          text: "This site does not use Google Analytics or tracking cookies. No consent banner is required.",
         },
         {
           title: "Purposes",
-          text: "Respond to requests, improve the experience, analyze performance and secure the website.",
-        },
-        {
-          title: "Retention",
-          text: "Data is kept only for as long as needed for the purposes described, then deleted or anonymized.",
+          text: "The site exists only to present the studio and enable contact by email.",
         },
         {
           title: "Your rights",
-          text: "You can request access, correction or deletion of your data by contacting us via email.",
+          text: "For any question about an email you sent us, contact us at the address below.",
         },
       ],
       contact: "Contact Genesis Connect",
@@ -66,60 +68,69 @@ export default async function PrivacyPage({
       eyebrow: "隐私",
       title: "隐私政策",
       intro:
-        "Genesis Connect 尊重隐私。本页说明关于数据收集、使用与保护的基本原则。",
+        "Genesis Connect 是展示型网站。我们不会通过表单、统计 cookie 或追踪工具收集个人数据。",
       sections: [
         {
           title: "收集的数据",
-          text: "我们可能收集你主动提供的信息（联系邮箱）以及网站运行与统计所需的技术数据（取决于同意）。",
+          text: "不会自动收集个人数据。若你通过邮件联系我们，我们只会收到你主动发送的信息。",
+        },
+        {
+          title: "Cookies 与统计",
+          text: "本站不使用 Google Analytics 或追踪 cookie，因此无需同意横幅。",
         },
         {
           title: "用途",
-          text: "用于回复咨询、优化体验、分析性能并保障网站安全。",
-        },
-        {
-          title: "保存期限",
-          text: "数据仅在实现目的所需期限内保存，随后删除或匿名化。",
+          text: "网站仅用于展示工作室，并通过邮件进行联系。",
         },
         {
           title: "你的权利",
-          text: "你可以通过邮件联系我们，申请访问、更正或删除相关数据。",
+          text: "如对你发送的邮件有任何疑问，请通过下方邮箱联系我们。",
         },
       ],
       contact: "联系 Genesis Connect",
     },
-  }[safeLocale];
+  } as const;
+
+  const content = page[safeLocale];
 
   return (
-    <main className="min-h-screen bg-[#2A1C15] px-6 pb-20 pt-36 text-[#FAF9F6] md:px-12">
-      <div className="mx-auto max-w-6xl">
-        <Reveal className="max-w-3xl">
-          <p className="text-xs uppercase tracking-[0.3em] text-[#FAF9F6]/45">{page.eyebrow}</p>
-          <h1 className="mt-6 font-serif text-4xl leading-tight md:text-6xl">{page.title}</h1>
-          <p className="mt-6 max-w-3xl text-base leading-8 text-[#FAF9F6]/70 md:text-lg">{page.intro}</p>
+    <section className="min-h-screen bg-[#2A1C15] px-5 pb-20 pt-28 text-[#FAF9F6] sm:px-6 md:px-12 md:pb-24 md:pt-36">
+      <div className="mx-auto flex max-w-4xl flex-col gap-12">
+        <Reveal>
+          <p className="text-[11px] uppercase tracking-[0.28em] text-[#FAF9F6]/45">
+            {content.eyebrow}
+          </p>
+          <h1 className="mt-5 font-serif text-[2.4rem] leading-[1.02] tracking-[-0.03em] sm:text-5xl md:text-6xl">
+            {content.title}
+          </h1>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#FAF9F6]/70 md:text-lg">
+            {content.intro}
+          </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {page.sections.map((section, index) => (
-            <Reveal
-              key={section.title}
-              delay={index * 80}
-              className="rounded-[32px] border border-[#FAF9F6]/10 bg-[#241710] p-8"
-            >
-              <h2 className="font-serif text-2xl">{section.title}</h2>
-              <p className="mt-5 text-sm leading-7 text-[#FAF9F6]/72 md:text-base">{section.text}</p>
+        <div className="space-y-5">
+          {content.sections.map((section, index) => (
+            <Reveal key={section.title} delay={index * 60}>
+              <div className="rounded-[24px] border border-[#FAF9F6]/10 bg-[#241710]/70 p-6 md:p-8">
+                <h2 className="font-serif text-2xl text-[#FAF9F6]">{section.title}</h2>
+                <p className="mt-3 text-sm leading-relaxed text-[#FAF9F6]/68 md:text-base">
+                  {section.text}
+                </p>
+              </div>
             </Reveal>
           ))}
         </div>
 
-        <Reveal delay={120} className="mt-12">
+        <Reveal>
           <a
             href={`mailto:${businessEmail}`}
-            className="inline-flex items-center rounded-full border border-[#FAF9F6]/20 px-7 py-3 text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/85 transition-colors hover:border-[#FAF9F6]/35 hover:text-[#FAF9F6]"
+            data-allow-copy
+            className="inline-flex items-center rounded-full border border-[#FAF9F6]/25 px-7 py-3 text-[11px] uppercase tracking-[0.2em] text-[#FAF9F6] transition-colors hover:bg-[#FAF9F6] hover:text-[#2A1C15]"
           >
-            {page.contact}
+            {content.contact}
           </a>
         </Reveal>
       </div>
-    </main>
+    </section>
   );
 }
