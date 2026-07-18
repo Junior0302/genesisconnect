@@ -1,0 +1,340 @@
+{
+  "HomePage": {
+    "title": "Accueil",
+    "description": "Bienvenue sur Genesis Connect",
+    "Hero": {
+      "kicker": "Sites web premium · Expériences 3D",
+      "title": "Genesis\nConnect",
+      "subtitle": "Des présences digitales exigeantes, pensées pour durer.",
+      "tagline": "Sites internet premium et expériences 3D immersives.",
+      "description": "Genesis Connect conçoit des sites haut de gamme et des expériences immersives pour les marques et fondateurs qui veulent une image claire, élégante et mémorable.",
+      "cta": "Démarrer un projet",
+      "highlights": {
+        "who": "Studio premium pour marques et structures ambitieuses.",
+        "what": "Sites internet et expériences 3D.",
+        "why": "Clarté, craft et performance sur mobile comme sur desktop."
+      }
+    },
+    "Purpose": {
+      "label": "Expériences numériques axées sur le sens",
+      "title": "Dans un monde numérique saturé de bruit et de répétition, nous croyons en la clarté.",
+      "span1": "En la retenue.",
+      "span2": "En un design intentionnel.",
+      "text": "Chez Genesis Connect, nous créons des expériences numériques où les marques ne sont pas simplement vues — elles sont ressenties, mémorisées et comprises."
+    },
+    "Philosophy": {
+      "label": "Moins de bruit. Plus d'impact.",
+      "title": "Le luxe n'est pas une question d'excès. C'est une question de précision, d'équilibre et d'intention.",
+      "text": "Nous concevons avec retenue, en nous concentrant sur ce qui compte vraiment — la clarté, l'émotion et l'impact."
+    },
+    "WhatWeCraft": {
+      "title": "Ce que nous créons",
+      "text1": "Nous concevons des sites web haut de gamme, des environnements 3D immersifs et des plateformes numériques performantes, bâtis pour la longévité.",
+      "text2": "Notre travail allie design, technologie et narration pour créer des présences numériques qui restent pertinentes, impactantes et intemporelles."
+    },
+    "Immersion": {
+      "label": "L'immersion comme langage",
+      "title": "L'immersion n'est pas un effet.",
+      "span": "C'est un langage.",
+      "text": "À travers l'espace, la profondeur, le mouvement et le silence, nous transformons les interfaces en expériences immersives qui engagent les sens et guident l'attention avec précision."
+    },
+    "Expertise": {
+      "label": "Notre expertise",
+      "items": {
+        "websites": {
+          "title": "Sites Immersifs",
+          "desc": "Sites web haut de gamme conçus comme des expériences numériques immersives, pour captiver et élever les marques premium."
+        },
+        "platforms": {
+          "title": "Plateformes Web & App",
+          "desc": "Plateformes web et applicatives raffinées, construites pour l'utilisabilité, la performance et une interaction fluide."
+        },
+        "performance": {
+          "title": "Performance Digitale & SEO",
+          "desc": "Optimisation stratégique axée sur la structure, la visibilité et la performance numérique à long terme — jamais agressive, toujours intentionnelle."
+        }
+      }
+    },
+    "Clients": {
+      "title": "Avec qui nous travaillons",
+      "text1": "Nous collaborons avec des marques premium, des directeurs créatifs, des fondateurs et des institutions en quête de distinction.",
+      "text2": "Si vous valorisez l'élégance, l'artisanat et la vision à long terme — nous sommes alignés."
+    },
+    "Global": {
+      "label": "Basé en France. Opère dans le monde entier.",
+      "text1": "Ancré dans la culture du design français, Genesis Connect travaille à l'international.",
+      "text2": "Notre perspective est mondiale. Nos standards sont sans compromis."
+    },
+    "SeoSection": {
+      "title": "Sites web premium et expériences 3D",
+      "text": "Genesis Connect accompagne marques et fondateurs dans la création de sites internet haut de gamme et d'expériences 3D immersives.\n\nDesign, narration et technologie sont réunis pour des présences élégantes, performantes et durables."
+    },
+    "Complementary": {
+      "title": "Savoir-faire complémentaire",
+      "items": {
+        "brand": "Identité de marque",
+        "video": "Vidéo & Motion",
+        "assets": "Actifs Visuels",
+        "redesign": "Refonte Digitale"
+      }
+    },
+    "Gallery": {
+      "intro": "Glisser pour explorer\n(Défiler vers le bas)",
+      "section_title": "Travaux Sélectionnés",
+      "main_title": "Façonner des héritages numériques.",
+      "subtitle": "Un pixel à la fois.",
+      "description": "Nous nous associons à des marques visionnaires pour créer des expériences numériques immersives qui défient les attentes et résistent à l'épreuve du temps.",
+      "viewProject": "Voir le projet",
+      "projects": {
+        "p1": {
+          "name": "Blessing Pearl",
+          "type": "Site vitrine premium"
+        },
+        "p2": {
+          "name": "TNS Drink",
+          "type": "Site de marque boisson"
+        },
+        "p3": {
+          "name": "Floral Lemon",
+          "type": "Site immersif editorial"
+        },
+        "p4": {
+          "name": "Motorvalor",
+          "type": "Plateforme automobile premium"
+        },
+        "p5": {
+          "name": "TNS Web Site",
+          "type": "Site web vitrine"
+        }
+      }
+    },
+    "CTA": {
+      "label": "Créons quelque chose de remarquable",
+      "title": "N'attendez pas le futur. Créez-le.",
+      "text": "Chaque projet commence par une conversation.\nTransformons votre idée en une expérience numérique immersive.",
+      "button": "Démarrer un projet"
+    }
+  },
+  "ContactPage": {
+    "Hero": {
+      "eyebrow": "Contact",
+      "title": "Parlons de votre projet.",
+      "lead": "Site internet ou expérience 3D : décrivez votre intention, nous revenons avec un cadrage clair.",
+      "button": "Écrire un email",
+      "mailLabel": "Email",
+      "mailPreview": "hello@genesisconnectstudio.com"
+    },
+    "Steps": {
+      "title": "Comment ça se passe",
+      "items": {
+        "one": {
+          "title": "Vous écrivez",
+          "text": "Un message court sur le projet, le délai et le budget estimé."
+        },
+        "two": {
+          "title": "Nous cadrons",
+          "text": "Nous clarifions l'intention, le périmètre et la faisabilité."
+        },
+        "three": {
+          "title": "On avance",
+          "text": "Si le fit est bon, nous proposons les prochaines étapes."
+        }
+      }
+    },
+    "MailTemplate": {
+      "subject": "Nouveau projet - Genesis Connect",
+      "body": "Bonjour Genesis Connect,\n\nNom :\nEntreprise :\nProjet (site / 3D / les deux) :\nIntention :\nDelais :\nBudget estime :\nNotes :\n\nMerci."
+    },
+    "Services": {
+      "title": "Sujets possibles",
+      "items": {
+        "website": "Site internet premium",
+        "exp3d": "Expérience 3D"
+      }
+    }
+  },
+  "StudioPage": {
+    "Hero": {
+      "eyebrow": "Le studio",
+      "title": "Studio",
+      "lead": "Qui nous sommes, comment nous travaillons, et ce que nous refusons de diluer.",
+      "description": "Genesis Connect est un studio numérique concentré sur deux expertises : les sites internet premium et les expériences 3D immersives.",
+      "ctaWork": "Voir les projets",
+      "ctaServices": "Voir les services"
+    },
+    "About": {
+      "eyebrow": "À propos",
+      "text": "Moins de catalogue. Plus de présence.",
+      "detail": "Nous accompagnons des marques et fondateurs qui veulent une image digitale exigeante — lisible, élégante, mémorable — sans dispersion inutile."
+    },
+    "Pillars": {
+      "title": "Notre manière de travailler",
+      "eyebrow": "Trois exigences",
+      "Item1": {
+        "title": "Intention",
+        "text": "Chaque décision part du message et de l'audience. Si un élément n'ajoute rien à la présence, il sort."
+      },
+      "Item2": {
+        "title": "Craft",
+        "text": "Design, mouvement et développement sont traités avec le même niveau d'exigence, du premier concept à la mise en ligne."
+      },
+      "Item3": {
+        "title": "Durée",
+        "text": "Nous préférons les présences durables aux effets de mode. La performance et la clarté font partie du design."
+      }
+    },
+    "Focus": {
+      "eyebrow": "Focus",
+      "title": "Deux expertises. Rien d'autre.",
+      "Web": {
+        "title": "Sites internet",
+        "text": "Sites vitrines et plateformes premium pensés pour l'image, la clarté et la conversion."
+      },
+      "ThreeD": {
+        "title": "Expériences 3D",
+        "text": "Univers immersifs et narration interactive pour créer une empreinte forte et distinctive."
+      }
+    },
+    "Base": {
+      "eyebrow": "Ancrage",
+      "text": "Basé à Paris. Collaboration à distance et à l'international.",
+      "detail": "29 rue Tronchet, 75008 Paris",
+      "cta": "Nous écrire"
+    }
+  },
+  "WorkPage": {
+    "Hero": {
+      "title": "Travaux\nSélectionnés",
+      "subtitle": "Une collection d'expériences numériques immersives conçues avec précision, émotion et retenue.",
+      "description": "Du e-commerce haut de gamme aux portfolios architecturaux, nous nous associons aux marques pour créer des héritages numériques qui résistent à l'épreuve du temps."
+    },
+    "Projects": {
+      "Project1": {
+        "title": "Blessing Pearl",
+        "category": "Site vitrine premium",
+        "industry": "Marque & identité",
+        "desc": "Un site de marque epure pense pour presenter l'univers, installer la confiance et valoriser l'image avec une execution fluide."
+      },
+      "Project2": {
+        "title": "TNS Drink",
+        "category": "Site de marque boisson",
+        "industry": "Food & beverage",
+        "desc": "Une presence digitale directe et impactante, construite pour mettre en avant l'offre, clarifier le message et faciliter la decouverte."
+      },
+      "Project3": {
+        "title": "Floral Lemon",
+        "category": "Site immersif editorial",
+        "industry": "Lifestyle & marque",
+        "desc": "Une interface editoriale lumineuse qui met l'accent sur le rythme, l'atmosphere visuelle et une presentation elegante du contenu."
+      },
+      "Project4": {
+        "title": "Motorvalor",
+        "category": "Plateforme automobile premium",
+        "industry": "Automobile",
+        "desc": "Une vitrine digitale plus affirmée, orientee performance visuelle, lisibilite de l'offre et perception premium."
+      },
+      "Project5": {
+        "title": "TNS Web Site",
+        "category": "Site web vitrine",
+        "industry": "Entreprise / Services",
+        "desc": "Un site web moderne pensé pour présenter l’activité, renforcer la crédibilité et générer des demandes via une expérience fluide et rapide."
+      },
+      "viewProject": "Voir le Projet",
+      "year": "Année : 2024",
+      "scope": "Portée : Full Stack"
+    },
+    "Approach": {
+      "title": "Notre Approche du Travail",
+      "statement1": "Nous ne créons pas de volume.",
+      "statement2": "Nous curons des expériences.",
+      "text": "Chaque projet est développé avec intention — du concept à l'exécution — assurant cohérence, performance et pertinence durable."
+    }
+  },
+  "LegalPage": {
+    "Hero": {
+      "title": "Mentions Légales",
+      "description": "Mentions légales et conditions d'utilisation du site Genesis Connect."
+    },
+    "Articles": {
+      "Publisher": {
+        "title": "01. Éditeur du Site",
+        "text1": "Le site <strong>Genesis Connect</strong> est édité par :",
+        "text2": "<strong>Genesis Connect Studio</strong> — Siège social : 29 rue Tronchet, 75008 Paris",
+        "text3": "<strong>Directeur de la publication :</strong> Genesis Connect Studio — <strong>Contact :</strong> hello@genesisconnectstudio.com"
+      },
+      "Hosting": {
+        "title": "02. Hébergement",
+        "text1": "Le site est hébergé par :",
+        "text2": "<strong>Vercel Inc.</strong> — 340 S Lemon Ave #4133, Walnut, CA 91789, USA — <link>https://vercel.com</link>"
+      },
+      "IntellectualProperty": {
+        "title": "03. Propriété Intellectuelle",
+        "text1": "L'ensemble du contenu de ce site relève de la législation française et internationale sur le droit d'auteur et la propriété intellectuelle. Tous les droits de reproduction sont réservés, y compris pour les documents téléchargeables et les représentations iconographiques et photographiques.",
+        "text2": "Toute représentation ou reproduction, intégrale ou partielle, faite sans le consentement de l'auteur ou de ses ayants droit ou ayants cause est illicite (Article L 122-4 du Code de la propriété intellectuelle)."
+      },
+      "PersonalData": {
+        "title": "04. Données Personnelles",
+        "text1": "Conformément à la loi « Informatique et Libertés » du 6 janvier 1978 modifiée et au Règlement Général sur la Protection des Données (RGPD), vous disposez d'un droit d'accès, de rectification, de suppression et d'opposition aux données personnelles vous concernant.",
+        "text2": "Pour exercer ce droit, vous pouvez nous contacter par email à : <link>hello@genesisconnectstudio.com</link>",
+        "text3": "Aucune information personnelle de l'utilisateur du site n'est publiée à l'insu de l'utilisateur, échangée, transférée, cédée ou vendue sur un support quelconque à des tiers."
+      },
+      "Cookies": {
+        "title": "05. Cookies",
+        "text1": "La navigation sur le site est susceptible de provoquer l'installation de cookie(s) sur l'ordinateur de l'utilisateur. Un cookie est un fichier de petite taille, qui ne permet pas l'identification de l'utilisateur, mais qui enregistre des informations relatives à la navigation d'un ordinateur sur un site.",
+        "text2": "Vous avez la possibilité de refuser les cookies en configurant votre navigateur web."
+      }
+    }
+  },
+  "TerrainPage": {
+    "title": "Genesis Terrain",
+    "biomes": {
+      "dunes": "Biome : Dunes",
+      "rock": "Biome : Roche"
+    },
+    "completion": "Immersion Terminée"
+  },
+  "Navigation": {
+    "home": "Accueil",
+    "studio": "Studio",
+    "work": "Projets",
+    "services": "Services",
+    "expertise": "Expertise",
+    "contact": "Contact",
+    "projects": "Projets",
+    "help": "Help",
+    "about": "À propos",
+    "blog": "Blog"
+  },
+  "Footer": {
+    "pages": "Pages",
+    "about": "À propos",
+    "services": "Services",
+    "help": "Help",
+    "blog": "Blog",
+    "privacy": "Confidentialité",
+    "cookies": "Cookies",
+    "location": "Localisation",
+    "based_in": "Basé en France. Opère dans le monde entier.",
+    "contact": "Contact",
+    "connect": "Suivez-nous",
+    "legal": "Mentions légales",
+    "copyright": "© Genesis Connect Studio. Tous droits réservés."
+  },
+  "Transition": {
+    "loading": "Préparation de l'expérience.",
+    "intro": "De l'idée à l'impact.",
+    "enter": "Entrer",
+    "narrative": {
+      "home_about": "Découvrez notre studio",
+      "home_work": "Explorez nos projets",
+      "home_vision": "Comprendre notre vision",
+      "home_contact": "Prendre contact",
+      "back_home": "Retour à l'accueil",
+      "default": "Chargement..."
+    }
+  },
+  "Metadata": {
+    "title": "Genesis Connect | De l'idée à l'impact",
+    "description": "Genesis Connect est un studio numérique premium spécialisé dans les expériences web immersives, les sites haut de gamme et la performance numérique."
+  }
+}

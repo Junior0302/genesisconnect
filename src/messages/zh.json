@@ -1,0 +1,340 @@
+{
+  "HomePage": {
+    "title": "首页",
+    "description": "欢迎来到 Genesis Connect",
+    "Hero": {
+      "kicker": "高端网站 · 3D 体验",
+      "title": "Genesis\nConnect",
+      "subtitle": "高要求的数字形象，为长久而设计。",
+      "tagline": "高端网站与沉浸式 3D 体验。",
+      "description": "Genesis Connect 为品牌与创始人打造高端网站与沉浸式体验，追求清晰、优雅与令人难忘的形象。",
+      "cta": "启动项目",
+      "highlights": {
+        "who": "面向高要求品牌的高端工作室。",
+        "what": "网站与 3D 体验。",
+        "why": "在移动端与桌面端保持清晰、工艺与性能。"
+      }
+    },
+    "Purpose": {
+      "label": "目标驱动的数字体验",
+      "title": "在一个充斥着噪音和重复的数字世界中，我们相信清晰。",
+      "span1": "相信克制。",
+      "span2": "相信有意的设计。",
+      "text": "在 Genesis Connect，我们创造的数字体验让品牌不仅仅被看到——它们被感知、被记住、被理解。"
+    },
+    "Philosophy": {
+      "label": "少即是多。",
+      "title": "奢华不在于过剩。而在于精准、平衡和意图。",
+      "text": "我们设计时保持克制，专注于真正重要的事情——清晰、情感和影响力。"
+    },
+    "WhatWeCraft": {
+      "title": "我们的工艺",
+      "text1": "我们设计高端网站、沉浸式3D环境和以性能为导向的数字平台，为长久而建。",
+      "text2": "我们的工作融合了设计、技术和叙事，创造出保持相关性、影响力和永恒的数字存在。"
+    },
+    "Immersion": {
+      "label": "沉浸作为一种语言",
+      "title": "沉浸不是一种效果。",
+      "span": "它是一种语言。",
+      "text": "通过空间、深度、运动和沉默，我们将界面转化为沉浸式体验，调动感官并精确引导注意力。"
+    },
+    "Expertise": {
+      "label": "核心专长",
+      "items": {
+        "websites": {
+          "title": "沉浸式网站",
+          "desc": "打造为沉浸式数字体验的高端网站，旨在吸引和提升高端品牌。"
+        },
+        "platforms": {
+          "title": "Web & App 平台",
+          "desc": "精致的Web和应用程序平台，专为可用性、性能和无缝交互而构建。"
+        },
+        "performance": {
+          "title": "数字性能 & SEO",
+          "desc": "专注于结构、可见性和长期数字性能的战略优化——从不激进，始终有意。"
+        }
+      }
+    },
+    "Clients": {
+      "title": "我们的合作伙伴",
+      "text1": "我们与寻求卓越的高端品牌、创意总监、创始人和机构合作。",
+      "text2": "如果您重视优雅、工艺和长远愿景——我们志同道合。"
+    },
+    "Global": {
+      "label": "总部位于法国。服务全球。",
+      "text1": "扎根于法国设计文化，Genesis Connect 面向国际。",
+      "text2": "我们的视野是全球性的。我们的标准毫不妥协。"
+    },
+    "SeoSection": {
+      "title": "高端网站与 3D 体验",
+      "text": "Genesis Connect 帮助品牌与创始人打造高端网站与沉浸式 3D 体验。\n\n设计、叙事与技术结合，形成优雅、高性能且可长期演进的数字形象。"
+    },
+    "Complementary": {
+      "title": "补充工艺",
+      "items": {
+        "brand": "品牌识别",
+        "video": "视频 & 动态设计",
+        "assets": "视觉资产",
+        "redesign": "数字重塑"
+      }
+    },
+    "Gallery": {
+      "intro": "拖动以探索\n(向下滚动)",
+      "section_title": "精选作品",
+      "main_title": "塑造数字遗产。",
+      "subtitle": "一次一个像素。",
+      "description": "我们与富有远见的品牌合作，创造出超越预期并经受住时间考验的沉浸式数字体验。",
+      "viewProject": "查看项目",
+      "projects": {
+        "p1": {
+          "name": "Blessing Pearl",
+          "type": "高端品牌网站"
+        },
+        "p2": {
+          "name": "TNS Drink",
+          "type": "饮品品牌网站"
+        },
+        "p3": {
+          "name": "Floral Lemon",
+          "type": "沉浸式编辑网站"
+        },
+        "p4": {
+          "name": "Motorvalor",
+          "type": "高端汽车品牌平台"
+        },
+        "p5": {
+          "name": "TNS 网站",
+          "type": "企业官网"
+        }
+      }
+    },
+    "CTA": {
+      "label": "让我们创造非凡",
+      "title": "不要等待未来。创造它。",
+      "text": "每个项目都始于一次对话。\n让我们将您的想法转化为沉浸式数字体验。",
+      "button": "启动项目"
+    }
+  },
+  "ContactPage": {
+    "Hero": {
+      "eyebrow": "联系",
+      "title": "聊聊您的项目。",
+      "lead": "网站或 3D 体验：说明意图，我们会给出清晰框架。",
+      "button": "发送邮件",
+      "mailLabel": "邮箱",
+      "mailPreview": "hello@genesisconnectstudio.com"
+    },
+    "Steps": {
+      "title": "流程",
+      "items": {
+        "one": {
+          "title": "你来写",
+          "text": "简要说明项目、时间与预算。"
+        },
+        "two": {
+          "title": "我们梳理",
+          "text": "明确意图、范围与可行性。"
+        },
+        "three": {
+          "title": "再推进",
+          "text": "合适则提出下一步。"
+        }
+      }
+    },
+    "MailTemplate": {
+      "subject": "新项目 - Genesis Connect",
+      "body": "Hello Genesis Connect,\n\n姓名：\n公司：\n项目（网站 / 3D / 两者）：\n意图：\n时间：\n预算：\n备注：\n\n谢谢。"
+    },
+    "Services": {
+      "title": "可讨论主题",
+      "items": {
+        "website": "高端网站",
+        "exp3d": "3D 体验"
+      }
+    }
+  },
+  "StudioPage": {
+    "Hero": {
+      "eyebrow": "工作室",
+      "title": "Studio",
+      "lead": "我们是谁、如何工作，以及我们拒绝稀释什么。",
+      "description": "Genesis Connect 是一家专注两项能力的数字工作室：高端网站与沉浸式 3D 体验。",
+      "ctaWork": "查看项目",
+      "ctaServices": "查看服务"
+    },
+    "About": {
+      "eyebrow": "关于",
+      "text": "更少目录。更多存在感。",
+      "detail": "我们与希望拥有高要求数字形象的品牌与创始人合作——清晰、优雅、难忘，且不无谓分散。"
+    },
+    "Pillars": {
+      "title": "我们的工作方式",
+      "eyebrow": "三项标准",
+      "Item1": {
+        "title": "意图",
+        "text": "每个决定都从信息与受众出发。不能增强存在感的内容就去掉。"
+      },
+      "Item2": {
+        "title": "工艺",
+        "text": "设计、动效与开发保持同一标准，从概念到上线一以贯之。"
+      },
+      "Item3": {
+        "title": "持久",
+        "text": "我们更看重可长久的存在，而非短暂潮流。性能与清晰也是设计的一部分。"
+      }
+    },
+    "Focus": {
+      "eyebrow": "专注",
+      "title": "两项专长。别无其他。",
+      "Web": {
+        "title": "网站",
+        "text": "面向形象、清晰度与转化的高端官网与品牌站。"
+      },
+      "ThreeD": {
+        "title": "3D 体验",
+        "text": "沉浸世界与互动叙事，留下强烈而独特的印记。"
+      }
+    },
+    "Base": {
+      "eyebrow": "所在",
+      "text": "立足巴黎。支持远程与国际协作。",
+      "detail": "29 rue Tronchet, 75008 Paris",
+      "cta": "联系我们"
+    }
+  },
+  "WorkPage": {
+    "Hero": {
+      "title": "精选\n作品",
+      "subtitle": "一系列以精确、情感和克制打造的沉浸式数字体验。",
+      "description": "从高端电子商务到建筑作品集，我们与品牌合作，创造经得起时间考验的数字遗产。"
+    },
+    "Projects": {
+      "Project1": {
+        "title": "Blessing Pearl",
+        "category": "高端品牌网站",
+        "industry": "品牌与形象",
+        "desc": "一个简洁的品牌网站，用于展示品牌世界观、建立信任，并通过精致体验强化整体形象。"
+      },
+      "Project2": {
+        "title": "TNS Drink",
+        "category": "饮品品牌网站",
+        "industry": "食品与饮品",
+        "desc": "一个直接且有冲击力的数字呈现，用于突出产品、澄清信息并帮助用户快速了解品牌。"
+      },
+      "Project3": {
+        "title": "Floral Lemon",
+        "category": "沉浸式编辑网站",
+        "industry": "生活方式与品牌",
+        "desc": "一个更轻盈的编辑型界面，强调节奏、视觉氛围以及内容呈现的优雅感。"
+      },
+      "Project4": {
+        "title": "Motorvalor",
+        "category": "高端汽车品牌平台",
+        "industry": "汽车",
+        "desc": "一个更有张力的数字展示空间，突出视觉冲击、信息清晰度以及更高级的品牌感知。"
+      },
+      "Project5": {
+        "title": "TNS 网站",
+        "category": "企业官网",
+        "industry": "商业 / 服务",
+        "desc": "一个现代化网站，用于展示业务、增强可信度，并通过流畅快速的体验提升转化。"
+      },
+      "viewProject": "查看项目",
+      "year": "年份：2024",
+      "scope": "范围：全栈"
+    },
+    "Approach": {
+      "title": "我们的工作方法",
+      "statement1": "我们不创造数量。",
+      "statement2": "我们策划体验。",
+      "text": "每个项目都是有意图地开发的 —— 从概念到执行 —— 确保连贯性、性能和持久的相关性。"
+    }
+  },
+  "LegalPage": {
+    "Hero": {
+      "title": "法律信息",
+      "description": "Genesis Connect 网站的法律声明和使用条款。"
+    },
+    "Articles": {
+      "Publisher": {
+        "title": "01. 网站发布者",
+        "text1": "<strong>Genesis Connect</strong> 网站发布者为：",
+        "text2": "<strong>Genesis Connect Studio</strong> — 总部：29 rue Tronchet, 75008 Paris",
+        "text3": "<strong>出版总监：</strong> Genesis Connect Studio — <strong>联系方式：</strong> hello@genesisconnectstudio.com"
+      },
+      "Hosting": {
+        "title": "02. 托管",
+        "text1": "网站托管方：",
+        "text2": "<strong>Vercel Inc.</strong> — 340 S Lemon Ave #4133, Walnut, CA 91789, USA — <link>https://vercel.com</link>"
+      },
+      "IntellectualProperty": {
+        "title": "03. 知识产权",
+        "text1": "本网站的所有内容均受法国和国际版权及知识产权法律的管辖。保留所有复制权，包括可下载文件以及图标和摄影作品。",
+        "text2": "未经作者或其受让人或继承人同意，进行全部或部分陈述或复制均属违法（知识产权法典 L 122-4 条）。"
+      },
+      "PersonalData": {
+        "title": "04. 个人数据",
+        "text1": "根据 1978 年 1 月 6 日修订的《数据保护法》和《通用数据保护条例》(GDPR)，您有权访问、更正、删除和反对有关您的个人数据。",
+        "text2": "要行使此权利，您可以通过电子邮件联系我们：<link>hello@genesisconnectstudio.com</link>",
+        "text3": "网站用户的任何个人信息均不会在用户不知情的情况下发布、交换、转让、让与或出售给第三方。"
+      },
+      "Cookies": {
+        "title": "05. Cookies",
+        "text1": "浏览本网站可能会导致 cookie 安装在用户的计算机上。Cookie 是一个小文件，它不允许识别用户，但记录与计算机在网站上的导航相关的信息。",
+        "text2": "您可以选择通过配置网络浏览器来拒绝 cookie。"
+      }
+    }
+  },
+  "TerrainPage": {
+    "title": "Genesis 地形",
+    "biomes": {
+      "dunes": "生物群落：沙丘",
+      "rock": "生物群落：岩石"
+    },
+    "completion": "沉浸完成"
+  },
+  "Navigation": {
+    "home": "首页",
+    "studio": "Studio",
+    "work": "项目",
+    "services": "服务",
+    "expertise": "专业知识",
+    "contact": "联系我们",
+    "help": "帮助",
+    "projects": "项目",
+    "about": "关于",
+    "blog": "博客"
+  },
+  "Footer": {
+    "pages": "页面",
+    "about": "关于",
+    "services": "服务",
+    "help": "帮助",
+    "blog": "博客",
+    "privacy": "隐私",
+    "cookies": "Cookies",
+    "location": "位置",
+    "based_in": "总部位于法国。服务全球。",
+    "contact": "联系",
+    "connect": "连接",
+    "legal": "法律信息",
+    "copyright": "© Genesis Connect Studio. 保留所有权利。"
+  },
+  "Transition": {
+    "loading": "准备体验中。",
+    "intro": "从创意到影响。",
+    "enter": "进入",
+    "narrative": {
+      "home_about": "发现我们的工作室",
+      "home_work": "探索我们的作品",
+      "home_vision": "了解我们的愿景",
+      "home_contact": "取得联系",
+      "back_home": "返回首页",
+      "default": "加载中..."
+    }
+  },
+  "Metadata": {
+    "title": "Genesis Connect | 从创意到影响",
+    "description": "Genesis Connect 是一家专注于沉浸式网络体验、高端网站和数字性能的顶级数字工作室。"
+  }
+}
