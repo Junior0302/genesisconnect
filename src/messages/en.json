@@ -3,15 +3,16 @@
     "title": "Home",
     "description": "Welcome to Genesis Connect",
     "Hero": {
-      "kicker": "Web, SEO, cybersecurity, cloud",
+      "kicker": "Premium digital studio · Paris",
       "title": "Genesis\nConnect",
-      "subtitle": "Technology serving your image and visibility.",
-      "tagline": "Websites, web development, local SEO, cybersecurity, cloud solutions and premium digital experiences.",
-      "description": "Genesis Connect builds clear, fast and credible digital experiences for companies, founders and organizations.",
+      "headline": "Premium website design and immersive 3D studio in Paris",
+      "subtitle": "High-end websites and immersive 3D experiences for demanding brands.",
+      "tagline": "Premium website creation, custom showcase sites and immersive 3D experiences.",
+      "description": "Genesis Connect designs high-end websites, custom digital platforms and immersive 3D experiences. A Paris studio for brands that want a clear, memorable and lasting presence.",
       "cta": "Start a project",
       "highlights": {
         "who": "A premium studio for companies, brands and ambitious organizations.",
-        "what": "Web, SEO, IT, cybersecurity, cloud and 3D experiences.",
+        "what": "Premium websites, custom web development and immersive 3D experiences.",
         "why": "A clear, high-performance and credible presence on mobile and desktop."
       }
     },
@@ -30,7 +31,8 @@
     "WhatWeCraft": {
       "title": "What we craft",
       "text1": "We design high-end websites, immersive 3D environments, and performance-driven digital platforms built for longevity.",
-      "text2": "Our work blends design, technology, and storytelling to create digital presences that remain relevant, impactful, and timeless."
+      "text2": "Our work blends design, technology, and storytelling to create digital presences that remain relevant, impactful, and timeless.",
+      "text3": "Each project is treated as a unique piece: art direction, immersive development, rhythm, typography and performance. Not a generic template — a demanding digital presence."
     },
     "Immersion": {
       "label": "Immersion as a language",
@@ -66,8 +68,12 @@
       "text2": "Our perspective is global. Our standards are uncompromising."
     },
     "SeoSection": {
-      "title": "IT and digital solutions for individuals and professionals",
-      "text": "Genesis Connect supports companies, founders, artisans, retailers, associations and organizations with premium digital experiences, web development, online visibility, IT infrastructure and digital optimization.\n\nWe combine design, technology, strategy and innovation to build elegant, performant and durable platforms."
+      "title": "A premium website design studio in Paris",
+      "text": "Genesis Connect is a digital studio dedicated to high-end websites and immersive 3D experiences. We work with brands, houses and founders looking for a distinctive digital presence — clear, elegant, and built to last.",
+      "text2": "Our craft: custom showcase sites, immersive web platforms and 3D worlds that serve image as much as conversion. Every page, every movement, every silence is designed to elevate how the brand is perceived.",
+      "text3": "Based in Paris, the studio works with clients in Paris, Île-de-France, Strasbourg and across France, as well as Switzerland, Germany, Europe and the United States. Projects are delivered remotely from the Paris studio, to the same standard. The ambition is not to do more, but to do more precisely: a premium website, a memorable experience, a presence that remains.",
+      "linkWork": "Explore our premium websites and 3D experiences",
+      "linkContact": "Start a high-end website project"
     },
     "Complementary": {
       "title": "Complementary craft",
@@ -103,38 +109,71 @@
   "ContactPage": {
     "Hero": {
       "title": "Let’s talk about your project.",
-      "subtitle": "Every project begins with a conversation.\n\nWhether you need an immersive digital experience, a website, SEO support, IT guidance or a long-term collaboration, we would be glad to discuss it with you.",
+      "subtitle": "Every project begins with a conversation.\n\nWhether you need a premium website, an immersive 3D experience or a custom digital platform, we would be glad to discuss it with you.",
       "description": "A clear first exchange helps define the context, goals, priorities and level of support required.",
-      "button": "Contact us",
+      "button": "Write to the studio",
       "mailLabel": "Direct email",
-      "mailPreview": "contact@genesisconnectstudio.com"
+      "mailPreview": "contact@genesisconnectstudio.com",
+      "phoneLabel": "Phone"
     },
     "Conversation": {
-      "title": "Optimized mailto",
-      "heading": "A structured first message to move faster.",
-      "text": "The main button opens a prefilled email so the first conversation already includes the project overview, goals, budget, timeline and requested services."
+      "title": "Form",
+      "heading": "Tell us about the project.",
+      "text": "Name, company, indicative budget and project type. We reply with a clear first framing."
+    },
+    "Form": {
+      "eyebrow": "New project",
+      "title": "Tell us about your project.",
+      "name": "Name",
+      "email": "Email",
+      "company": "Company",
+      "budgetLabel": "Indicative budget",
+      "projectType": "Project type",
+      "message": "Your project",
+      "submit": "Send the request",
+      "sending": "Sending…",
+      "error": "Sending failed. Please try again, or write to contact@genesisconnectstudio.com.",
+      "anonymous": "a visitor",
+      "mailSubject": "New project — {name}",
+      "mailGreeting": "Hello Genesis Connect,",
+      "successLabel": "Request sent",
+      "successTitle": "Thank you. We have received your project.",
+      "successText": "We will reply to the email you provided, usually within 48 hours.",
+      "project": {
+        "placeholder": "Select",
+        "website": "Premium showcase website",
+        "platform": "Custom platform / website",
+        "exp3d": "Immersive 3D experience",
+        "redesign": "Digital redesign",
+        "other": "Other"
+      },
+      "budget": {
+        "placeholder": "Select",
+        "range1": "10 — 25k €",
+        "range2": "25 — 50k €",
+        "range3": "50 — 100k €",
+        "range4": "More than 100k €",
+        "tbd": "To be defined together"
+      },
+      "privacyNote": "Your data is used to answer your request. Analytics and Google Ads only with your consent.",
+      "privacyNoteLink": "Privacy policy"
     },
     "MailTemplate": {
       "subject": "New inquiry - Genesis Connect",
-      "body": "Hello Genesis Connect,\n\nName: \nCompany: \nIndustry: \n\nProject overview: \n\nGoals: \n\nRequested services: \n\nEstimated budget: \n\nDesired timeline: \n\nAdditional information: \n\nThank you."
+      "body": "Hello Genesis Connect,\n\nName: \nCompany: \n\nProject type: \nIndicative budget: \n\nProject overview: \n\nThank you."
     },
     "Services": {
-      "title": "Services needed",
+      "title": "What we design",
       "items": {
-        "website": "Website creation",
-        "dev": "Web development",
-        "seo": "SEO & local visibility",
-        "support": "IT troubleshooting",
-        "maintenance": "IT maintenance",
-        "cyber": "Cybersecurity",
-        "network": "Cloud solutions",
-        "cloud": "Immersive 3D experience",
-        "exp3d": "Other"
+        "website": "Premium website creation",
+        "dev": "Immersive web development",
+        "exp3d": "3D experience",
+        "redesign": "Digital redesign"
       }
     },
     "Support": {
       "title": "What we can support",
-      "text": "Genesis Connect supports web, SEO, IT, cybersecurity, cloud and premium digital experience needs with a restrained, clear and durable approach."
+      "text": "Genesis Connect designs high-end websites, custom platforms and immersive 3D experiences. A Paris studio for brands in France, Switzerland, Germany, Europe and the United States."
     },
     "Closing": {
       "title": "Technology serving people.",
@@ -211,7 +250,7 @@
     },
     "GlobalLocation": {
       "heading": "Based in France.\nWorking Worldwide.",
-      "text": "Rooted in French design culture, Genesis Connect collaborates internationally with luxury brands, visionary founders, creative studios, and institutions seeking distinction in their digital expression.",
+      "text": "Rooted in French design culture, Genesis Connect collaborates from Paris with brands in France (Paris, Strasbourg), Switzerland, Germany, Europe and the United States.",
       "sub1": "Our approach is global.",
       "sub2": "Our standards are uncompromising."
     },
@@ -248,25 +287,25 @@
         "title": "Blessing Pearl",
         "category": "Premium brand website",
         "industry": "Brand & identity",
-        "desc": "A clean brand website designed to present the universe, build trust, and reinforce perception through a polished user experience."
+        "desc": "Context: a brand that needed a cleaner presence. Goal: build trust from the first screen. Approach: premium showcase site, editorial rhythm and a fluid execution of the universe."
       },
       "Project2": {
         "title": "TNS Drink",
         "category": "Beverage brand website",
         "industry": "Food & beverage",
-        "desc": "A direct and high-impact digital presence built to highlight the offer, clarify the message, and support discovery."
+        "desc": "Context: a beverage offer that had to be readable at once. Goal: clarify the message and support discovery. Approach: high-impact brand site, clear hierarchy and a direct discovery path."
       },
       "Project3": {
         "title": "Floral Lemon",
         "category": "Immersive editorial website",
         "industry": "Lifestyle & brand",
-        "desc": "A light editorial interface focused on rhythm, visual atmosphere, and an elegant presentation of content."
+        "desc": "Context: a lifestyle brand asking for more atmosphere. Goal: an elegant reading experience, not a generic showcase. Approach: immersive editorial site, rhythm, light and staged content."
       },
       "Project4": {
         "title": "Motorvalor",
         "category": "Premium automotive platform",
         "industry": "Automotive",
-        "desc": "A stronger digital showcase focused on visual impact, offer clarity, and a more premium overall perception."
+        "desc": "Context: an automotive offer that had to feel premium. Goal: offer clarity and visual impact. Approach: high-end web platform, clear structure and a more assertive presence."
       },
       "Project5": {
         "title": "TNS Website",
@@ -275,14 +314,15 @@
         "desc": "A modern website built to present the business, strengthen credibility, and convert through a smooth, fast experience."
       },
       "viewProject": "View Project",
-      "year": "Year: 2024",
+      "year": "Year: 2026",
       "scope": "Scope: Full Stack"
     },
     "Approach": {
       "title": "Our Approach to Work",
       "statement1": "We don’t create volume.",
       "statement2": "We curate experiences.",
-      "text": "Each project is developed with intention — from concept to execution — ensuring coherence, performance, and lasting relevance."
+      "text": "Each project is developed with intention — from concept to execution — ensuring coherence, performance, and lasting relevance.",
+      "cta": "Start a premium web project"
     }
   },
   "LegalPage": {
@@ -310,13 +350,29 @@
       "PersonalData": {
         "title": "04. Personal Data",
         "text1": "In accordance with the modified Data Protection Act of January 6, 1978, and the General Data Protection Regulation (GDPR), you have the right to access, rectify, delete, and oppose personal data concerning you.",
-        "text2": "To exercise this right, you can contact us by email at: <a href=\"mailto:hello@genesisconnectstudio.com\" class=\"hover:text-[#D4AF37] transition-colors\">hello@genesisconnectstudio.com</a>",
+        "text2": "To exercise this right, you can contact us by email at: <link>hello@genesisconnectstudio.com</link> or contact@genesisconnectstudio.com.",
         "text3": "No personal information of the site user is published without the user's knowledge, exchanged, transferred, assigned, or sold on any medium to third parties."
       },
       "Cookies": {
         "title": "05. Cookies",
-        "text1": "Browsing the site may cause cookie(s) to be installed on the user's computer. A cookie is a small file which does not allow the identification of the user but records information relating to the navigation of a computer on a site.",
-        "text2": "You have the option to refuse cookies by configuring your web browser."
+        "text1": "Browsing the site may install cookies. A cookie is a small file which does not directly identify the user but records information relating to navigation.",
+        "text2": "Essential cookies keep the site working and remember your consent choice. Measurement cookies (Google Analytics) and advertising cookies (Google Ads) are only set after you agree via the banner.",
+        "text3": "Details, retention periods and your rights are set out in the <link>privacy policy</link>."
+      },
+      "Liability": {
+        "title": "06. Liability",
+        "text1": "Genesis Connect aims to keep published information accurate. The studio cannot, however, guarantee the absence of omissions, inaccuracies or temporary unavailability of the site.",
+        "text2": "Users remain responsible for their devices, connection and use of the content. External links are provided for information; Genesis Connect is not responsible for third-party websites."
+      },
+      "Advertising": {
+        "title": "07. Advertising and Google Ads",
+        "text1": "Genesis Connect may run Google Ads campaigns to promote the studio (premium websites, 3D experiences) in France, Europe and internationally.",
+        "text2": "These campaigns may measure conversions (for example a contact form submission) only if you accept advertising cookies. No third-party ads are sold on this website."
+      },
+      "ApplicableLaw": {
+        "title": "08. Applicable law",
+        "text1": "These notices are governed by French law. In the event of a dispute, and after an attempt at amicable resolution, the competent French courts shall have exclusive jurisdiction.",
+        "text2": "If you are a consumer, you may use a consumer mediator free of charge (French Consumer Code, article L.612-1). For a B2B dispute, French law and the courts of Paris apply."
       }
     }
   },
@@ -350,14 +406,20 @@
     "privacy": "Privacy",
     "cookies": "Cookies",
     "location": "Location",
-    "based_in": "Based in France. Working worldwide.",
+    "based_in": "Paris. France, Europe, United States.",
     "contact": "Contact",
     "connect": "Connect",
     "legal": "Legal",
-    "copyright": "© 2024 Genesis Connect. All rights reserved."
+    "copyright": "© 2026 Genesis Connect. All rights reserved."
+  },
+  "CookieConsent": {
+    "text": "We use essential cookies for the site. Audience measurement and Google Ads run only if you accept.",
+    "privacy": "Privacy",
+    "essential": "Essential",
+    "all": "Accept all"
   },
   "Transition": {
-    "loading": "Preparing the experience.",
+    "loading": "Studio · Paris",
     "intro": "From idea to impact.",
     "enter": "Enter",
     "narrative": {
@@ -372,7 +434,7 @@
     }
   },
   "Metadata": {
-    "title": "Genesis Connect | From Idea to Impact",
-    "description": "Genesis Connect is a premium digital studio specializing in immersive web experiences, high-end websites, and digital performance."
+    "title": "Premium website design studio in Paris | Genesis Connect",
+    "description": "A premium digital studio in Paris. High-end websites, custom showcase sites and immersive 3D experiences for demanding brands."
   }
 }

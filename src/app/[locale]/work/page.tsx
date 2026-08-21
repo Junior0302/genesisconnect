@@ -8,6 +8,7 @@ import { createBlurPlaceholder } from "@/lib/imagePlaceholders";
 import { projectLinks } from "@/lib/projectLinks";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import TransitionLink from "@/components/ui/TransitionLink";
 
 // Register ScrollTrigger
 if (typeof window !== "undefined") {
@@ -39,7 +40,7 @@ export default function WorkPage() {
       industry: t('Projects.Project1.industry'),
       desc: t('Projects.Project1.desc'),
       imageSrc: "/images/project/Capture d’écran_2-7-2026_14820_blessing-pearl.vercel.app.jpeg",
-      imageAlt: `${t('Projects.Project1.title')} - ${t('Projects.Project1.category')}`,
+      imageAlt: "Site web vitrine premium Blessing Pearl, vue accueil",
       url: projectLinks.blessingPearl,
       color: "bg-[#3A2C25]"
     },
@@ -50,7 +51,7 @@ export default function WorkPage() {
       industry: t('Projects.Project2.industry'),
       desc: t('Projects.Project2.desc'),
       imageSrc: "/images/tnsprojetimg.png",
-      imageAlt: `${t('Projects.Project2.title')} - ${t('Projects.Project2.category')}`,
+      imageAlt: "Site web de marque TNS Drink, vue accueil",
       url: projectLinks.tnsDrink,
       color: "bg-[#2B2E36]"
     },
@@ -61,7 +62,7 @@ export default function WorkPage() {
       industry: t('Projects.Project3.industry'),
       desc: t('Projects.Project3.desc'),
       imageSrc: "/images/project/Capture d’écran_2-7-2026_1493_floral-lemon.vercel.app.jpeg",
-      imageAlt: `${t('Projects.Project3.title')} - ${t('Projects.Project3.category')}`,
+      imageAlt: "Site web immersif Floral Lemon, vue accueil",
       url: projectLinks.floralLemon,
       color: "bg-[#253A30]"
     },
@@ -72,7 +73,7 @@ export default function WorkPage() {
       industry: t('Projects.Project4.industry'),
       desc: t('Projects.Project4.desc'),
       imageSrc: "/images/project/Capture d’écran_2-7-2026_14126_motorvalor-seven.vercel.app.jpeg",
-      imageAlt: `${t('Projects.Project4.title')} - ${t('Projects.Project4.category')}`,
+      imageAlt: "Plateforme web premium Motorvalor, vue accueil",
       url: projectLinks.motorvalor,
       color: "bg-[#252A3A]"
     }
@@ -249,6 +250,12 @@ export default function WorkPage() {
              <p className="text-base font-light text-[#FAF9F6]/70 max-w-2xl mx-auto leading-relaxed">
                 {t('Approach.text')}
              </p>
+             <TransitionLink
+               href="/contact"
+               className="mt-12 inline-flex items-center rounded-full border border-[#FAF9F6]/20 px-6 py-3 text-xs uppercase tracking-[0.2em] text-[#FAF9F6]/80 transition-colors hover:border-[#FAF9F6]/40 hover:text-[#FAF9F6]"
+             >
+               {t('Approach.cta')}
+             </TransitionLink>
         </div>
       </section>
 

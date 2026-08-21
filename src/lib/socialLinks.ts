@@ -1,7 +1,9 @@
+export const whatsappUrl = "https://wa.me/message/75G4H3GURNPGP1";
+
 export const socialLinks = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/company/genesisconnect-studio/?viewAsMember=true",
+    href: "https://www.linkedin.com/company/genesisconnect-studio/",
   },
   {
     label: "Instagram",
@@ -13,7 +15,7 @@ export const socialLinks = [
   },
   {
     label: "WhatsApp",
-    href: "https://wa.me/message/75G4H3GURNPGP1",
+    href: whatsappUrl,
   },
 ] as const;
 

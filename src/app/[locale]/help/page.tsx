@@ -32,9 +32,9 @@ export default function HelpPage() {
       supportTitle: "Projets que nous souhaitons soutenir",
       supportProjects: [
         "Mise en place d'une presence web professionnelle",
-        "Remise a niveau informatique, sauvegarde et cybersécurité de base",
-        "SEO local, Google Business Profile et visibilite locale",
-        "Organisation cloud, Microsoft 365, Google Workspace et collaboration",
+        "Creation d'un site vitrine clair et credible",
+        "Refonte digitale d'une presence existante",
+        "Accompagnement a la conception d'une experience web premium",
       ],
       applyTitle: "Comment candidater",
       applySteps: [
@@ -74,7 +74,7 @@ export default function HelpPage() {
         {
           question: "Quels types de besoins peuvent etre traites ?",
           answer:
-            "Depannage informatique, maintenance, mise en place cloud, creation de site internet, SEO local, organisation numerique, securisation de base et cadrage global.",
+            "Creation de site internet, refonte digitale, plateforme web sur mesure et cadrage d'une presence premium.",
         },
         {
           question: "Comment faire une demande ?",
@@ -107,9 +107,9 @@ export default function HelpPage() {
       supportTitle: "Projects we want to support",
       supportProjects: [
         "Professional web presence and launch support",
-        "IT refresh, backup strategy and basic cybersecurity",
-        "Local SEO, Google Business Profile and local visibility",
-        "Cloud setup, Microsoft 365, Google Workspace and team collaboration",
+        "A clear, credible showcase website",
+        "Digital redesign of an existing presence",
+        "Guidance to design a premium web experience",
       ],
       applyTitle: "How to apply",
       applySteps: [
@@ -149,7 +149,7 @@ export default function HelpPage() {
         {
           question: "What kind of support can be requested?",
           answer:
-            "IT support, maintenance, cloud setup, website creation, local SEO, digital organization, basic security and overall strategic framing.",
+            "Website creation, digital redesign, custom web platform and framing of a premium presence.",
         },
         {
           question: "How should I apply?",
@@ -182,9 +182,9 @@ export default function HelpPage() {
       supportTitle: "我们希望支持的项目",
       supportProjects: [
         "建立专业网站与基础线上形象",
-        "IT 整理、备份策略与基础网络安全",
-        "本地 SEO、Google Business Profile 与本地可见度",
-        "云协作、Microsoft 365、Google Workspace 与组织效率",
+        "清晰可信的展示网站",
+        "现有数字形象的改版",
+        "高端网站体验的构思与陪同",
       ],
       applyTitle: "如何申请",
       applySteps: ["按下方信息准备一封结构化邮件。", "说明你的主要需求与限制（预算/时间/背景）。", "使用下方按钮发送申请。"],
@@ -220,7 +220,7 @@ export default function HelpPage() {
         {
           question: "可以申请哪些类型的支持？",
           answer:
-            "包括 IT 支持、维护、云部署、网站建设、本地 SEO、数字组织、基础安全与整体方向梳理。",
+            "包括网站建设、数字改版、定制平台以及高端数字形象的方向梳理。",
         },
         {
           question: "应该如何提交申请？",

@@ -40,7 +40,6 @@ export default function Home() {
         ease: "power3.out",
       }, "-=1.0");
 
-      // 2. SCROLL ANIMATIONS (Fade Up)
       gsap.utils.toArray<HTMLElement>(".reveal-text").forEach((el) => {
         gsap.fromTo(el, 
           { y: 50, opacity: 0 },
@@ -51,30 +50,14 @@ export default function Home() {
             ease: "power3.out",
             scrollTrigger: {
               trigger: el,
-              start: "top 85%", // Trigger when top of element hits 85% of viewport height
+              start: "top 85%",
               toggleActions: "play none none reverse",
             }
           }
         );
       });
 
-      // 3. EXPERTISE LIST (Stagger)
-      gsap.fromTo(".expertise-item",
-        { x: -50, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 1,
-          stagger: 0.1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ".expertise-list",
-            start: "top 80%",
-          }
-        }
-      );
-
-      // 4. HORIZONTAL SCROLL GALLERY
+      // HORIZONTAL SCROLL GALLERY
       // This pins the section and moves the track horizontally
       const gallerySection = document.querySelector(".gallery-section");
       const galleryTrack = document.querySelector(".gallery-track");
@@ -148,8 +131,13 @@ export default function Home() {
               <p className="hero-text-1 mb-5 text-[11px] uppercase tracking-[0.24em] text-[#FAF9F6]/62 md:mb-7">
                 {t("Hero.kicker")}
               </p>
-              <h1 className="hero-text-1 text-6xl sm:text-7xl md:text-7xl lg:text-[7rem] font-serif leading-[0.9] mb-8 text-[#FAF9F6] tracking-[-0.04em] whitespace-pre-line">
-               {t('Hero.title')}
+              <h1 className="hero-text-1 mb-8 text-[#FAF9F6]">
+                <span className="block text-6xl leading-[0.9] tracking-[-0.04em] sm:text-7xl md:text-7xl lg:text-[7rem] font-serif whitespace-pre-line">
+                  {t("Hero.title")}
+                </span>
+                <span className="mt-6 block max-w-3xl text-xl font-light leading-[1.45] tracking-[-0.02em] text-[#FAF9F6]/88 sm:text-2xl md:text-[1.7rem]">
+                  {t("Hero.headline")}
+                </span>
               </h1>
              </div>
              <div className="hero-text-2 w-full md:w-[46rem] mx-auto md:mx-0 rounded-[34px] border border-[#FAF9F6]/12 bg-[#241710]/78 shadow-[0_24px_80px_rgba(0,0,0,0.22)] backdrop-blur-2xl px-7 py-8 md:px-10 md:py-10">
@@ -202,6 +190,9 @@ export default function Home() {
             </p>
             <p className="font-sans text-lg md:text-xl leading-[1.8] text-[#FAF9F6]/72 font-light max-w-3xl ml-auto">
               {t('WhatWeCraft.text2')}
+            </p>
+            <p className="mt-8 font-sans text-lg md:text-xl leading-[1.8] text-[#FAF9F6]/72 font-light max-w-3xl ml-auto">
+              {t('WhatWeCraft.text3')}
             </p>
           </div>
         </section>
@@ -260,37 +251,37 @@ export default function Home() {
               {
                 name: t('Gallery.projects.p1.name'),
                 type: t('Gallery.projects.p1.type'),
-                year: "2024",
+                year: "2026",
                 color: "bg-[#3A2C25]",
                 imageSrc: "/images/project/Capture d’écran_2-7-2026_14820_blessing-pearl.vercel.app.jpeg",
-                imageAlt: `${t('Gallery.projects.p1.name')} - ${t('Gallery.projects.p1.type')}`,
+                imageAlt: "Site web vitrine premium Blessing Pearl, vue accueil",
                 url: projectLinks.blessingPearl,
               },
               {
                 name: t('Gallery.projects.p2.name'),
                 type: t('Gallery.projects.p2.type'),
-                year: "2024",
+                year: "2026",
                 color: "bg-[#2B2E36]",
                 imageSrc: "/images/tnsprojetimg.png",
-                imageAlt: `${t('Gallery.projects.p2.name')} - ${t('Gallery.projects.p2.type')}`,
+                imageAlt: "Site web de marque TNS Drink, vue accueil",
                 url: projectLinks.tnsDrink,
               },
               {
                 name: t('Gallery.projects.p3.name'),
                 type: t('Gallery.projects.p3.type'),
-                year: "2024",
+                year: "2026",
                 color: "bg-[#253A30]",
                 imageSrc: "/images/project/Capture d’écran_2-7-2026_1493_floral-lemon.vercel.app.jpeg",
-                imageAlt: `${t('Gallery.projects.p3.name')} - ${t('Gallery.projects.p3.type')}`,
+                imageAlt: "Site web immersif Floral Lemon, vue accueil",
                 url: projectLinks.floralLemon,
               },
               {
                 name: t('Gallery.projects.p4.name'),
                 type: t('Gallery.projects.p4.type'),
-                year: "2024",
+                year: "2026",
                 color: "bg-[#252A3A]",
                 imageSrc: "/images/project/Capture d’écran_2-7-2026_14126_motorvalor-seven.vercel.app.jpeg",
-                imageAlt: `${t('Gallery.projects.p4.name')} - ${t('Gallery.projects.p4.type')}`,
+                imageAlt: "Plateforme web premium Motorvalor, vue accueil",
                 url: projectLinks.motorvalor,
               },
             ].map((project, i) => (
@@ -363,6 +354,20 @@ export default function Home() {
             <p className="text-lg md:text-xl font-light text-[#FAF9F6]/82 max-w-4xl mx-auto leading-[1.85] whitespace-pre-line">
               {t("SeoSection.text")}
             </p>
+            <p className="mt-8 text-lg md:text-xl font-light text-[#FAF9F6]/82 max-w-4xl mx-auto leading-[1.85]">
+              {t("SeoSection.text2")}
+            </p>
+            <p className="mt-8 text-lg md:text-xl font-light text-[#FAF9F6]/82 max-w-4xl mx-auto leading-[1.85]">
+              {t("SeoSection.text3")}
+            </p>
+            <p className="mt-10 flex flex-col items-center gap-4 text-base md:text-lg font-light text-[#FAF9F6]/78">
+              <TransitionLink href="/work" className="underline decoration-[#FAF9F6]/25 underline-offset-8 transition-colors hover:text-[#FAF9F6] hover:decoration-[#D4AF37]/70">
+                {t("SeoSection.linkWork")}
+              </TransitionLink>
+              <TransitionLink href="/contact" className="underline decoration-[#FAF9F6]/25 underline-offset-8 transition-colors hover:text-[#FAF9F6] hover:decoration-[#D4AF37]/70">
+                {t("SeoSection.linkContact")}
+              </TransitionLink>
+            </p>
           </div>
         </section>
 
@@ -376,9 +381,9 @@ export default function Home() {
                {t('CTA.text')}
              </p>
              <div className="group relative inline-block cursor-none">
-                <a href="mailto:contact@genesisconnectstudio.com" className="text-5xl md:text-7xl lg:text-8xl font-serif text-[#FAF9F6] hover:text-[#D4AF37] transition-colors duration-500 tracking-[-0.04em]">
+                <TransitionLink href="/contact" className="text-5xl md:text-7xl lg:text-8xl font-serif text-[#FAF9F6] hover:text-[#D4AF37] transition-colors duration-500 tracking-[-0.04em]">
                   contact@genesisconnectstudio.com
-                </a>
+                </TransitionLink>
                 <div className="absolute -bottom-4 left-0 w-full h-[1px] bg-[#FAF9F6]/20 scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
              </div>
           </div>

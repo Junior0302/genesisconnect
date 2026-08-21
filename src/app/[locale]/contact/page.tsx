@@ -1,11 +1,12 @@
 "use client";
 
-import { businessEmail } from "@/lib/seo";
-import { useEffect, useMemo, useRef } from "react";
+import { businessEmail, businessPhone, businessPhoneHref } from "@/lib/seo";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useSoundContext } from "@/context/SoundContext";
 import { useTranslations } from "next-intl";
+import ContactForm from "@/components/contact/ContactForm";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -15,25 +16,12 @@ export default function ContactPage() {
   const t = useTranslations("ContactPage");
   const containerRef = useRef<HTMLDivElement>(null);
   const { playSound } = useSoundContext();
-  const mailSubject = t("MailTemplate.subject");
-  const mailBody = t("MailTemplate.body");
-
-  const mailtoHref = useMemo(
-    () =>
-      `mailto:${businessEmail}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`,
-    [mailBody, mailSubject]
-  );
 
   const serviceItems = [
     t("Services.items.website"),
     t("Services.items.dev"),
-    t("Services.items.seo"),
-    t("Services.items.cyber"),
-    t("Services.items.maintenance"),
-    t("Services.items.support"),
-    t("Services.items.network"),
-    t("Services.items.cloud"),
     t("Services.items.exp3d"),
+    t("Services.items.redesign"),
   ];
 
   useEffect(() => {
@@ -102,7 +90,7 @@ export default function ContactPage() {
                 </p>
                 <div className="flex flex-col items-start gap-5">
                   <a
-                    href={mailtoHref}
+                    href="#contact-form"
                     className="inline-flex items-center gap-3 rounded-full border border-[#FAF9F6]/30 px-7 py-3 text-sm uppercase tracking-[0.22em] text-[#FAF9F6] transition-all duration-500 hover:bg-[#FAF9F6] hover:text-[#2A1C15]"
                     onMouseEnter={() => playSound("focus_grain")}
                   >
@@ -113,11 +101,23 @@ export default function ContactPage() {
                       {t("Hero.mailLabel")}
                     </p>
                     <a
-                      href={mailtoHref}
+                      href={`mailto:${businessEmail}`}
                       className="break-words text-lg font-serif text-[#FAF9F6] transition-colors duration-300 hover:text-[#D4AF37] md:text-2xl"
                       onMouseEnter={() => playSound("focus_grain")}
                     >
                       {t("Hero.mailPreview")}
+                    </a>
+                  </div>
+                  <div>
+                    <p className="mb-3 text-[11px] uppercase tracking-[0.22em] text-[#FAF9F6]/40">
+                      {t("Hero.phoneLabel")}
+                    </p>
+                    <a
+                      href={businessPhoneHref}
+                      className="break-words text-lg font-serif text-[#FAF9F6] transition-colors duration-300 hover:text-[#D4AF37] md:text-2xl"
+                      onMouseEnter={() => playSound("focus_grain")}
+                    >
+                      {businessPhone}
                     </a>
                   </div>
                 </div>
@@ -130,24 +130,8 @@ export default function ContactPage() {
       <section className="w-full px-6 pb-28 md:px-24">
         <div className="mx-auto max-w-7xl border-t border-[#FAF9F6]/10 pt-16 md:pt-24">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
-            <div className="reveal-text rounded-[32px] border border-[#FAF9F6]/10 bg-[#241710]/55 p-8 md:p-10">
-              <p className="mb-6 text-xs uppercase tracking-[0.22em] text-[#FAF9F6]/40">
-                {t("Conversation.title")}
-              </p>
-              <h2 className="mb-6 text-2xl font-serif text-[#FAF9F6] md:text-3xl">
-                {t("Conversation.heading")}
-              </h2>
-              <p className="mb-8 max-w-2xl text-base font-light leading-relaxed text-[#FAF9F6]/65">
-                {t("Conversation.text")}
-              </p>
-              <div className="rounded-[24px] border border-[#FAF9F6]/8 bg-[#2A1C15]/50 p-6">
-                <p className="mb-4 text-[11px] uppercase tracking-[0.22em] text-[#D4AF37]">
-                  {mailSubject}
-                </p>
-                <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[#FAF9F6]/68">
-                  {mailBody}
-                </pre>
-              </div>
+            <div id="contact-form" className="reveal-text">
+              <ContactForm />
             </div>
 
             <div className="reveal-text flex flex-col gap-8">
@@ -177,7 +161,7 @@ export default function ContactPage() {
               </div>
 
               <a
-                href={mailtoHref}
+                href={`mailto:${businessEmail}`}
                 className="rounded-[32px] border border-[#D4AF37]/30 bg-[#D4AF37]/8 px-8 py-7 text-left transition-colors duration-300 hover:bg-[#D4AF37]/14"
                 onMouseEnter={() => playSound("focus_grain")}
               >

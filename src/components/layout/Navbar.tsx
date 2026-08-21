@@ -303,7 +303,7 @@ export default function Navbar() {
           <div className="mobile-link mt-8 flex flex-col items-center gap-2 text-[#FAF9F6]/40 text-[10px] tracking-[0.3em] uppercase opacity-0 font-medium">
             <span>Genesis Connect</span>
             <span className="w-8 h-[1px] bg-[#FAF9F6]/20" />
-            <span>© 2024</span>
+            <span>© 2026</span>
           </div>
         </div>
       </div>

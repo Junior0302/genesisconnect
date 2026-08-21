@@ -86,7 +86,7 @@ export default function InkReveal({ onComplete, reveal, children }: InkRevealPro
   }, [reveal, onComplete]);
 
   return (
-    <div className="fixed inset-0 w-full h-full overflow-hidden z-50 bg-[#F0EAE0]">
+    <div className="fixed inset-0 w-full h-full overflow-hidden z-50 bg-[#2A1C15]">
         {/* Background Layer (The Ink) */}
         <div 
                 ref={bgRef}
@@ -129,7 +129,7 @@ export default function InkReveal({ onComplete, reveal, children }: InkRevealPro
                     <path 
                         ref={pathRef} 
                         d="M -600,-50 C -500,400 -200,1800 200,1800 500,1800 600,1400 800,1400 1000,1400 1200,1900 1500,1900 2000,1900 2200,500 2000,-100 1800,-600 0,-600 -600,-50 Z" 
-                        fill="#F0EAE0"
+                        fill="#2A1C15"
                         filter="url(#noiseFilter)"
                     />
                 </svg>

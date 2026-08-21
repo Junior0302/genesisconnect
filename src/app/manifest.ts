@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: siteName,
     short_name: siteName,
     description:
-      "Genesis Connect - studio numerique premium, support informatique, creation web, SEO local et cloud.",
+      "Genesis Connect — studio de création de sites web premium et d'expériences 3D immersives à Paris.",
     start_url: "/fr",
     display: "standalone",
     background_color: "#2A1C15",

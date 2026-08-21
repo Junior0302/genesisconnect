@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Link } from "@/i18n/routing";
 
 // Register ScrollTrigger
 if (typeof window !== "undefined") {
@@ -168,6 +169,41 @@ export default function LegalPage() {
                     <p>
                         {t('Articles.Cookies.text2')}
                     </p>
+                    <p>
+                        {t.rich('Articles.Cookies.text3', {
+                          link: (chunks) => <Link href="/privacy#cookies" className="hover:text-[#D4AF37] transition-colors">{chunks}</Link>
+                        })}
+                    </p>
+                </div>
+            </div>
+
+            <div className="reveal-text">
+                <h2 className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/40 mb-6 border-b border-[#FAF9F6]/10 pb-2 inline-block">
+                    {t('Articles.Liability.title')}
+                </h2>
+                <div className="text-[#FAF9F6]/80 font-light leading-relaxed text-lg space-y-4">
+                    <p>{t('Articles.Liability.text1')}</p>
+                    <p>{t('Articles.Liability.text2')}</p>
+                </div>
+            </div>
+
+            <div className="reveal-text">
+                <h2 className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/40 mb-6 border-b border-[#FAF9F6]/10 pb-2 inline-block">
+                    {t('Articles.Advertising.title')}
+                </h2>
+                <div className="text-[#FAF9F6]/80 font-light leading-relaxed text-lg space-y-4">
+                    <p>{t('Articles.Advertising.text1')}</p>
+                    <p>{t('Articles.Advertising.text2')}</p>
+                </div>
+            </div>
+
+            <div className="reveal-text">
+                <h2 className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/40 mb-6 border-b border-[#FAF9F6]/10 pb-2 inline-block">
+                    {t('Articles.ApplicableLaw.title')}
+                </h2>
+                <div className="text-[#FAF9F6]/80 font-light leading-relaxed text-lg space-y-4">
+                    <p>{t('Articles.ApplicableLaw.text1')}</p>
+                    <p>{t('Articles.ApplicableLaw.text2')}</p>
                 </div>
             </div>
 

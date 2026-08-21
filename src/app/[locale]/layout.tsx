@@ -1,29 +1,23 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Geist_Mono, Geist } from "next/font/google";
-import Script from "next/script";
 import "../globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import CustomCursor from "@/components/ui/CustomCursor";
-import ClientProtection from "@/components/ui/ClientProtection";
+import ClientVisuals from "@/components/layout/ClientVisuals";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import ScrollControls from "@/components/ui/ScrollControls";
 import StructuredData from "@/components/seo/StructuredData";
-import { defaultSEO, pageSeo, type SeoLocale } from "@/lib/seo";
+import GoogleTags from "@/components/seo/GoogleTags";
+import { buildPageMetadata, defaultSEO, pageSeo, type SeoLocale } from "@/lib/seo";
 import { TransitionProvider } from "@/context/TransitionContext";
 import { SoundProvider } from "@/context/SoundContext";
-import SceneWrapper from "@/components/three/SceneWrapper";
 import {NextIntlClientProvider} from 'next-intl';
 import {getMessages, getTranslations} from 'next-intl/server';
 import {notFound} from 'next/navigation';
 import {routing} from '@/i18n/routing';
 
 type AppLocale = (typeof routing.locales)[number];
-
-/* const Scene = dynamic(() => import("@/components/three/Scene"), {
-  ssr: false,
-}); */
 
 const surgena = localFont({
   src: [
@@ -56,6 +50,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  themeColor: "#2A1C15",
+};
+
 export async function generateMetadata({
   params
 }: {
@@ -65,23 +63,17 @@ export async function generateMetadata({
   const safeLocale = (["fr", "en", "zh"].includes(locale) ? locale : "fr") as SeoLocale;
   const localizedHomeSeo = pageSeo["/"][safeLocale];
   const t = await getTranslations({locale, namespace: "Metadata"});
+  const pageMetadata = buildPageMetadata(safeLocale, "/", localizedHomeSeo);
 
   return {
     ...defaultSEO,
-    title: t('title'),
-    description: t('description'),
+    ...pageMetadata,
+    title: {
+      default: localizedHomeSeo.title,
+      template: "%s | Genesis Connect",
+    },
+    description: t("description"),
     keywords: defaultSEO.keywords,
-    openGraph: {
-      ...defaultSEO.openGraph,
-      title: localizedHomeSeo.title,
-      description: localizedHomeSeo.description,
-      locale: locale,
-    },
-    twitter: {
-      ...defaultSEO.twitter,
-      title: localizedHomeSeo.title,
-      description: localizedHomeSeo.description,
-    },
   };
 }
 
@@ -97,7 +89,6 @@ export default async function LocaleLayout({
   params: Promise<{locale: string}>;
 }) {
   const {locale} = await params;
-  const gaId = "G-01QV0Z58V8";
 
   if (!routing.locales.includes(locale as AppLocale)) {
     notFound();
@@ -110,25 +101,14 @@ export default async function LocaleLayout({
       <body
         className={`${surgena.variable} ${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground flex min-h-screen flex-col`}
       >
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${gaId}', { page_path: window.location.pathname });`}
-        </Script>
+        <GoogleTags />
         <NextIntlClientProvider messages={messages}>
           <SoundProvider>
             <TransitionProvider>
               <StructuredData />
-              <ClientProtection />
-              <SceneWrapper />
+              <ClientVisuals />
               <SmoothScroll />
               <ScrollControls />
-              <CustomCursor />
               <Navbar />
               <main className="content-offset flex-grow">{children}</main>
               <Footer />

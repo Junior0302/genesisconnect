@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { businessEmail } from "@/lib/seo";
+import { businessEmail, businessPhone, businessPhoneHref } from "@/lib/seo";
 import { socialLinks } from "@/lib/socialLinks";
 import TransitionLink from "../ui/TransitionLink";
 import SoundToggle from "../ui/SoundToggle";
@@ -30,6 +30,7 @@ export default function Footer() {
         <div className="flex flex-col gap-3">
              <h4 className="text-xs uppercase tracking-[0.22em] text-[#FAF9F6]/50 mb-1">{t('contact')}</h4>
              <a href={`mailto:${businessEmail}`} className="text-lg md:text-xl font-serif hover:text-[#D4AF37] transition-colors break-all">{businessEmail}</a>
+             <a href={businessPhoneHref} className="text-lg md:text-xl font-serif hover:text-[#D4AF37] transition-colors">{businessPhone}</a>
         </div>
 
         <div className="flex flex-col gap-3">
@@ -38,7 +39,7 @@ export default function Footer() {
                 <TransitionLink href="/studio" className="hover:text-[#FAF9F6] transition-colors">{t('about')}</TransitionLink>
                 <TransitionLink href="/blog" className="hover:text-[#FAF9F6] transition-colors">{t('blog')}</TransitionLink>
                 <TransitionLink href="/privacy" className="hover:text-[#FAF9F6] transition-colors">{t('privacy')}</TransitionLink>
-                <TransitionLink href="/cookies" className="hover:text-[#FAF9F6] transition-colors">{t('cookies')}</TransitionLink>
+                <TransitionLink href="/privacy#cookies" className="hover:text-[#FAF9F6] transition-colors">{t('cookies')}</TransitionLink>
              </div>
         </div>
 
