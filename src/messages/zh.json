@@ -96,7 +96,7 @@
         "p2": { "name": "TNS Drink", "type": "饮品品牌网站" },
         "p3": { "name": "Floral Lemon", "type": "沉浸式编辑网站" },
         "p4": { "name": "Motorvalor", "type": "高端汽车品牌平台" },
-        "p5": { "name": "TNS 网站", "type": "企业官网" }
+        "p5": { "name": "Aurore", "type": "高端护肤电商网站" }
       }
     },
     "CTA": {
@@ -308,10 +308,10 @@
         "desc": "背景：汽车品牌需要更高级的感知。目标：信息清晰与视觉冲击。方法：高端 Web 平台、清晰结构与更坚定的呈现。"
       },
       "Project5": {
-        "title": "TNS 网站",
-        "category": "企业官网",
-        "industry": "商业 / 服务",
-        "desc": "一个现代化网站，用于展示业务、增强可信度，并通过流畅快速的体验提升转化。"
+        "title": "Aurore",
+        "category": "高端护肤电商网站",
+        "industry": "护肤",
+        "desc": "背景：护肤品牌需要既简单又珍贵的气质。目标：极简电商形象、高定字体与跟随视线的光。方法：沉浸式网站、交互光晕与清晰的系列浏览路径。"
       },
       "viewProject": "查看项目",
       "year": "年份：2026",
@@ -334,8 +334,8 @@
       "Publisher": {
         "title": "01. 网站发布者",
         "text1": "<strong>Genesis Connect</strong> 网站发布者为：",
-        "text2": "<strong>Genesis Connect Studio</strong><br/>资本金 1,000 欧元的简易股份公司 (SAS)<br/>总部：29 rue Tronchet, 75008 Paris<br/>巴黎 RCS 注册号 123 456 789<br/>欧盟增值税号：FR 12 123456789",
-        "text3": "<strong>出版总监：</strong> Niaty Junior Tamba<br/><strong>联系方式：</strong> hello@genesisconnectstudio.com"
+        "text2": "<strong>Genesis Connect Studio</strong><br/>出版方：Tamba Niaty Junior<br/>SIREN：849 245 899<br/>SIRET：849 245 899 00018<br/>APE / NAF：6201Z — 计算机编程<br/>总部：29 rue Tronchet, 75008 Paris<br/>电话：+33 6 99 24 65 85",
+        "text3": "<strong>出版负责人：</strong> Niaty Junior Tamba<br/><strong>联系：</strong> hello@genesisconnectstudio.com — contact@genesisconnectstudio.com"
       },
       "Hosting": {
         "title": "02. 托管",

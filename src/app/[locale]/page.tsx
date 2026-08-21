@@ -249,6 +249,15 @@ export default function Home() {
             {/* Project Cards */}
             {[
               {
+                name: t('Gallery.projects.p5.name'),
+                type: t('Gallery.projects.p5.type'),
+                year: "2026",
+                color: "bg-[#E8E0D4]",
+                imageSrc: "/images/project/aurore.png",
+                imageAlt: "Site e-commerce luxe Aurore, soins de la peau, vue accueil interactive",
+                url: projectLinks.aurore,
+              },
+              {
                 name: t('Gallery.projects.p1.name'),
                 type: t('Gallery.projects.p1.type'),
                 year: "2026",

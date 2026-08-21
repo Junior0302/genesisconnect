@@ -7,8 +7,12 @@ export const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? productionSiteUrl;
 export const siteName = "Genesis Connect";
 export const businessEmail = "contact@genesisconnectstudio.com";
 export const helpEmail = "hello@genesisconnectstudio.com";
-export const businessPhone = "+33 3 45 16 60 96";
-export const businessPhoneHref = "tel:+33345166096";
+export const businessPhone = "+33 6 99 24 65 85";
+export const businessPhoneHref = "tel:+33699246585";
+export const companySiren = "849245899";
+export const companySiret = "84924589900018";
+export const companyNaf = "6201Z";
+export const companyLegalName = "Tamba Niaty Junior";
 export const formSubmitId = "e20c3b72cbb481eb03bfe0b20e1b238f";
 
 export const studioAddress = {

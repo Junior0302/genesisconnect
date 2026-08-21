@@ -96,7 +96,7 @@
         "p2": { "name": "TNS Drink", "type": "Beverage brand website" },
         "p3": { "name": "Floral Lemon", "type": "Immersive editorial website" },
         "p4": { "name": "Motorvalor", "type": "Premium automotive platform" },
-        "p5": { "name": "TNS Website", "type": "Company Website" }
+        "p5": { "name": "Aurore", "type": "Luxury e-commerce website" }
       }
     },
     "CTA": {
@@ -308,10 +308,10 @@
         "desc": "Context: an automotive offer that had to feel premium. Goal: offer clarity and visual impact. Approach: high-end web platform, clear structure and a more assertive presence."
       },
       "Project5": {
-        "title": "TNS Website",
-        "category": "Company Website",
-        "industry": "Business / Services",
-        "desc": "A modern website built to present the business, strengthen credibility, and convert through a smooth, fast experience."
+        "title": "Aurore",
+        "category": "Luxury e-commerce website",
+        "industry": "Skincare",
+        "desc": "Context: a skincare house that had to feel simple and precious. Goal: a minimal e-commerce presence, haute couture type and a light that follows the gaze. Approach: immersive site, interactive radiance and a very clear collection path."
       },
       "viewProject": "View Project",
       "year": "Year: 2026",
@@ -334,8 +334,8 @@
       "Publisher": {
         "title": "01. Site Publisher",
         "text1": "The website <strong>Genesis Connect</strong> is published by:",
-        "text2": "<strong>Genesis Connect Studio</strong><br/>SAS with a capital of 1,000 €<br/>Headquarters: 29 rue Tronchet, 75008 Paris<br/>Registered with the Paris RCS under number 123 456 789<br/>Intracommunity VAT number: FR 12 123456789",
-        "text3": "<strong>Publication Director:</strong> Niaty Junior Tamba<br/><strong>Contact:</strong> hello@genesisconnectstudio.com"
+        "text2": "<strong>Genesis Connect Studio</strong><br/>Publisher: Tamba Niaty Junior<br/>SIREN: 849 245 899<br/>SIRET: 849 245 899 00018<br/>APE / NAF code: 6201Z — Computer programming<br/>Headquarters: 29 rue Tronchet, 75008 Paris<br/>Phone: +33 6 99 24 65 85",
+        "text3": "<strong>Publication Director:</strong> Niaty Junior Tamba<br/><strong>Contact:</strong> hello@genesisconnectstudio.com — contact@genesisconnectstudio.com"
       },
       "Hosting": {
         "title": "02. Hosting",

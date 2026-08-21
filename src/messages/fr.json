@@ -96,7 +96,7 @@
         "p2": { "name": "TNS Drink", "type": "Site de marque boisson" },
         "p3": { "name": "Floral Lemon", "type": "Site immersif editorial" },
         "p4": { "name": "Motorvalor", "type": "Plateforme automobile premium" },
-        "p5": { "name": "TNS Web Site", "type": "Site web vitrine" }
+        "p5": { "name": "Aurore", "type": "Site e-commerce luxe" }
       }
     },
     "CTA": {
@@ -308,10 +308,10 @@
         "desc": "Contexte : une offre automobile à percevoir comme premium. Objectif : lisibilité de l'offre et impact visuel. Approche : plateforme web haut de gamme, structure claire et présence plus affirmée."
       },
       "Project5": {
-        "title": "TNS Web Site",
-        "category": "Site web vitrine",
-        "industry": "Entreprise / Services",
-        "desc": "Un site web moderne pensé pour présenter l’activité, renforcer la crédibilité et générer des demandes via une expérience fluide et rapide."
+        "title": "Aurore",
+        "category": "Site e-commerce luxe",
+        "industry": "Soins de la peau",
+        "desc": "Contexte : une maison de soins qui devait paraître simple et précieuse. Objectif : une vitrine e-commerce minimaliste, typographie haute couture et une lumière qui suit le regard. Approche : site immersif, éclat interactif et parcours collection très net."
       },
       "viewProject": "Voir le Projet",
       "year": "Année : 2026",
@@ -334,8 +334,8 @@
       "Publisher": {
         "title": "01. Éditeur du Site",
         "text1": "Le site <strong>Genesis Connect</strong> est édité par :",
-        "text2": "<strong>Genesis Connect Studio</strong><br/>SAS au capital de 1 000 €<br/>Siège social : 29 rue Tronchet, 75008 Paris<br/>Immatriculée au RCS de Paris sous le numéro 123 456 789<br/>Numéro de TVA intracommunautaire : FR 12 123456789",
-        "text3": "<strong>Directeur de la publication :</strong> Niaty Junior Tamba<br/><strong>Contact :</strong> hello@genesisconnectstudio.com"
+        "text2": "<strong>Genesis Connect Studio</strong><br/>Éditeur : Tamba Niaty Junior<br/>SIREN : 849 245 899<br/>SIRET : 849 245 899 00018<br/>Code APE / NAF : 6201Z — Programmation informatique<br/>Siège : 29 rue Tronchet, 75008 Paris<br/>Téléphone : +33 6 99 24 65 85",
+        "text3": "<strong>Directeur de la publication :</strong> Niaty Junior Tamba<br/><strong>Contact :</strong> hello@genesisconnectstudio.com — contact@genesisconnectstudio.com"
       },
       "Hosting": {
         "title": "02. Hébergement",

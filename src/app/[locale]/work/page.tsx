@@ -35,6 +35,17 @@ export default function WorkPage() {
   const projects: Project[] = [
     {
       id: "01",
+      title: t('Projects.Project5.title'),
+      category: t('Projects.Project5.category'),
+      industry: t('Projects.Project5.industry'),
+      desc: t('Projects.Project5.desc'),
+      imageSrc: "/images/project/aurore.png",
+      imageAlt: "Site e-commerce luxe Aurore, soins de la peau, vue accueil interactive",
+      url: projectLinks.aurore,
+      color: "bg-[#E8E0D4]"
+    },
+    {
+      id: "02",
       title: t('Projects.Project1.title'),
       category: t('Projects.Project1.category'),
       industry: t('Projects.Project1.industry'),
@@ -45,7 +56,7 @@ export default function WorkPage() {
       color: "bg-[#3A2C25]"
     },
     {
-      id: "02",
+      id: "03",
       title: t('Projects.Project2.title'),
       category: t('Projects.Project2.category'),
       industry: t('Projects.Project2.industry'),
@@ -56,7 +67,7 @@ export default function WorkPage() {
       color: "bg-[#2B2E36]"
     },
     {
-      id: "03",
+      id: "04",
       title: t('Projects.Project3.title'),
       category: t('Projects.Project3.category'),
       industry: t('Projects.Project3.industry'),
@@ -67,7 +78,7 @@ export default function WorkPage() {
       color: "bg-[#253A30]"
     },
     {
-      id: "04",
+      id: "05",
       title: t('Projects.Project4.title'),
       category: t('Projects.Project4.category'),
       industry: t('Projects.Project4.industry'),
