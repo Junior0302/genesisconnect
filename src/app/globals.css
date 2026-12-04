@@ -26,44 +26,8 @@
   --font-serif: var(--font-surgena);
 }
 
-/* -------------------------------------------------------------------------- */
-/*                                SCROLLBAR HIDE                              */
-/* -------------------------------------------------------------------------- */
-
-/* Universal Selector to catch EVERYTHING */
-* {
-  scrollbar-width: none !important; /* Firefox */
-  -ms-overflow-style: none !important; /* IE and Edge */
-}
-
-/* Chrome, Safari, Edge, Opera - Targeting pseudo-elements explicitly */
-*::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
-  background: transparent !important;
-}
-
-*::-webkit-scrollbar-track {
-  background: transparent !important;
-}
-
-*::-webkit-scrollbar-thumb {
-  background: transparent !important;
-}
-
-/* Specific HTML/Body targeting to be absolutely sure */
 html, body {
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
   overflow-x: hidden; /* Prevent horizontal scroll */
-}
-
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
 }
 
 
@@ -94,8 +58,7 @@ html.lenis, html.lenis body {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-surgena), Arial, Helvetica, sans-serif;
-  cursor: none; /* Hide default cursor */
+  font-family: var(--font-surgena), var(--font-noto-sc), Arial, Helvetica, sans-serif;
   width: 100%;
   font-size: 15px; /* Mobile base: 15px */
   line-height: 1.68;
@@ -114,10 +77,6 @@ body {
   body {
     font-size: 17px; /* Desktop: 17px */
   }
-}
-
-a, button, input, textarea, [role="button"] {
-  cursor: none; /* Ensure interactive elements don't show cursor */
 }
 
 body[data-maintenance="true"] {
@@ -203,5 +162,26 @@ body::before {
     --content-max: 1280px;
     --corner-safe-zone: 40px;
     --corner-length: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .gallery-section {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .gallery-track {
+    flex-direction: column;
+    width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+  }
+
+  .gallery-item {
+    width: 100% !important;
+    height: 70vh;
+    margin-right: 0 !important;
+    margin-bottom: 1.5rem;
   }
 }

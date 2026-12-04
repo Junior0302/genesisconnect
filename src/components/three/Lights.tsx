@@ -3,30 +3,34 @@ import { Environment } from "@react-three/drei";
 export default function Lights() {
   return (
     <>
-      {/* Key Light: Main source, soft, from top-right */}
-      <spotLight 
-        position={[5, 5, 15]} 
-        angle={0.3} 
-        penumbra={1} 
-        intensity={2} 
-        castShadow 
+      {/* Soft fill so textured GLB is never pitch black */}
+      <ambientLight intensity={0.55} />
+      <hemisphereLight args={["#FFF5EB", "#2A1C15", 0.7]} />
+
+      {/* Key Light: aimed at the bust framing (y ≈ 0) */}
+      <spotLight
+        position={[4, 6, 12]}
+        angle={0.55}
+        penumbra={0.85}
+        intensity={2.4}
+        castShadow
         shadow-bias={-0.0001}
+        target-position={[0, 0, 0]}
       />
-      
-      {/* Fill Light: Weaker, from opposite side, fills shadows */}
-      <pointLight position={[-5, 0, 15]} intensity={0.5} color="#E0D0C0" />
-      
-      {/* Rim Light: Backlight to separate model from background */}
-      <spotLight 
-        position={[0, 5, -10]} 
-        intensity={3} 
-        color="#FFFFFF" 
-        angle={0.5} 
+
+      {/* Fill */}
+      <pointLight position={[-6, 2, 10]} intensity={1.1} color="#E8D5C4" />
+
+      {/* Rim */}
+      <spotLight
+        position={[0, 4, -8]}
+        intensity={2.2}
+        color="#FFFFFF"
+        angle={0.6}
         penumbra={1}
       />
-      
-      {/* HDRI Environment for premium metal reflections */}
-      <Environment preset="city" />
+
+      <Environment preset="city" environmentIntensity={0.85} />
     </>
   );
 }

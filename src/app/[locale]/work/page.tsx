@@ -92,6 +92,10 @@ export default function WorkPage() {
   const projectBlurPlaceholder = createBlurPlaceholder("#1A100C", "#3A2C25");
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
     const ctx = gsap.context(() => {
       // 1. HERO REVEAL
       const tl = gsap.timeline();

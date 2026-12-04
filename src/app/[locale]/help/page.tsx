@@ -250,7 +250,7 @@ export default function HelpPage() {
   const mailtoHref = `mailto:${helpEmail}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
 
   return (
-    <main className="min-h-screen bg-[#2A1C15] px-6 pb-20 pt-36 text-[#FAF9F6] md:px-12">
+    <div className="min-h-screen bg-[#2A1C15] px-6 pb-20 pt-36 text-[#FAF9F6] md:px-12">
       <div className="mx-auto max-w-6xl">
         <div className="max-w-3xl">
           <p className="text-xs uppercase tracking-[0.3em] text-[#FAF9F6]/45">{page.eyebrow}</p>
@@ -363,6 +363,6 @@ export default function HelpPage() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

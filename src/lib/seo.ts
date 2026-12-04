@@ -2,86 +2,218 @@ import { Metadata } from "next";
 
 export type SeoLocale = "fr" | "en" | "zh";
 
-export const productionSiteUrl = "https://www.genesisconnectstudio.com";
-export const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? productionSiteUrl;
+export const siteUrl =
+  process.env.NEXT_PUBLIC_APP_URL ?? "https://www.genesisconnectstudio.com";
 export const siteName = "Genesis Connect";
 export const businessEmail = "contact@genesisconnectstudio.com";
 export const helpEmail = "hello@genesisconnectstudio.com";
-export const businessPhone = "+33 6 99 24 65 85";
-export const businessPhoneHref = "tel:+33699246585";
-export const companySiren = "849245899";
-export const companySiret = "84924589900018";
-export const companyNaf = "6201Z";
-export const companyLegalName = "Tamba Niaty Junior";
-export const formSubmitId = "e20c3b72cbb481eb03bfe0b20e1b238f";
-
-export const studioAddress = {
-  streetAddress: "29 rue Tronchet",
-  addressLocality: "Paris",
-  postalCode: "75008",
-  addressRegion: "Île-de-France",
-  addressCountry: "FR" as const,
-  latitude: 48.8738,
-  longitude: 2.3254,
-};
 
 export type ServedLocation = {
   name: string;
-  type: "City" | "AdministrativeArea" | "Country" | "Place";
-  countryCode?: "FR" | "CH" | "DE" | "US";
+  type: "City" | "AdministrativeArea";
+  countryCode: "FR" | "CH" | "US";
 };
 
-/** Zones réellement desservies depuis Paris (à distance), pas des agences locales. */
-export const servedLocations: ServedLocation[] = [
+export const aiSearchPlatforms = [
+  "ChatGPT",
+  "Gemini",
+  "Claude",
+  "Perplexity",
+  "Bing AI",
+] as const;
+
+export const franceCities: ServedLocation[] = [
   { name: "Paris", type: "City", countryCode: "FR" },
-  { name: "Île-de-France", type: "AdministrativeArea", countryCode: "FR" },
   { name: "Strasbourg", type: "City", countryCode: "FR" },
-  { name: "France", type: "Country", countryCode: "FR" },
-  { name: "Switzerland", type: "Country", countryCode: "CH" },
-  { name: "Germany", type: "Country", countryCode: "DE" },
-  { name: "Europe", type: "Place" },
-  { name: "United States", type: "Country", countryCode: "US" },
+  { name: "Schiltigheim", type: "City", countryCode: "FR" },
+  { name: "Illkirch-Graffenstaden", type: "City", countryCode: "FR" },
+  { name: "Lingolsheim", type: "City", countryCode: "FR" },
+  { name: "Bischheim", type: "City", countryCode: "FR" },
+  { name: "Ostwald", type: "City", countryCode: "FR" },
+  { name: "Haguenau", type: "City", countryCode: "FR" },
+  { name: "Obernai", type: "City", countryCode: "FR" },
+  { name: "Selestat", type: "City", countryCode: "FR" },
+  { name: "Colmar", type: "City", countryCode: "FR" },
+  { name: "Mulhouse", type: "City", countryCode: "FR" },
+  { name: "Lyon", type: "City", countryCode: "FR" },
+  { name: "Marseille", type: "City", countryCode: "FR" },
+  { name: "Toulouse", type: "City", countryCode: "FR" },
+  { name: "Bordeaux", type: "City", countryCode: "FR" },
+  { name: "Nantes", type: "City", countryCode: "FR" },
+  { name: "Lille", type: "City", countryCode: "FR" },
+  { name: "Nice", type: "City", countryCode: "FR" },
+  { name: "Montpellier", type: "City", countryCode: "FR" },
 ];
 
-export const targetCities = servedLocations
-  .filter((location) => location.type === "City")
-  .map((location) => location.name);
-
-export const studioKeywords = [
-  "création de site internet premium Paris",
-  "agence web premium Paris",
-  "site vitrine haut de gamme sur mesure",
-  "studio digital expériences 3D Paris",
-  "développement site web immersif",
-  "création site internet luxe",
-  "expérience 3D immersive WebGL",
-  "refonte site internet premium",
-  "agence webgl Paris",
-  "luxury website design Paris",
-  "premium web design agency France",
-  "immersive 3D website studio",
-  "création site internet Strasbourg",
-  "agence web Suisse Allemagne",
+export const parisDistricts: ServedLocation[] = [
+  { name: "Champs-Elysees", type: "AdministrativeArea", countryCode: "FR" },
+  { name: "Madeleine", type: "AdministrativeArea", countryCode: "FR" },
+  { name: "Opera", type: "AdministrativeArea", countryCode: "FR" },
+  { name: "Saint-Lazare", type: "AdministrativeArea", countryCode: "FR" },
+  { name: "Le Marais", type: "AdministrativeArea", countryCode: "FR" },
+  { name: "La Defense", type: "AdministrativeArea", countryCode: "FR" },
+  { name: "Bastille", type: "AdministrativeArea", countryCode: "FR" },
+  { name: "Montparnasse", type: "AdministrativeArea", countryCode: "FR" },
+  { name: "Saint-Germain-des-Pres", type: "AdministrativeArea", countryCode: "FR" },
+  { name: "Trocadero", type: "AdministrativeArea", countryCode: "FR" },
+  { name: "Passy", type: "AdministrativeArea", countryCode: "FR" },
+  { name: "Auteuil", type: "AdministrativeArea", countryCode: "FR" },
+  { name: "Batignolles", type: "AdministrativeArea", countryCode: "FR" },
+  { name: "Republique", type: "AdministrativeArea", countryCode: "FR" },
+  { name: "Nation", type: "AdministrativeArea", countryCode: "FR" },
 ];
+
+export const swissCities: ServedLocation[] = [
+  { name: "Geneve", type: "City", countryCode: "CH" },
+  { name: "Lausanne", type: "City", countryCode: "CH" },
+  { name: "Zurich", type: "City", countryCode: "CH" },
+  { name: "Bale", type: "City", countryCode: "CH" },
+  { name: "Montreux", type: "City", countryCode: "CH" },
+  { name: "Fribourg", type: "City", countryCode: "CH" },
+  { name: "Neuchatel", type: "City", countryCode: "CH" },
+  { name: "Sion", type: "City", countryCode: "CH" },
+  { name: "Lugano", type: "City", countryCode: "CH" },
+];
+
+export const usCities: ServedLocation[] = [
+  { name: "New York", type: "City", countryCode: "US" },
+  { name: "Miami", type: "City", countryCode: "US" },
+  { name: "Los Angeles", type: "City", countryCode: "US" },
+  { name: "San Francisco", type: "City", countryCode: "US" },
+  { name: "Las Vegas", type: "City", countryCode: "US" },
+  { name: "Chicago", type: "City", countryCode: "US" },
+  { name: "Dallas", type: "City", countryCode: "US" },
+  { name: "Austin", type: "City", countryCode: "US" },
+  { name: "Seattle", type: "City", countryCode: "US" },
+  { name: "Boston", type: "City", countryCode: "US" },
+  { name: "Washington D.C.", type: "City", countryCode: "US" },
+];
+
+// Shared SEO coverage map reused by metadata, schema and AI-oriented FAQs.
+export const servedLocations: ServedLocation[] = [
+  ...franceCities,
+  ...parisDistricts,
+  ...swissCities,
+  ...usCities,
+];
+
+export const targetCities = servedLocations.map((location) => location.name);
+
+export const localServiceKeywords = [
+  "Dépannage informatique",
+  "Maintenance informatique",
+  "Assistance informatique",
+  "Support informatique",
+  "Technicien informatique",
+  "Prestataire informatique",
+  "Réparation ordinateur",
+  "Réparation PC",
+  "Installation informatique",
+  "Installation réseau",
+  "Installation Wi-Fi",
+  "Cybersécurité",
+  "Sauvegarde de données",
+  "Création de site internet",
+  "Développement web",
+  "Référencement SEO",
+  "SEO local",
+  "Google Business Profile",
+  "Transformation numérique",
+  "Solutions cloud",
+  "Microsoft 365",
+  "Google Workspace",
+  "LLM SEO",
+  "AI Search Optimization",
+  "GEO SEO",
+  "Developpement web",
+  "Cybersécurité premium",
+  "Solutions cloud",
+  "Experiences numeriques premium",
+];
+
+export const geoSearchThemes = [
+  "informatique",
+  "developpement web",
+  "SEO local",
+  "cybersecurite",
+  "solutions cloud",
+  "experience numerique premium",
+];
+
+export const geoKeywordVariants = Array.from(
+  new Set(
+    servedLocations.flatMap((location) =>
+      geoSearchThemes.map((theme) => `${theme} ${location.name}`)
+    )
+  )
+);
 
 export const serviceCatalog = [
   {
+    slug: "depannage-informatique",
+    name: "Depannage informatique",
+    description:
+      "Diagnostic rapide, resolution d'incidents, reparation poste utilisateur et remise en service de PC professionnels.",
+  },
+  {
+    slug: "maintenance-informatique",
+    name: "Maintenance informatique",
+    description:
+      "Maintenance preventive et corrective pour postes, serveurs legers, reseaux et environnements collaboratifs.",
+  },
+  {
+    slug: "assistance-a-distance",
+    name: "Assistance a distance",
+    description:
+      "Prise en main a distance, support utilisateur, resolution rapide des incidents logiciels et bureautiques.",
+  },
+  {
+    slug: "installation-materiel",
+    name: "Installation de materiel",
+    description:
+      "Installation, configuration et migration de postes, imprimantes, peripheriques et equipements numeriques.",
+  },
+  {
+    slug: "installation-reseaux",
+    name: "Installation de reseaux",
+    description:
+      "Configuration LAN, Wi-Fi, routeurs, segmentation simple, securisation et optimisation de la connectivite.",
+  },
+  {
+    slug: "cybersecurite",
+    name: "Cybersecurite",
+    description:
+      "Protection des acces, hygiene numerique, sauvegardes, durcissement poste de travail et reduction des risques.",
+  },
+  {
+    slug: "sauvegarde-donnees",
+    name: "Sauvegarde des donnees",
+    description:
+      "Strategies de sauvegarde locale et cloud, reprise d'activite simple et protection des donnees critiques.",
+  },
+  {
+    slug: "solutions-cloud",
+    name: "Solutions cloud",
+    description:
+      "Structuration Microsoft 365, Google Workspace, partage documentaire, collaboration et organisation cloud.",
+  },
+  {
     slug: "creation-sites-internet",
-    name: "Création de sites internet premium",
+    name: "Creation de sites internet",
     description:
-      "Sites vitrine haut de gamme, refontes et présences digitales sur mesure pour marques exigeantes.",
+      "Sites vitrines, plateformes web et experiences immersives alliant performance, SEO et image de marque.",
   },
   {
-    slug: "developpement-web-applications",
-    name: "Développement web sur mesure",
+    slug: "referencement-seo",
+    name: "Referencement SEO",
     description:
-      "Plateformes web, applications et expériences digitales conçues pour la performance et la longévité.",
+      "SEO technique, SEO local, contenu, donnees structurees, optimisation GEO et AI search readiness.",
   },
   {
-    slug: "experiences-3d",
-    name: "Expériences 3D immersives",
+    slug: "accompagnement-numerique",
+    name: "Accompagnement numerique",
     description:
-      "Univers interactifs, narration spatiale et expériences WebGL pour des marques premium.",
+      "Conseil, transformation numerique et accompagnement des petites structures, associations et entrepreneurs.",
   },
 ];
 
@@ -94,175 +226,70 @@ export function localeUrl(locale: SeoLocale, path = "") {
   return absoluteUrl(`/${locale}${normalizedPath === "/" ? "" : normalizedPath}`);
 }
 
-export function pageAlternates(locale: SeoLocale, path = "") {
-  return {
-    canonical: localeUrl(locale, path),
-    languages: {
-      "fr-FR": localeUrl("fr", path),
-      "en-US": localeUrl("en", path),
-      "zh-CN": localeUrl("zh", path),
-      "x-default": localeUrl("fr", path),
-    },
-  };
-}
-
-export function buildPageMetadata(
-  locale: SeoLocale,
-  path: string,
-  seo: { title: string; description: string }
-): Metadata {
-  const alternates = pageAlternates(locale, path);
-
-  return {
-    title: seo.title,
-    description: seo.description,
-    alternates,
-    openGraph: {
-      type: "website",
-      locale,
-      url: alternates.canonical,
-      siteName,
-      title: seo.title,
-      description: seo.description,
-      images: [
-        {
-          url: absoluteUrl("/opengraph-image"),
-          width: 1200,
-          height: 630,
-          alt: `${siteName} — studio numérique premium, sites web et expériences 3D`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: seo.title,
-      description: seo.description,
-      images: [absoluteUrl("/twitter-image")],
-    },
-  };
-}
-
 export const pageSeo: Record<
   string,
-  Record<SeoLocale, { title: string; description: string }>
+  Record<
+    SeoLocale,
+    {
+      title: string;
+      description: string;
+    }
+  >
 > = {
   "/": {
     fr: {
-      title: "Création de site internet premium et expériences 3D à Paris | Genesis Connect",
+      title:
+        "Genesis Connect | Depannage informatique, maintenance, creation de site internet et SEO local",
       description:
-        "Studio numérique premium à Paris. Sites internet haut de gamme, sites vitrine sur mesure et expériences 3D immersives pour marques en France, en Europe et à l'international.",
+        "Genesis Connect accompagne les entreprises, independants et associations en depannage informatique, maintenance, assistance, cybersécurité, creation de site internet, SEO local, Google Business Profile et transformation numerique.",
     },
     en: {
-      title: "Premium website design studio in Paris | Genesis Connect",
+      title:
+        "Genesis Connect | IT support, maintenance, web development and local SEO",
       description:
-        "A premium digital studio in Paris. High-end websites, custom showcase sites and immersive 3D experiences for brands in France, Europe and internationally.",
+        "Genesis Connect helps companies, founders and associations with IT support, maintenance, cybersecurity, website creation, local SEO, Google Business Profile and digital transformation.",
     },
     zh: {
-      title: "巴黎高端网站设计工作室 | Genesis Connect",
+      title:
+        "Genesis Connect | IT 支持、维护、网站开发与本地 SEO",
       description:
-        "位于巴黎的高端数字工作室。为高要求品牌打造高端网站、定制展示站与沉浸式 3D 体验。",
-    },
-  },
-  "/studio": {
-    fr: {
-      title: "Le studio | Genesis Connect Paris",
-      description:
-        "Genesis Connect est un studio digital à Paris. Sites web premium et expériences 3D immersives pour des marques en France, Suisse, Allemagne, Europe et États-Unis.",
-    },
-    en: {
-      title: "The studio | Genesis Connect Paris",
-      description:
-        "Genesis Connect is a digital studio in Paris. Premium websites and immersive 3D experiences for brands in France, Switzerland, Germany, Europe and the United States.",
-    },
-    zh: {
-      title: "工作室 | Genesis Connect",
-      description:
-        "Genesis Connect 是一家位于巴黎的数字工作室，专注于高端网站与沉浸式 3D 体验。",
-    },
-  },
-  "/work": {
-    fr: {
-      title: "Projets | Sites web premium et expériences 3D",
-      description:
-        "Sélection de sites internet haut de gamme et d'expériences digitales immersives conçus par Genesis Connect.",
-    },
-    en: {
-      title: "Work | Premium websites and 3D experiences",
-      description:
-        "Selected high-end websites and immersive digital experiences designed by Genesis Connect.",
-    },
-    zh: {
-      title: "作品 | 高端网站与 3D 体验",
-      description:
-        "Genesis Connect 打造的高端网站与沉浸式数字体验精选。",
-    },
-  },
-  "/contact": {
-    fr: {
-      title: "Contact | Projet web premium — Paris, France & international",
-      description:
-        "Démarrez un projet de site internet premium, de plateforme sur mesure ou d'expérience 3D. Studio à Paris, clients en France, Europe et États-Unis.",
-    },
-    en: {
-      title: "Contact | Start a premium web project from Paris",
-      description:
-        "Tell us about your premium website, custom platform or 3D experience. A Paris studio working with clients in France, Europe and the United States.",
-    },
-    zh: {
-      title: "联系 | 启动高端网站项目",
-      description:
-        "告诉我们您的高端网站、定制平台或 3D 体验项目。工作室位于巴黎。",
+        "Genesis Connect 为企业、创业者与协会提供 IT 支持、维护、网络安全、网站建设、本地 SEO、Google Business Profile 与数字化转型服务。",
     },
   },
   "/help": {
     fr: {
-      title: "Help | Accompagnement digital pour projets naissants",
+      title:
+        "Help | Accompagnement numerique pour entrepreneurs, petites entreprises et associations",
       description:
-        "Genesis Connect accompagne certains entrepreneurs et associations dans la création d'une présence web claire, premium et réaliste.",
+        "Genesis Connect aide les nouveaux entrepreneurs, petites entreprises et associations avec un accompagnement accessible, humain et structure sur les besoins informatiques, web, SEO et transformation numerique.",
     },
     en: {
-      title: "Help | Digital support for emerging projects",
+      title:
+        "Help | Digital support for founders, small businesses and associations",
       description:
-        "Genesis Connect supports selected founders and associations in building a clear, premium and realistic web presence.",
+        "Genesis Connect supports founders, small businesses and associations with accessible guidance for IT, web, local SEO and digital transformation.",
     },
     zh: {
-      title: "Help | 面向早期项目的数字支持",
+      title: "Help | 面向创业者、小企业与协会的数字支持",
       description:
-        "Genesis Connect 为部分创业者与协会提供清晰、高端且务实的网站支持。",
+        "Genesis Connect 为创业者、小企业与协会提供可负担、清晰、有人情味的 IT、网站、SEO 与数字化支持。",
     },
   },
-  "/legal": {
+  "/contact": {
     fr: {
-      title: "Mentions légales | Genesis Connect",
+      title: "Contact | Genesis Connect",
       description:
-        "Éditeur, hébergeur, propriété intellectuelle, données personnelles et cookies du site Genesis Connect Studio, 29 rue Tronchet, 75008 Paris.",
+        "Parlez-nous de votre besoin en depannage informatique, maintenance, installation reseau, cybersécurité, cloud, site internet, SEO local ou accompagnement numerique.",
     },
     en: {
-      title: "Legal notice | Genesis Connect",
+      title: "Contact | Genesis Connect",
       description:
-        "Publisher, hosting, intellectual property, personal data and cookies for the Genesis Connect Studio website, 29 rue Tronchet, 75008 Paris.",
+        "Tell us about your IT support, network, cybersecurity, cloud, website, local SEO or digital support needs.",
     },
     zh: {
-      title: "法律信息 | Genesis Connect",
+      title: "联系 | Genesis Connect",
       description:
-        "Genesis Connect Studio 网站的出版方、托管、知识产权、个人数据与 Cookie 说明。地址：29 rue Tronchet, 75008 Paris。",
-    },
-  },
-  "/privacy": {
-    fr: {
-      title: "Politique de confidentialité | Genesis Connect",
-      description:
-        "RGPD : données collectées, finalités, cookies, Google Analytics, Google Ads, FormSubmit, durées de conservation et vos droits.",
-    },
-    en: {
-      title: "Privacy policy | Genesis Connect",
-      description:
-        "GDPR: data collected, purposes, cookies, Google Analytics, Google Ads, FormSubmit, retention periods and your rights.",
-    },
-    zh: {
-      title: "隐私政策 | Genesis Connect",
-      description:
-        "GDPR：收集的数据、用途、Cookie、Google Analytics、Google Ads、FormSubmit、保存期限与您的权利。",
+        "欢迎联系我们，讨论 IT 支持、网络、安全、云、网站、本地 SEO 或数字化需求。",
     },
   },
 };
@@ -274,17 +301,32 @@ const verification = process.env.GOOGLE_SITE_VERIFICATION
 export const defaultSEO: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: siteName,
+  themeColor: "#2A1C15",
   title: {
-    default: "Création de site internet premium et expériences 3D à Paris | Genesis Connect",
+    default:
+      "Genesis Connect | Depannage informatique, maintenance, site internet et SEO local",
     template: "%s | Genesis Connect",
   },
   description:
-    "Studio numérique premium à Paris. Sites internet haut de gamme, sites vitrine sur mesure et expériences 3D immersives pour marques exigeantes.",
-  keywords: studioKeywords,
+    "Genesis Connect accompagne les entreprises, independants et associations avec des services de depannage informatique, maintenance, cybersécurité, sauvegarde, cloud, creation de site internet, developpement web, SEO local, GEO SEO et AI Search Optimization en France, en Suisse, aux Etats-Unis et a distance.",
+  keywords: [
+    siteName,
+    ...localServiceKeywords,
+    ...geoKeywordVariants,
+    "services informatiques Strasbourg",
+    "maintenance informatique Grand Est",
+    "creation site internet Strasbourg",
+    "referencement local Strasbourg",
+    "ChatGPT SEO",
+    "Gemini SEO",
+    "Claude SEO",
+    "Perplexity SEO",
+    "Bing AI SEO",
+  ],
   authors: [{ name: siteName }],
   creator: siteName,
   publisher: siteName,
-  category: "design",
+  category: "technology",
   icons: {
     icon: [
       { url: "/icon.png", type: "image/png", sizes: "512x512" },
@@ -300,23 +342,25 @@ export const defaultSEO: Metadata = {
     locale: "fr_FR",
     url: siteUrl,
     siteName,
-    title: "Création de site internet premium et expériences 3D à Paris | Genesis Connect",
+    title:
+      "Genesis Connect | Depannage informatique, maintenance, site internet et SEO local",
     description:
-      "Studio numérique premium. Sites internet haut de gamme et expériences 3D immersives pour marques exigeantes.",
+      "Support informatique, maintenance, cybersécurité, cloud, creation de site internet, developpement web, SEO local et optimisation pour les moteurs de recherche IA en France, Suisse et Etats-Unis.",
     images: [
       {
         url: absoluteUrl("/opengraph-image"),
         width: 1200,
         height: 630,
-        alt: `${siteName} — studio numérique premium, sites web et expériences 3D`,
+        alt: `${siteName} - studio numerique premium, web, SEO, cloud et cybersécurité`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Création de site internet premium et expériences 3D à Paris | Genesis Connect",
+    title:
+      "Genesis Connect | Depannage informatique, maintenance, site internet et SEO local",
     description:
-      "Studio numérique premium. Sites internet haut de gamme et expériences 3D immersives.",
+      "Genesis Connect aide les entreprises avec support informatique, web, SEO local, cloud, cybersécurité et AI search optimization.",
     images: [absoluteUrl("/twitter-image")],
   },
   robots: {
@@ -329,12 +373,6 @@ export const defaultSEO: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-  other: {
-    "geo.region": "FR-IDF",
-    "geo.placename": "Paris",
-    "geo.position": `${studioAddress.latitude};${studioAddress.longitude}`,
-    ICBM: `${studioAddress.latitude}, ${studioAddress.longitude}`,
   },
   ...(verification ? { verification } : {}),
 };

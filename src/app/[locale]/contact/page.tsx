@@ -25,6 +25,10 @@ export default function ContactPage() {
   ];
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
     const ctx = gsap.context(() => {
       const tl = gsap.timeline();
       tl.from(".hero-title", {

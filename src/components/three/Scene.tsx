@@ -13,13 +13,14 @@ export default function Scene() {
   const { progress } = useProgress();
   const { setAssetsLoaded } = useTransition();
   const pathname = usePathname();
-  const isHome = pathname === "/" || /^\/(fr|en|zh)\/?$/.test(pathname);
 
   useEffect(() => {
     if (progress === 100) {
       setAssetsLoaded(true);
     }
   }, [progress, setAssetsLoaded]);
+
+  const isHome = pathname === "/" || /^\/(fr|en|zh)\/?$/.test(pathname);
 
   useEffect(() => {
     if (!isHome) {

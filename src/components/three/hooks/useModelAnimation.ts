@@ -3,8 +3,8 @@ import { useEffect } from "react";
 import * as THREE from "three";
 
 /**
- * Hook to handle FBX animations
- * Automatically plays the first available animation (usually Idle/Standing)
+ * Plays the model's own embedded animation clips (idle / standing, etc.).
+ * No-op when the asset has no clips.
  */
 export function useModelAnimation(
   animations: THREE.AnimationClip[],
@@ -13,22 +13,17 @@ export function useModelAnimation(
   const { actions, names } = useAnimations(animations, groupRef);
 
   useEffect(() => {
-    // Play the first available animation by default if it exists
-    if (names.length > 0) {
-      const actionName = names[0];
-      const action = actions[actionName];
-      
-      if (action) {
-        // Reset and fade in for smooth start
-        action.reset().fadeIn(0.5).play();
-      }
+    if (names.length === 0) return;
+
+    const actionName = names[0];
+    const action = actions[actionName];
+
+    if (action) {
+      action.reset().fadeIn(0.5).play();
     }
-    
-    // Cleanup on unmount
+
     return () => {
-      if (names.length > 0) {
-        actions[names[0]]?.fadeOut(0.5);
-      }
+      actions[actionName]?.fadeOut(0.5);
     };
   }, [actions, names]);
 

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { buildPageMetadata, pageSeo, type SeoLocale } from "@/lib/seo";
+import { getTranslations } from "next-intl/server";
+import { buildPageMetadata } from "@/lib/pageMetadata";
+import { siteName } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -7,8 +9,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const safeLocale = (["fr", "en", "zh"].includes(locale) ? locale : "fr") as SeoLocale;
-  return buildPageMetadata(safeLocale, "/legal", pageSeo["/legal"][safeLocale]);
+  const t = await getTranslations({ locale, namespace: "LegalPage" });
+  return buildPageMetadata(
+    locale,
+    "/legal",
+    `${t("Hero.title")} | ${siteName}`,
+    t("Hero.description")
+  );
 }
 
 export default function LegalLayout({ children }: { children: React.ReactNode }) {

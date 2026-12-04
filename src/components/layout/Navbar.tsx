@@ -25,6 +25,7 @@ export default function Navbar() {
   const navItems = useMemo<MenuItem[]>(
     () => [
       { name: t("home"), href: "/" },
+      { name: t("services"), href: "/services" },
       { name: t("work"), href: "/work" },
       { name: t("help"), href: "/help" },
       { name: t("contact"), href: "/contact" },
@@ -211,7 +212,7 @@ export default function Navbar() {
                 onClick={() => switchLocale(l)}
                 aria-pressed={locale === l}
                 className={`text-[0.9rem] uppercase tracking-[0.18em] transition-colors ${
-                  locale === l ? "text-[#FAF9F6] font-bold" : "text-[#FAF9F6]/68 hover:text-[#FAF9F6]"
+                  locale === l ? "text-[#FAF9F6] font-bold" : "text-[#FAF9F6]/85 hover:text-[#FAF9F6]"
                 }`}
               >
                 {l === "zh" ? "中文" : l}
@@ -292,7 +293,7 @@ export default function Navbar() {
                 className={`text-sm uppercase tracking-widest transition-colors ${
                   locale === l
                     ? "text-[#FAF9F6] font-bold border-b border-[#FAF9F6]"
-                    : "text-[#FAF9F6]/50 hover:text-[#FAF9F6]"
+                    : "text-[#FAF9F6]/80 hover:text-[#FAF9F6]"
                 }`}
               >
                 {l === "zh" ? "中文" : l}
@@ -300,7 +301,7 @@ export default function Navbar() {
             ))}
           </div>
 
-          <div className="mobile-link mt-8 flex flex-col items-center gap-2 text-[#FAF9F6]/40 text-[10px] tracking-[0.3em] uppercase opacity-0 font-medium">
+          <div className="mobile-link mt-8 flex flex-col items-center gap-2 text-[#FAF9F6]/75 text-[10px] tracking-[0.3em] uppercase opacity-0 font-medium">
             <span>Genesis Connect</span>
             <span className="w-8 h-[1px] bg-[#FAF9F6]/20" />
             <span>© 2026</span>

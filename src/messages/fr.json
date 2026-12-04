@@ -3,16 +3,15 @@
     "title": "Accueil",
     "description": "Bienvenue sur Genesis Connect",
     "Hero": {
-      "kicker": "Studio numérique premium · Paris",
+      "kicker": "Web, SEO, cybersécurité, cloud",
       "title": "Genesis\nConnect",
-      "headline": "Studio de création de sites web premium et expériences 3D à Paris",
-      "subtitle": "Sites internet haut de gamme et expériences 3D immersives pour marques exigeantes.",
-      "tagline": "Création de site internet premium, site vitrine haut de gamme sur mesure et expériences 3D.",
-      "description": "Genesis Connect conçoit des sites internet haut de gamme, des plateformes digitales sur mesure et des expériences 3D immersives. Un studio à Paris, au service des marques qui veulent une présence nette, mémorable et durable.",
+      "subtitle": "La technologie au service de votre image et de votre visibilité.",
+      "tagline": "Sites internet, développement web, SEO local, cybersécurité, solutions cloud et expériences numériques premium.",
+      "description": "Genesis Connect conçoit des expériences numériques claires, rapides et crédibles pour les entreprises, entrepreneurs et organisations.",
       "cta": "Démarrer un projet",
       "highlights": {
         "who": "Studio premium pour entreprises, marques et structures ambitieuses.",
-        "what": "Sites internet premium, développement web sur mesure et expériences 3D.",
+        "what": "Web, SEO, informatique, cybersécurité, cloud et 3D.",
         "why": "Une approche claire, performante et crédible sur mobile comme sur desktop."
       }
     },
@@ -31,8 +30,7 @@
     "WhatWeCraft": {
       "title": "Ce que nous créons",
       "text1": "Nous concevons des sites web haut de gamme, des environnements 3D immersifs et des plateformes numériques performantes, bâtis pour la longévité.",
-      "text2": "Notre travail allie design, technologie et narration pour créer des présences numériques qui restent pertinentes, impactantes et intemporelles.",
-      "text3": "Chaque projet est pensé comme une pièce unique : direction artistique, développement immersif, rythme, typographie et performance. Pas une vitrine générique — une présence digitalement exigeante."
+      "text2": "Notre travail allie design, technologie et narration pour créer des présences numériques qui restent pertinentes, impactantes et intemporelles."
     },
     "Immersion": {
       "label": "L'immersion comme langage",
@@ -68,12 +66,8 @@
       "text2": "Notre perspective est mondiale. Nos standards sont sans compromis."
     },
     "SeoSection": {
-      "title": "Un studio de création de sites web premium à Paris",
-      "text": "Genesis Connect est un studio numérique dédié à la création de sites internet haut de gamme et d'expériences 3D immersives. Nous travaillons avec des marques, des maisons et des fondateurs qui cherchent une présence digitale distinctive — claire, élégante, et conçue pour durer.",
-      "text2": "Notre métier : concevoir des sites vitrine sur mesure, des plateformes web immersives et des univers 3D qui servent l'image autant que la conversion. Chaque page, chaque mouvement, chaque silence est pensé pour élever la perception de la marque.",
-      "text3": "Basé à Paris, le studio accompagne des projets à Paris, en Île-de-France, à Strasbourg et partout en France, ainsi qu'en Suisse, en Allemagne, en Europe et aux États-Unis. Les projets se font depuis le studio parisien, à distance, avec le même niveau d'exigence. L'ambition n'est pas d'en faire plus, mais de faire plus juste : un site premium, une expérience mémorable, une présence qui reste.",
-      "linkWork": "Découvrir nos sites web premium et expériences 3D",
-      "linkContact": "Démarrer un projet de site internet haut de gamme"
+      "title": "Solutions informatiques et digitales pour particuliers et professionnels",
+      "text": "Genesis Connect accompagne les entreprises, entrepreneurs, artisans, commerçants, associations et organisations dans la création d'expériences numériques premium, le développement web, la visibilité en ligne, l'infrastructure informatique et l'optimisation digitale.\n\nNous combinons design, technologie, stratégie et innovation afin de créer des plateformes élégantes, performantes et durables."
     },
     "Complementary": {
       "title": "Savoir-faire complémentaire",
@@ -96,7 +90,7 @@
         "p2": { "name": "TNS Drink", "type": "Site de marque boisson" },
         "p3": { "name": "Floral Lemon", "type": "Site immersif editorial" },
         "p4": { "name": "Motorvalor", "type": "Plateforme automobile premium" },
-        "p5": { "name": "Aurore", "type": "Site e-commerce luxe" }
+        "p5": { "name": "TNS Web Site", "type": "Site web vitrine" }
       }
     },
     "CTA": {
@@ -109,71 +103,38 @@
   "ContactPage": {
     "Hero": {
       "title": "Parlons de votre projet.",
-      "subtitle": "Chaque projet commence par une conversation.\n\nQue vous recherchiez un site internet premium, une expérience 3D immersive ou une plateforme digitale sur mesure, nous serons ravis d'échanger avec vous.",
+      "subtitle": "Chaque projet commence par une conversation.\n\nQue vous recherchiez une expérience numérique immersive, un site internet, un accompagnement SEO, une solution informatique ou une collaboration à long terme, nous serons ravis d'échanger avec vous.",
       "description": "Un échange clair permet d'identifier rapidement le contexte, les objectifs, les priorités et le niveau d'accompagnement attendu.",
-      "button": "Écrire au studio",
+      "button": "Contactez-nous",
       "mailLabel": "Adresse directe",
-      "mailPreview": "contact@genesisconnectstudio.com",
-      "phoneLabel": "Téléphone"
+      "mailPreview": "contact@genesisconnectstudio.com"
     },
     "Conversation": {
-      "title": "Formulaire",
-      "heading": "Parlez-nous du projet.",
-      "text": "Nom, entreprise, budget indicatif et type de projet. Nous vous répondons avec un premier cadrage clair."
-    },
-    "Form": {
-      "eyebrow": "Nouveau projet",
-      "title": "Parlez-nous de votre projet.",
-      "name": "Nom",
-      "email": "Email",
-      "company": "Entreprise",
-      "budgetLabel": "Budget indicatif",
-      "projectType": "Type de projet",
-      "message": "Votre projet",
-      "submit": "Envoyer la demande",
-      "sending": "Envoi en cours…",
-      "error": "L'envoi a échoué. Réessayez, ou écrivez-nous à contact@genesisconnectstudio.com.",
-      "anonymous": "un visiteur",
-      "mailSubject": "Nouveau projet — {name}",
-      "mailGreeting": "Bonjour Genesis Connect,",
-      "successLabel": "Demande envoyée",
-      "successTitle": "Merci. Nous avons bien reçu votre projet.",
-      "successText": "Nous vous répondons à l'adresse indiquée, en général sous 48 heures.",
-      "project": {
-        "placeholder": "Choisir",
-        "website": "Site vitrine premium",
-        "platform": "Plateforme / site sur mesure",
-        "exp3d": "Expérience 3D immersive",
-        "redesign": "Refonte digitale",
-        "other": "Autre"
-      },
-      "budget": {
-        "placeholder": "Choisir",
-        "range1": "10 — 25 k€",
-        "range2": "25 — 50 k€",
-        "range3": "50 — 100 k€",
-        "range4": "Plus de 100 k€",
-        "tbd": "À définir ensemble"
-      },
-      "privacyNote": "Vos données servent à répondre à votre demande. Mesure d’audience et Google Ads uniquement avec votre consentement.",
-      "privacyNoteLink": "Politique de confidentialité"
+      "title": "Mailto optimisé",
+      "heading": "Un premier message structuré pour aller plus vite.",
+      "text": "Le bouton ouvre un email pré-rempli afin de faciliter la prise de contact et de cadrer immédiatement les besoins, le budget, les délais et les services recherchés."
     },
     "MailTemplate": {
       "subject": "Nouvelle demande - Genesis Connect",
-      "body": "Bonjour Genesis Connect,\n\nNom : \nEntreprise : \n\nType de projet : \nBudget indicatif : \n\nPresentation du projet : \n\nMerci."
+      "body": "Bonjour Genesis Connect,\n\nNom : \nEntreprise : \nSecteur d'activite : \n\nPresentation du projet : \n\nObjectifs : \n\nServices recherches : \n\nBudget estime : \n\nDelais souhaites : \n\nInformations complementaires : \n\nMerci."
     },
     "Services": {
-      "title": "Ce que nous concevons",
+      "title": "Services recherchés",
       "items": {
-        "website": "Création de site internet premium",
-        "dev": "Développement web immersif",
-        "exp3d": "Expérience 3D",
-        "redesign": "Refonte digitale"
+        "website": "Création de site internet",
+        "dev": "Développement web",
+        "seo": "SEO & visibilité locale",
+        "support": "Dépannage informatique",
+        "maintenance": "Maintenance informatique",
+        "cyber": "Cybersécurité",
+        "network": "Solutions cloud",
+        "cloud": "Expérience 3D immersive",
+        "exp3d": "Autre"
       }
     },
     "Support": {
       "title": "Ce que nous pouvons accompagner",
-      "text": "Genesis Connect conçoit des sites internet haut de gamme, des plateformes sur mesure et des expériences 3D immersives. Studio à Paris, pour des marques en France, en Suisse, en Allemagne, en Europe et aux États-Unis."
+      "text": "Genesis Connect intervient sur des besoins web, SEO, informatique, cybersécurité, cloud et expériences numériques premium avec une approche sobre, claire et durable."
     },
     "Closing": {
       "title": "La technologie au service de l'humain.",
@@ -250,7 +211,7 @@
     },
     "GlobalLocation": {
       "heading": "Basé en France.\nTravaillant dans le Monde Entier.",
-      "text": "Ancré dans la culture du design français, Genesis Connect collabore depuis Paris avec des marques en France (Paris, Strasbourg), en Suisse, en Allemagne, en Europe et aux États-Unis.",
+      "text": "Ancré dans la culture du design français, Genesis Connect collabore à l'international avec des marques de luxe, des fondateurs visionnaires, des studios créatifs et des institutions cherchant la distinction dans leur expression numérique.",
       "sub1": "Notre approche est globale.",
       "sub2": "Nos standards sont sans compromis."
     },
@@ -287,42 +248,41 @@
         "title": "Blessing Pearl",
         "category": "Site vitrine premium",
         "industry": "Marque & identité",
-        "desc": "Contexte : une marque qui avait besoin d'une présence plus nette. Objectif : installer la confiance dès l'accueil. Approche : site vitrine premium, rythme éditorial et exécution fluide pour valoriser l'univers."
+        "desc": "Un site de marque epure pense pour presenter l'univers, installer la confiance et valoriser l'image avec une execution fluide."
       },
       "Project2": {
         "title": "TNS Drink",
         "category": "Site de marque boisson",
         "industry": "Food & beverage",
-        "desc": "Contexte : une offre boisson à rendre immédiatement lisible. Objectif : clarifier le message et faciliter la découverte. Approche : site de marque impactant, hiérarchie visuelle claire et parcours de découverte direct."
+        "desc": "Une presence digitale directe et impactante, construite pour mettre en avant l'offre, clarifier le message et faciliter la decouverte."
       },
       "Project3": {
         "title": "Floral Lemon",
         "category": "Site immersif editorial",
         "industry": "Lifestyle & marque",
-        "desc": "Contexte : une marque lifestyle qui demandait plus d'atmosphère. Objectif : une lecture élégante, pas une vitrine générique. Approche : site immersif éditorial, rythme, lumière et mise en scène du contenu."
+        "desc": "Une interface editoriale lumineuse qui met l'accent sur le rythme, l'atmosphere visuelle et une presentation elegante du contenu."
       },
       "Project4": {
         "title": "Motorvalor",
         "category": "Plateforme automobile premium",
         "industry": "Automobile",
-        "desc": "Contexte : une offre automobile à percevoir comme premium. Objectif : lisibilité de l'offre et impact visuel. Approche : plateforme web haut de gamme, structure claire et présence plus affirmée."
+        "desc": "Une vitrine digitale plus affirmée, orientee performance visuelle, lisibilite de l'offre et perception premium."
       },
       "Project5": {
-        "title": "Aurore",
-        "category": "Site e-commerce luxe",
-        "industry": "Soins de la peau",
-        "desc": "Contexte : une maison de soins qui devait paraître simple et précieuse. Objectif : une vitrine e-commerce minimaliste, typographie haute couture et une lumière qui suit le regard. Approche : site immersif, éclat interactif et parcours collection très net."
+        "title": "TNS Web Site",
+        "category": "Site web vitrine",
+        "industry": "Entreprise / Services",
+        "desc": "Un site web moderne pensé pour présenter l’activité, renforcer la crédibilité et générer des demandes via une expérience fluide et rapide."
       },
       "viewProject": "Voir le Projet",
-      "year": "Année : 2026",
+      "year": "Année : 2024",
       "scope": "Portée : Full Stack"
     },
     "Approach": {
       "title": "Notre Approche du Travail",
       "statement1": "Nous ne créons pas de volume.",
       "statement2": "Nous curons des expériences.",
-      "text": "Chaque projet est développé avec intention — du concept à l'exécution — assurant cohérence, performance et pertinence durable.",
-      "cta": "Démarrer un projet web premium"
+      "text": "Chaque projet est développé avec intention — du concept à l'exécution — assurant cohérence, performance et pertinence durable."
     }
   },
   "LegalPage": {
@@ -334,8 +294,8 @@
       "Publisher": {
         "title": "01. Éditeur du Site",
         "text1": "Le site <strong>Genesis Connect</strong> est édité par :",
-        "text2": "<strong>Genesis Connect Studio</strong><br/>Éditeur : Tamba Niaty Junior<br/>SIREN : 849 245 899<br/>SIRET : 849 245 899 00018<br/>Code APE / NAF : 6201Z — Programmation informatique<br/>Siège : 29 rue Tronchet, 75008 Paris<br/>Téléphone : +33 6 99 24 65 85",
-        "text3": "<strong>Directeur de la publication :</strong> Niaty Junior Tamba<br/><strong>Contact :</strong> hello@genesisconnectstudio.com — contact@genesisconnectstudio.com"
+        "text2": "<strong>Genesis Connect Studio</strong><br/>SAS au capital de 1 000 €<br/>Siège social : 29 rue Tronchet, 75008 Paris<br/>Immatriculée au RCS de Paris sous le numéro 123 456 789<br/>Numéro de TVA intracommunautaire : FR 12 123456789",
+        "text3": "<strong>Directeur de la publication :</strong> Niaty Junior Tamba<br/><strong>Contact :</strong> hello@genesisconnectstudio.com"
       },
       "Hosting": {
         "title": "02. Hébergement",
@@ -350,39 +310,15 @@
       "PersonalData": {
         "title": "04. Données Personnelles",
         "text1": "Conformément à la loi « Informatique et Libertés » du 6 janvier 1978 modifiée et au Règlement Général sur la Protection des Données (RGPD), vous disposez d'un droit d'accès, de rectification, de suppression et d'opposition aux données personnelles vous concernant.",
-        "text2": "Pour exercer ce droit, vous pouvez nous contacter par email à : <link>hello@genesisconnectstudio.com</link> ou contact@genesisconnectstudio.com.",
-        "text3": "Aucune information personnelle n'est vendue. Les sous-traitants techniques (hébergeur, formulaire, mesure d'audience) sont décrits dans la politique de confidentialité. Le détail RGPD figure sur la page Confidentialité."
+        "text2": "Pour exercer ce droit, vous pouvez nous contacter par email à : <link>hello@genesisconnectstudio.com</link>",
+        "text3": "Aucune information personnelle de l'utilisateur du site n'est publiée à l'insu de l'utilisateur, échangée, transférée, cédée ou vendue sur un support quelconque à des tiers."
       },
       "Cookies": {
         "title": "05. Cookies",
-        "text1": "La navigation sur le site peut installer des cookies. Un cookie est un petit fichier qui n'identifie pas directement l'utilisateur, mais enregistre des informations relatives à la navigation.",
-        "text2": "Les cookies essentiels assurent le fonctionnement du site et mémorisent votre choix de consentement. Les cookies de mesure (Google Analytics) et publicitaires (Google Ads) ne sont déposés qu'après votre accord via le bandeau.",
-        "text3": "Le détail, les durées et vos droits figurent dans la <link>politique de confidentialité</link>."
-      },
-      "Liability": {
-        "title": "06. Responsabilité",
-        "text1": "Genesis Connect s'efforce d'assurer l'exactitude des informations publiées. Le studio ne peut toutefois garantir l'absence d'omissions, d'inexactitudes ou d'indisponibilité temporaire du site.",
-        "text2": "L'utilisateur du site demeure responsable de son matériel, de sa connexion et de l'usage qu'il fait des contenus. Les liens externes sont fournis à titre indicatif ; Genesis Connect n'est pas responsable des sites tiers."
-      },
-      "Advertising": {
-        "title": "07. Publicité et Google Ads",
-        "text1": "Genesis Connect peut diffuser des campagnes Google Ads pour faire connaître le studio (création de sites premium, expériences 3D) en France, en Europe et à l'international.",
-        "text2": "Ces campagnes peuvent mesurer les conversions (par exemple l'envoi du formulaire de contact) uniquement si vous acceptez les cookies publicitaires. Aucune publicité tierce n'est vendue sur ce site."
-      },
-      "ApplicableLaw": {
-        "title": "08. Droit applicable",
-        "text1": "Les présentes mentions sont régies par le droit français. En cas de litige, et après tentative de résolution amiable, les tribunaux français compétents seront seuls saisis.",
-        "text2": "Conformément à l'article L.612-1 du Code de la consommation, si vous êtes un consommateur, vous pouvez recourir gratuitement à un médiateur de la consommation. Pour un litige professionnel, le droit français et les juridictions de Paris s'appliquent."
+        "text1": "La navigation sur le site est susceptible de provoquer l'installation de cookie(s) sur l'ordinateur de l'utilisateur. Un cookie est un fichier de petite taille, qui ne permet pas l'identification de l'utilisateur, mais qui enregistre des informations relatives à la navigation d'un ordinateur sur un site.",
+        "text2": "Vous avez la possibilité de refuser les cookies en configurant votre navigateur web."
       }
     }
-  },
-  "TerrainPage": {
-    "title": "Genesis Terrain",
-    "biomes": {
-      "dunes": "Biome : Dunes",
-      "rock": "Biome : Roche"
-    },
-    "completion": "Immersion Terminée"
   },
   "Navigation": {
     "home": "Accueil",
@@ -391,41 +327,29 @@
     "expertise": "Expertise",
     "contact": "Contact",
     "projects": "Projets",
-    "help": "Help",
+    "help": "Aide",
     "about": "À propos",
-    "blog": "Blog",
-    "academy": "Genesis Academy",
-    "market": "Genesis Market",
-    "aid": "Genesis Aide",
-    "support": "Auto-entrepreneur"
+    "services": "Services"
   },
   "Footer": {
     "pages": "Pages",
     "about": "À propos",
-    "blog": "Blog",
+    "services": "Services",
     "privacy": "Confidentialité",
     "cookies": "Cookies",
     "location": "Localisation",
-    "based_in": "Paris. France, Europe, États-Unis.",
+    "based_in": "Basé en France. Opère dans le monde entier.",
     "contact": "Contact",
     "connect": "Suivez-nous",
     "legal": "Mentions légales",
     "copyright": "© 2026 Genesis Connect. Tous droits réservés."
   },
-  "CookieConsent": {
-    "text": "Nous utilisons des cookies essentiels au site. La mesure d’audience et Google Ads ne s’activent que si vous acceptez.",
-    "privacy": "Confidentialité",
-    "essential": "Essentiels",
-    "all": "Tout accepter"
-  },
   "Transition": {
-    "loading": "Studio · Paris",
+    "loading": "Préparation de l'expérience.",
     "intro": "De l'idée à l'impact.",
     "enter": "Entrer",
     "narrative": {
       "home_about": "Découvrez notre studio",
-      "home_training": "Explorer nos formations",
-      "home_subscription": "S'abonner au site pro",
       "home_work": "Explorez nos projets",
       "home_vision": "Comprendre notre vision",
       "home_contact": "Prendre contact",
@@ -434,7 +358,7 @@
     }
   },
   "Metadata": {
-    "title": "Création de site internet premium et expériences 3D à Paris | Genesis Connect",
-    "description": "Studio numérique premium à Paris. Sites internet haut de gamme, sites vitrine sur mesure et expériences 3D immersives pour marques exigeantes."
+    "title": "Genesis Connect | De l'idée à l'impact",
+    "description": "Genesis Connect est un studio numérique premium spécialisé dans les expériences web immersives, les sites haut de gamme et la performance numérique."
   }
 }

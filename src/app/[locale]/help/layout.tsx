@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { buildPageMetadata, pageSeo, type SeoLocale } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/pageMetadata";
+import { pageSeo, type SeoLocale } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -8,7 +9,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const safeLocale = (["fr", "en", "zh"].includes(locale) ? locale : "fr") as SeoLocale;
-  return buildPageMetadata(safeLocale, "/help", pageSeo["/help"][safeLocale]);
+  const seo = pageSeo["/help"][safeLocale];
+  return buildPageMetadata(safeLocale, "/help", seo.title, seo.description);
 }
 
 export default function HelpLayout({ children }: { children: React.ReactNode }) {

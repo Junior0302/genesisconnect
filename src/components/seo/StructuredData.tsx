@@ -4,17 +4,12 @@ import { useLocale } from "next-intl";
 import { usePathname } from "@/i18n/routing";
 import {
   absoluteUrl,
+  aiSearchPlatforms,
   businessEmail,
-  businessPhone,
-  companyLegalName,
-  companyNaf,
-  companySiren,
-  companySiret,
   serviceCatalog,
   servedLocations,
   siteName,
   siteUrl,
-  studioAddress,
   type SeoLocale,
 } from "@/lib/seo";
 import { socialProfileUrls } from "@/lib/socialLinks";
@@ -28,35 +23,62 @@ const pageLabels: Record<SeoLocale, Record<string, string>> = {
   fr: {
     "/": "Accueil",
     "/studio": "Studio",
+    "/services": "Services",
+    "/services/domaines/creation-sites-internet": "Création de Sites Internet",
+    "/services/domaines/developpement-web-applications": "Développement Web & Applications",
+    "/services/domaines/depannage-informatique": "Dépannage Informatique",
+    "/services/domaines/maintenance-informatique": "Maintenance Informatique",
+    "/services/domaines/cybersecurite": "Cybersécurité",
+    "/services/domaines/reseaux-wifi": "Réseaux & Wi‑Fi",
+    "/services/domaines/seo-visibilite-locale": "SEO & Visibilité Locale",
+    "/services/domaines/solutions-cloud": "Solutions Cloud",
+    "/services/domaines/experiences-3d": "Expériences 3D",
     "/work": "Projets",
     "/contact": "Contact",
     "/help": "Help",
-    "/formation": "Formation",
     "/legal": "Mentions legales",
     "/privacy": "Confidentialité",
-    "/blog": "Blog",
+    "/cookies": "Cookies",
   },
   en: {
     "/": "Home",
     "/studio": "Studio",
+    "/services": "Services",
+    "/services/domaines/creation-sites-internet": "Website Creation",
+    "/services/domaines/developpement-web-applications": "Web Development & Apps",
+    "/services/domaines/depannage-informatique": "IT Troubleshooting",
+    "/services/domaines/maintenance-informatique": "IT Maintenance",
+    "/services/domaines/cybersecurite": "Cybersecurity",
+    "/services/domaines/reseaux-wifi": "Networks & Wi‑Fi",
+    "/services/domaines/seo-visibilite-locale": "SEO & Local Visibility",
+    "/services/domaines/solutions-cloud": "Cloud Solutions",
+    "/services/domaines/experiences-3d": "3D Experiences",
     "/work": "Work",
     "/contact": "Contact",
     "/help": "Help",
-    "/formation": "Training",
     "/legal": "Legal",
     "/privacy": "Privacy",
-    "/blog": "Blog",
+    "/cookies": "Cookies",
   },
   zh: {
     "/": "首页",
     "/studio": "Studio",
+    "/services": "服务",
+    "/services/domaines/creation-sites-internet": "网站建设",
+    "/services/domaines/developpement-web-applications": "Web 开发与应用",
+    "/services/domaines/depannage-informatique": "IT 故障处理",
+    "/services/domaines/maintenance-informatique": "IT 维护",
+    "/services/domaines/cybersecurite": "网络安全",
+    "/services/domaines/reseaux-wifi": "网络与 Wi‑Fi",
+    "/services/domaines/seo-visibilite-locale": "SEO 与本地可见度",
+    "/services/domaines/solutions-cloud": "云解决方案",
+    "/services/domaines/experiences-3d": "3D 沉浸式体验",
     "/work": "项目",
     "/contact": "联系",
     "/help": "帮助",
-    "/formation": "培训",
     "/legal": "法律信息",
     "/privacy": "隐私",
-    "/blog": "博客",
+    "/cookies": "Cookies",
   },
 };
 
@@ -66,22 +88,112 @@ const faqByPage: Record<SeoLocale, Partial<Record<string, FaqItem[]>>> = {
       {
         question: "Quels services propose Genesis Connect ?",
         answer:
-          "Genesis Connect est un studio numérique premium à Paris. Nous concevons des sites internet haut de gamme, des plateformes web sur mesure et des expériences 3D immersives pour les marques exigeantes.",
+          "Genesis Connect intervient en depannage informatique, maintenance, assistance a distance, installation reseau et Wi-Fi, cybersécurité, sauvegarde, cloud, creation de site internet, developpement web et SEO local.",
       },
       {
-        question: "Travaillez-vous à Paris, Strasbourg et en France ?",
+        question: "Travaillez-vous uniquement a Paris ?",
         answer:
-          "Oui. Le studio est basé à Paris (8e) et accompagne des marques à Paris, en Île-de-France, à Strasbourg et partout en France, en conception à distance.",
+          "Nous accompagnons les structures a distance et dans plusieurs zones cibles, notamment Strasbourg, Schiltigheim, Illkirch-Graffenstaden, Haguenau, Obernai, Colmar, Mulhouse et Paris.",
       },
       {
-        question: "Travaillez-vous en Suisse, en Allemagne, en Europe et aux États-Unis ?",
+        question: "Optimisez-vous aussi les recherches IA ?",
         answer:
-          "Oui. Genesis Connect travaille depuis Paris avec des clients en Suisse, en Allemagne, en Europe et aux États-Unis. Il n'y a pas d'agence locale dans chaque ville : les projets se font à distance, avec le même niveau d'exigence.",
+          "Oui. Nous integrons schema.org, contenu structure, SEO local, GEO SEO et AI Search Optimization pour mieux ressortir dans Google, Bing, ChatGPT, Gemini et Perplexity.",
       },
       {
-        question: "Proposez-vous encore des services informatiques ou de SEO local ?",
+        question: "Dans quelles zones Genesis Connect intervient-il ?",
         answer:
-          "Non. Genesis Connect se concentre exclusivement sur la création de sites web premium, le développement digital et les expériences 3D.",
+          "Genesis Connect accompagne des projets a Paris, Strasbourg, Schiltigheim, Illkirch-Graffenstaden, Lingolsheim, Bischheim, Ostwald, Haguenau, Obernai, Selestat, Colmar, Mulhouse, Lyon, Marseille, Toulouse, Bordeaux, Nantes, Lille, Nice, Montpellier, ainsi qu'a Geneve, Lausanne, Zurich, Bale, New York, Miami, Los Angeles, San Francisco, Dallas, Austin, Seattle et a distance.",
+      },
+    ],
+    "/services": [
+      {
+        question: "Intervenez-vous en depannage informatique pour petites entreprises ?",
+        answer:
+          "Oui. Nous prenons en charge le depannage informatique, la maintenance preventive et corrective, l'assistance a distance et la remise en service des environnements de travail.",
+      },
+      {
+        question: "Pouvez-vous gerer l'installation Wi-Fi et reseau ?",
+        answer:
+          "Oui. Nous intervenons sur l'installation reseau, le Wi-Fi, la connectivite, les postes de travail et l'organisation cloud pour les petites structures.",
+      },
+      {
+        question: "Faites-vous du SEO local et du SEO pour l'IA ?",
+        answer:
+          "Oui. Nous travaillons les contenus, les donnees structurees, Google Business Profile, le SEO local et les signaux utiles aux moteurs de recherche bases sur l'IA.",
+      },
+      {
+        question: "Pouvez-vous viser plusieurs villes sans dupliquer les pages ?",
+        answer:
+          "Oui. Nous structurons les contenus, les services, les FAQ et les donnees schema.org pour renforcer la pertinence locale sans surcharger visuellement les pages.",
+      },
+    ],
+    "/services/domaines/creation-sites-internet": [
+      {
+        question: "Le SEO est-il inclus dans la création de site ?",
+        answer:
+          "Oui. Nous intégrons une base SEO technique, un contenu structuré, et des données structurées schema.org. Le SEO local peut être renforcé selon vos villes cibles.",
+      },
+      {
+        question: "Pouvez-vous gérer la maintenance et l’hébergement ?",
+        answer:
+          "Oui. Nous assurons les mises à jour, la sécurité et le suivi pour garder un site stable, rapide et durable.",
+      },
+    ],
+    "/services/domaines/developpement-web-applications": [
+      {
+        question: "Pouvez-vous créer une application web sur mesure ?",
+        answer:
+          "Oui. Nous cadrons le besoin métier, les rôles, les données, puis nous livrons par itérations.",
+      },
+    ],
+    "/services/domaines/depannage-informatique": [
+      {
+        question: "Proposez-vous une assistance informatique à distance ?",
+        answer:
+          "Oui. L’assistance à distance permet de résoudre rapidement de nombreux incidents logiciels.",
+      },
+    ],
+    "/services/domaines/maintenance-informatique": [
+      {
+        question: "La maintenance informatique est-elle utile pour une TPE ?",
+        answer:
+          "Oui. Elle réduit les pannes, améliore la sécurité et protège la continuité d’activité.",
+      },
+    ],
+    "/services/domaines/cybersecurite": [
+      {
+        question: "Quelles priorités cybersécurité pour une petite structure ?",
+        answer:
+          "Accès (MFA), mises à jour, sauvegardes, hygiène numérique et sensibilisation.",
+      },
+    ],
+    "/services/domaines/reseaux-wifi": [
+      {
+        question: "Pouvez-vous optimiser un Wi‑Fi existant ?",
+        answer:
+          "Oui. Nous auditons la couverture et la configuration, puis nous optimisons les points d’accès et les réglages.",
+      },
+    ],
+    "/services/domaines/seo-visibilite-locale": [
+      {
+        question: "Améliorez-vous la visibilité Google Maps ?",
+        answer:
+          "Oui. Nous travaillons Google Business Profile, contenu local, cohérence des informations et signaux de confiance.",
+      },
+    ],
+    "/services/domaines/solutions-cloud": [
+      {
+        question: "Microsoft 365 ou Google Workspace ?",
+        answer:
+          "Nous vous conseillons selon vos usages et contraintes, puis nous mettons en place une configuration propre.",
+      },
+    ],
+    "/services/domaines/experiences-3d": [
+      {
+        question: "La 3D empêche-t-elle le SEO ?",
+        answer:
+          "Non. Le SEO repose sur la structure, le contenu et les données. La 3D sert l’identité sans bloquer l’indexation si elle est bien intégrée.",
       },
     ],
     "/help": [
@@ -93,7 +205,7 @@ const faqByPage: Record<SeoLocale, Partial<Record<string, FaqItem[]>>> = {
       {
         question: "Quels projets cherchez-vous a soutenir ?",
         answer:
-          "Nous privilegions les projets utiles et viables : site internet premium, plateforme web ou presence digitale claire.",
+          "Nous privilegions les projets utiles, viables et a impact concret : presence web, remise a niveau informatique, organisation cloud, SEO local ou accompagnement numerique global.",
       },
       {
         question: "Quelles informations faut-il fournir ?",
@@ -105,12 +217,12 @@ const faqByPage: Record<SeoLocale, Partial<Record<string, FaqItem[]>>> = {
       {
         question: "Comment contacter Genesis Connect ?",
         answer:
-          "La page Contact propose un formulaire (nom, email, entreprise, budget, type de projet) envoyé directement au studio.",
+          "La page Contact propose un mailto pre-rempli pour accelerer la prise de contact. Il suffit de preciser le projet, les objectifs, les services recherches, le budget et le delai souhaite.",
       },
       {
         question: "Quels services peuvent etre demandes ?",
         answer:
-          "Creation de site internet premium, developpement web sur mesure, experience 3D immersive ou refonte digitale.",
+          "Creation de site internet, developpement web, SEO et visibilite locale, cybersécurité, maintenance informatique, depannage informatique, solutions cloud, experience 3D immersive ou autre besoin numerique premium.",
       },
     ],
   },
@@ -119,17 +231,29 @@ const faqByPage: Record<SeoLocale, Partial<Record<string, FaqItem[]>>> = {
       {
         question: "Which services does Genesis Connect provide?",
         answer:
-          "Genesis Connect designs premium websites, custom web platforms and immersive 3D experiences for demanding brands.",
+          "Genesis Connect provides IT support, maintenance, remote assistance, networking and Wi-Fi setup, cybersecurity, backup, cloud guidance, website creation, web development and local SEO.",
       },
       {
         question: "Do you optimize for AI search too?",
         answer:
-          "Yes. We structure content, schema.org data and page performance so the site can be understood clearly by search engines.",
+          "Yes. We implement structured data, local SEO, GEO SEO and AI Search Optimization for Google, Bing, ChatGPT, Gemini and Perplexity.",
       },
       {
         question: "Which regions do you cover?",
         answer:
-          "The studio is based in Paris and works remotely with brands in France (including Paris and Strasbourg), Switzerland, Germany, Europe and the United States.",
+          "We support projects across France, Paris districts, Switzerland, the United States and remote teams through a premium service model combining IT, web, SEO, cybersecurity and cloud expertise.",
+      },
+    ],
+    "/services": [
+      {
+        question: "Do you handle IT support for small businesses?",
+        answer:
+          "Yes. We support small organizations with troubleshooting, maintenance, remote support, device setup and digital organization.",
+      },
+      {
+        question: "Can you target several local markets without overloading pages?",
+        answer:
+          "Yes. We combine service pages, FAQs, internal linking and structured data to build local relevance while preserving a clean premium design.",
       },
     ],
     "/help": [
@@ -143,7 +267,7 @@ const faqByPage: Record<SeoLocale, Partial<Record<string, FaqItem[]>>> = {
       {
         question: "How do we start a project?",
         answer:
-          "The contact page uses a form (name, email, company, budget, project type) sent directly to the studio.",
+          "The contact page uses a prefilled mailto template so you can quickly share your project overview, goals, requested services, budget and timeline.",
       },
     ],
   },
@@ -152,12 +276,24 @@ const faqByPage: Record<SeoLocale, Partial<Record<string, FaqItem[]>>> = {
       {
         question: "Genesis Connect 提供哪些服务？",
         answer:
-          "我们提供高端网站建设、定制数字平台与沉浸式 3D 体验，面向高要求品牌。",
+          "我们提供 IT 支持、维护、远程协助、网络与 Wi-Fi 部署、网络安全、备份、云方案、网站建设、Web 开发与本地 SEO。",
       },
       {
         question: "服务覆盖哪些地区？",
         answer:
-          "工作室位于巴黎，以远程方式服务法国（含巴黎与斯特拉斯堡）、瑞士、德国、欧洲与美国的品牌，提供高端网站与沉浸式数字体验。",
+          "我们面向法国、巴黎重点区域、瑞士、美国以及远程团队提供高端数字服务。",
+      },
+    ],
+    "/services": [
+      {
+        question: "是否提供小企业 IT 支持？",
+        answer:
+          "是的，我们面向小企业、创业者与协会提供 IT 运维、维护、网络配置与数字化支持。",
+      },
+      {
+        question: "能否同时覆盖多个本地市场？",
+        answer:
+          "可以。我们通过结构化内容、FAQ、内链与 Schema 数据提升多区域相关性，同时保持页面简洁。",
       },
     ],
     "/help": [
@@ -171,7 +307,7 @@ const faqByPage: Record<SeoLocale, Partial<Record<string, FaqItem[]>>> = {
       {
         question: "如何联系 Genesis Connect？",
         answer:
-          "联系页面提供表单（姓名、邮箱、公司、预算、项目类型），会直接发送到工作室。",
+          "联系页面提供预填充邮件模板，便于快速说明项目、目标、所需服务、预算和时间表。",
       },
     ],
   },
@@ -181,7 +317,7 @@ function buildServedAreas() {
   return servedLocations.map((location) => ({
     "@type": location.type,
     name: location.name,
-    ...(location.countryCode ? { addressCountry: location.countryCode } : {}),
+    addressCountry: location.countryCode,
   }));
 }
 
@@ -227,9 +363,8 @@ export default function StructuredData() {
     "@id": `${siteUrl}#website`,
     name: siteName,
     url: siteUrl,
-    inLanguage: ["fr-FR", "en-US", "zh-CN"],
     publisher: { "@id": `${siteUrl}#organization` },
-    about: serviceCatalog.map((service) => service.name),
+    about: [...serviceCatalog.map((service) => service.name), ...aiSearchPlatforms],
   };
 
   const organizationSchema = {
@@ -237,83 +372,45 @@ export default function StructuredData() {
     "@type": "Organization",
     "@id": `${siteUrl}#organization`,
     name: siteName,
-    legalName: companyLegalName,
-    alternateName: "Genesis Connect Studio",
     url: siteUrl,
     email: businessEmail,
-    telephone: businessPhone,
-    identifier: [
-      {
-        "@type": "PropertyValue",
-        name: "SIREN",
-        value: companySiren,
-      },
-      {
-        "@type": "PropertyValue",
-        name: "SIRET",
-        value: companySiret,
-      },
-      {
-        "@type": "PropertyValue",
-        name: "NAF",
-        value: companyNaf,
-      },
-    ],
     logo: absoluteUrl("/images/favicon/10.png"),
     sameAs: socialProfileUrls,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: studioAddress.streetAddress,
-      addressLocality: studioAddress.addressLocality,
-      postalCode: studioAddress.postalCode,
-      addressRegion: studioAddress.addressRegion,
-      addressCountry: studioAddress.addressCountry,
-    },
-    areaServed: buildServedAreas(),
     knowsAbout: [
       ...serviceCatalog.map((service) => service.name),
-      "création de site internet premium",
-      "studio digital",
-      "expériences 3D immersives",
-      "site vitrine haut de gamme",
-      "luxury website design",
+      "developpement web",
+      "SEO local",
+      "AI Search Optimization",
+      "cybersecurite",
+      "solutions cloud",
+      "experiences numeriques premium",
+      ...aiSearchPlatforms,
     ],
-    knowsLanguage: ["fr", "en", "zh"],
     contactPoint: [
       {
         "@type": "ContactPoint",
         email: businessEmail,
-        telephone: businessPhone,
-        contactType: "sales",
+        contactType: "customer support",
         availableLanguage: ["French", "English", "Chinese"],
-        areaServed: buildServedAreas(),
       },
     ],
   };
 
   const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "LocalBusiness",
     "@id": `${siteUrl}#local-business`,
     name: siteName,
     image: absoluteUrl("/images/favicon/10.png"),
     url: siteUrl,
     email: businessEmail,
-    telephone: businessPhone,
     sameAs: socialProfileUrls,
-    priceRange: "€€€",
     address: {
       "@type": "PostalAddress",
-      streetAddress: studioAddress.streetAddress,
-      addressLocality: studioAddress.addressLocality,
-      postalCode: studioAddress.postalCode,
-      addressRegion: studioAddress.addressRegion,
-      addressCountry: studioAddress.addressCountry,
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: studioAddress.latitude,
-      longitude: studioAddress.longitude,
+      streetAddress: "29 rue Tronchet",
+      addressLocality: "Paris",
+      postalCode: "75008",
+      addressCountry: "FR",
     },
     areaServed: buildServedAreas(),
   };
@@ -358,16 +455,18 @@ export default function StructuredData() {
       : null;
 
   const pageServiceSchema =
-    pathname === "/help"
+    pathname === "/help" || pathname.startsWith("/services")
       ? {
           "@context": "https://schema.org",
           "@type": "Service",
-          name: pageLabels[locale]["/help"],
+          name: pageLabels[locale][pathname] ?? pageLabels[locale]["/services"],
           provider: { "@id": `${siteUrl}#organization` },
           areaServed: buildServedAreas(),
           serviceType: serviceCatalog.map((service) => service.name),
           description:
-            "Accompagnement digital pour entrepreneurs, associations et petites structures.",
+            pathname === "/help"
+              ? "Soutien et accompagnement numerique pour entrepreneurs, associations et petites structures."
+              : "Services informatiques, creation de site internet, developpement web, SEO local, cybersécurité, reseaux, cloud et experiences 3D premium.",
           audience: {
             "@type": "Audience",
             audienceType:
