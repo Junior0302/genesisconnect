@@ -1,12 +1,31 @@
 import { Metadata } from "next";
 
+export { buildPageMetadata } from "@/lib/pageMetadata";
+
 export type SeoLocale = "fr" | "en" | "zh";
 
-export const siteUrl =
-  process.env.NEXT_PUBLIC_APP_URL ?? "https://www.genesisconnectstudio.com";
+export const productionSiteUrl = "https://www.genesisconnectstudio.com";
+export const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? productionSiteUrl;
 export const siteName = "Genesis Connect";
 export const businessEmail = "contact@genesisconnectstudio.com";
 export const helpEmail = "hello@genesisconnectstudio.com";
+export const businessPhone = "+33 6 99 24 65 85";
+export const businessPhoneHref = "tel:+33699246585";
+export const companySiren = "849245899";
+export const companySiret = "84924589900018";
+export const companyNaf = "6201Z";
+export const companyLegalName = "Tamba Niaty Junior";
+export const formSubmitId = "e20c3b72cbb481eb03bfe0b20e1b238f";
+
+export const studioAddress = {
+  streetAddress: "29 rue Tronchet",
+  addressLocality: "Paris",
+  postalCode: "75008",
+  addressRegion: "Île-de-France",
+  addressCountry: "FR" as const,
+  latitude: 48.8738,
+  longitude: 2.3254,
+};
 
 export type ServedLocation = {
   name: string;
@@ -290,6 +309,22 @@ export const pageSeo: Record<
       title: "联系 | Genesis Connect",
       description:
         "欢迎联系我们，讨论 IT 支持、网络、安全、云、网站、本地 SEO 或数字化需求。",
+    },
+  },
+  "/privacy": {
+    fr: {
+      title: "Confidentialité | Genesis Connect",
+      description:
+        "Politique de confidentialité et protection des données personnelles de Genesis Connect.",
+    },
+    en: {
+      title: "Privacy | Genesis Connect",
+      description:
+        "Privacy policy and personal data protection at Genesis Connect.",
+    },
+    zh: {
+      title: "隐私政策 | Genesis Connect",
+      description: "Genesis Connect 的隐私政策与个人数据保护说明。",
     },
   },
 };

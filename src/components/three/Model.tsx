@@ -74,7 +74,7 @@ export default function Model(props: ThreeElements["group"]) {
 
   const cloned = useMemo(() => {
     const root = scene.clone(true);
-    root.traverse((child) => {
+    root.traverse((child: THREE.Object3D) => {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
         mesh.castShadow = true;
