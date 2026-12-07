@@ -1,41 +1,41 @@
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { useRef } from "react";
-
-type LenisLike = { scroll: number; limit: number };
+import { getScrollSnapshot } from "../scrollBus";
 
 /**
- * Gentle Lenis-aware weave — identity at rest so framing stays readable.
- * Amplitude stays in-frame so the bust never flies off during scroll.
+ * Clear scroll choreography — tracks Lenis progress with light lag,
+ * keeps the bust readable while weaving left/right through the page.
  */
 export function useModelScroll(groupRef: React.RefObject<THREE.Group | null>) {
-  const smoothedProgress = useRef(0);
+  const smoothed = useRef(0);
 
   useFrame((_state, delta) => {
     if (!groupRef.current) return;
 
-    const lenis = (window as Window & { __lenis?: LenisLike }).__lenis;
-    const scrollY = lenis?.scroll ?? window.scrollY ?? 0;
-    const maxScroll = Math.max(
-      lenis?.limit ??
-        document.documentElement.scrollHeight - window.innerHeight,
-      1
-    );
-    const targetProgress = Math.min(Math.max(scrollY / maxScroll, 0), 1);
+    const { progress } = getScrollSnapshot();
+    const target = Math.min(Math.max(progress, 0), 1);
 
-    smoothedProgress.current = THREE.MathUtils.damp(
-      smoothedProgress.current,
-      targetProgress,
-      2.4,
+    // Snappy enough to feel tied to the wheel, soft enough to stay elegant
+    smoothed.current = THREE.MathUtils.damp(
+      smoothed.current,
+      target,
+      7.5,
       delta
     );
 
-    const p = smoothedProgress.current;
+    const p = smoothed.current;
+    const wave = Math.sin(p * Math.PI * 2);
+    const wave2 = Math.sin(p * Math.PI * 3.2);
 
-    groupRef.current.position.x = Math.sin(p * Math.PI * 2.2) * 1.35;
-    groupRef.current.position.y = Math.sin(p * Math.PI * 2.8) * 0.4;
-    groupRef.current.position.z = Math.sin(p * Math.PI * 1.6) * 0.7;
-    groupRef.current.rotation.y = Math.sin(p * Math.PI * 2.0) * 0.55;
-    groupRef.current.rotation.x = Math.sin(p * Math.PI * 1.4) * 0.06;
+    // Lateral weave across the viewport (identity at p=0)
+    groupRef.current.position.x = wave * 2.15 + wave2 * 0.35;
+    // Soft vertical drift with the page
+    groupRef.current.position.y = -p * 1.05 + Math.sin(p * Math.PI * 2.6) * 0.42;
+    // Depth pulse so text can pass in front / behind
+    groupRef.current.position.z = Math.sin(p * Math.PI * 2.1) * 1.15;
+    // Turn toward / away while scrolling
+    groupRef.current.rotation.y = wave * 0.78 + wave2 * 0.12;
+    groupRef.current.rotation.x = Math.sin(p * Math.PI * 1.5) * 0.08;
   });
 }

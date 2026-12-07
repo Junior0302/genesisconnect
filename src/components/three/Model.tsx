@@ -10,17 +10,20 @@ import { useModelIdle } from "./hooks/useModelIdle";
 import { useModelScroll } from "./hooks/useModelScroll";
 import { MODEL_URL } from "./preloadModel";
 
-/** Dark cloth remap for the bright Meshy shirt albedo. */
-const SHIRT_TINT = new THREE.Color("#0E0C0B");
+/** Warm brown shirt + brown skin remaps for the Meshy albedo. */
+const SHIRT_BROWN = new THREE.Color("#5C3826");
+const SKIN_BROWN = new THREE.Color("#8B5A3C");
 
-function tintBrightFabric(mat: THREE.MeshStandardMaterial) {
+function tintBrownBody(mat: THREE.MeshStandardMaterial) {
   mat.onBeforeCompile = (shader) => {
-    shader.uniforms.uShirtTint = { value: SHIRT_TINT };
+    shader.uniforms.uShirtBrown = { value: SHIRT_BROWN };
+    shader.uniforms.uSkinBrown = { value: SKIN_BROWN };
     shader.fragmentShader = shader.fragmentShader
       .replace(
         "void main() {",
         /* glsl */ `
-        uniform vec3 uShirtTint;
+        uniform vec3 uShirtBrown;
+        uniform vec3 uSkinBrown;
         void main() {
         `
       )
@@ -29,14 +32,25 @@ function tintBrightFabric(mat: THREE.MeshStandardMaterial) {
         /* glsl */ `
         #include <map_fragment>
         {
-          float fabricLum = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-          float shirtMask = smoothstep(0.28, 0.62, fabricLum);
-          diffuseColor.rgb = mix(diffuseColor.rgb, uShirtTint, shirtMask * 0.96);
+          float lum = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+          float redBias = diffuseColor.r - max(diffuseColor.g, diffuseColor.b);
+
+          // Bright fabric → marron chemise
+          float shirtMask = smoothstep(0.32, 0.58, lum);
+          // Darker / redder head → peau marron
+          float skinMask = (1.0 - smoothstep(0.18, 0.52, lum)) * smoothstep(-0.05, 0.18, redBias);
+          skinMask = max(skinMask, (1.0 - shirtMask) * 0.85);
+
+          vec3 shirt = uShirtBrown * (0.42 + lum * 0.7);
+          vec3 skin = uSkinBrown * (0.55 + lum * 1.05);
+
+          diffuseColor.rgb = mix(diffuseColor.rgb, skin, clamp(skinMask, 0.0, 1.0) * 0.94);
+          diffuseColor.rgb = mix(diffuseColor.rgb, shirt, shirtMask * 0.96);
         }
         `
       );
   };
-  mat.customProgramCacheKey = () => "crimson-shirt-dark-stable-v2";
+  mat.customProgramCacheKey = () => "crimson-brown-shirt-skin-v1";
 }
 
 function prepareMaterials(root: THREE.Object3D) {
@@ -52,13 +66,13 @@ function prepareMaterials(root: THREE.Object3D) {
       if (!mat || !("color" in mat)) continue;
       const std = mat as THREE.MeshStandardMaterial;
 
-      // Low metalness so the bust isn't black before HDR finishes
-      std.metalness = Math.min(std.metalness ?? 1, 0.14);
-      std.roughness = Math.max(std.roughness ?? 1, 0.52);
-      std.envMapIntensity = 0.75;
-      std.side = THREE.DoubleSide;
+      // Kill chrome look so brown skin reads as skin, not metal
+      std.metalness = Math.min(std.metalness ?? 1, 0.08);
+      std.roughness = Math.max(std.roughness ?? 1, 0.58);
+      std.envMapIntensity = 0.55;
+      std.side = THREE.FrontSide;
 
-      tintBrightFabric(std);
+      tintBrownBody(std);
 
       if (std.map) {
         std.map.colorSpace = THREE.SRGBColorSpace;

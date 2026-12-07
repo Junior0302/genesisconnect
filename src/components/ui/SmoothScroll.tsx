@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { setScrollSnapshot } from "@/components/three/scrollBus";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -34,7 +35,18 @@ export default function SmoothScroll() {
       }
     ).__lenis = lenis;
 
-    lenis.on("scroll", ScrollTrigger.update);
+    const publishScroll = () => {
+      const limit = Math.max(lenis.limit || 1, 1);
+      setScrollSnapshot({
+        scroll: lenis.scroll,
+        limit,
+        progress: lenis.progress,
+      });
+      ScrollTrigger.update();
+    };
+
+    lenis.on("scroll", publishScroll);
+    publishScroll();
 
     const syncIntroLock = () => {
       const pending = document.documentElement.dataset.intro === "pending";

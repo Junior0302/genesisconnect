@@ -14,22 +14,22 @@ export function useModelIdle(idleRef: React.RefObject<THREE.Group | null>) {
     t.current += delta;
     const time = t.current;
 
-    // Breathe — more readable
-    const breathe = Math.sin(time * 0.9) * 0.09;
+    // Soft breathe — keep scroll choreography readable
+    const breathe = Math.sin(time * 0.85) * 0.05;
     idleRef.current.position.y = breathe;
-    const pulse = 1 + Math.sin(time * 0.9) * 0.018;
+    const pulse = 1 + Math.sin(time * 0.85) * 0.01;
     idleRef.current.scale.setScalar(pulse);
 
-    // Head look-around — visible but calm (outer group also moves on scroll)
+    // Subtle look-around so it doesn't fight the scroll weave
     const yaw =
-      Math.sin(time * 0.28) * 0.22 +
-      Math.sin(time * 0.11) * 0.08;
-    const pitch =
-      Math.sin(time * 0.22) * 0.09 +
+      Math.sin(time * 0.24) * 0.1 +
       Math.sin(time * 0.09) * 0.04;
-    const roll =
-      Math.sin(time * 0.18) * 0.05 +
+    const pitch =
+      Math.sin(time * 0.18) * 0.045 +
       Math.sin(time * 0.07) * 0.02;
+    const roll =
+      Math.sin(time * 0.14) * 0.025 +
+      Math.sin(time * 0.06) * 0.01;
 
     idleRef.current.rotation.y = yaw;
     idleRef.current.rotation.x = pitch;
