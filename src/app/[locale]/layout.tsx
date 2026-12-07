@@ -56,7 +56,8 @@ const geistMono = Geist_Mono({
 });
 
 const notoSansSC = Noto_Sans_SC({
-  weight: ["400", "500"],
+  // Single weight — Turbopack rejects multi-weight next/font/google queries
+  weight: "400",
   subsets: ["latin"],
   variable: "--font-noto-sc",
   display: "swap",
