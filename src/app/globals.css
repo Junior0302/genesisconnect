@@ -31,19 +31,29 @@ html, body {
   max-width: 100%;
 }
 
-/* Hide page chrome until intro finishes — canvas stays free to warm up */
+/* Hide page chrome until intro finishes — avoid opacity stacking contexts
+   that can composite over the WebGL canvas and hide the bust */
 html[data-intro="pending"] main,
 html[data-intro="pending"] footer,
 html[data-intro="pending"] header {
-  opacity: 0 !important;
+  visibility: hidden !important;
   pointer-events: none !important;
 }
 
 html[data-intro="ready"] main,
 html[data-intro="ready"] footer,
 html[data-intro="ready"] header {
-  opacity: 1;
-  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  visibility: visible;
+  animation: intro-chrome-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes intro-chrome-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 

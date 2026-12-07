@@ -62,7 +62,8 @@ export default function Scene() {
         inset: 0,
         width: "100%",
         height: "100%",
-        zIndex: 10,
+        // Above page chrome (hero z-20) so the bust isn't trapped under main's opacity layer
+        zIndex: 25,
         pointerEvents: "none",
       }}
       className="pointer-events-none"

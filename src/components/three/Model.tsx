@@ -1,7 +1,7 @@
 "use client";
 
 import { useGLTF } from "@react-three/drei";
-import { useRef, useEffect, useState, useMemo } from "react";
+import { useRef, useEffect, useState, useLayoutEffect } from "react";
 import { useFrame, type ThreeElements } from "@react-three/fiber";
 import * as THREE from "three";
 import { MODEL_CONFIG } from "./config/modelSettings";
@@ -12,50 +12,33 @@ import { useTransition } from "@/context/TransitionContext";
 
 const MODEL_URL = "/model/Meshy_AI_Crimson_Luxe.glb";
 
-/** Soft cloth remap — avoid nuking the whole albedo to near-black. */
-const SHIRT_TINT = new THREE.Color("#1A1210");
+function prepareMaterials(root: THREE.Object3D) {
+  root.traverse((child: THREE.Object3D) => {
+    if (!(child as THREE.Mesh).isMesh) return;
+    const mesh = child as THREE.Mesh;
+    // 810k tris — shadow maps stall many GPUs
+    mesh.castShadow = false;
+    mesh.receiveShadow = false;
+    mesh.frustumCulled = false;
 
-function prepareMaterial(mat: THREE.Material) {
-  const std = mat as THREE.MeshStandardMaterial;
-  if (!("color" in std)) return;
-
-  // Meshy export is fully metallic — force readable diffuse under local lights
-  if ("metalness" in std) {
-    std.metalness = Math.min(std.metalness ?? 1, 0.28);
-  }
-  if ("roughness" in std) {
-    std.roughness = Math.max(std.roughness ?? 1, 0.42);
-  }
-  if ("envMapIntensity" in std) {
-    std.envMapIntensity = 0.9;
-  }
-
-  std.side = THREE.DoubleSide;
-
-  std.onBeforeCompile = (shader) => {
-    shader.uniforms.uShirtTint = { value: SHIRT_TINT };
-    shader.fragmentShader = shader.fragmentShader
-      .replace(
-        "void main() {",
-        /* glsl */ `
-        uniform vec3 uShirtTint;
-        void main() {
-        `
-      )
-      .replace(
-        "#include <map_fragment>",
-        /* glsl */ `
-        #include <map_fragment>
-        {
-          float fabricLum = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-          float shirtMask = smoothstep(0.4, 0.72, fabricLum);
-          diffuseColor.rgb = mix(diffuseColor.rgb, uShirtTint, shirtMask * 0.7);
-        }
-        `
-      );
-  };
-  std.customProgramCacheKey = () => "crimson-shirt-tint-v2";
-  std.needsUpdate = true;
+    const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    for (const mat of mats) {
+      if (!mat || !("color" in mat)) continue;
+      const std = mat as THREE.MeshStandardMaterial;
+      // Meshy export is fully metallic — force readable diffuse
+      std.metalness = Math.min(std.metalness ?? 1, 0.25);
+      std.roughness = Math.max(std.roughness ?? 1, 0.45);
+      std.envMapIntensity = 0.85;
+      std.side = THREE.DoubleSide;
+      // Soften blown-out white shirt without killing the whole albedo
+      if (std.color) {
+        const lum =
+          std.color.r * 0.2126 + std.color.g * 0.7152 + std.color.b * 0.0722;
+        if (lum > 0.85) std.color.set("#2A1C18");
+      }
+      std.needsUpdate = true;
+    }
+  });
 }
 
 export default function Model(props: ThreeElements["group"]) {
@@ -64,33 +47,13 @@ export default function Model(props: ThreeElements["group"]) {
   const scrollRef = useRef<THREE.Group>(null);
   const idleRef = useRef<THREE.Group>(null);
   const paintedRef = useRef(false);
+  const preparedRef = useRef(false);
 
-  const cloned = useMemo(() => {
-    const root = scene.clone(true);
-    root.traverse((child: THREE.Object3D) => {
-      if ((child as THREE.Mesh).isMesh) {
-        const mesh = child as THREE.Mesh;
-        // 810k tris — shadow maps would stall many GPUs
-        mesh.castShadow = false;
-        mesh.receiveShadow = false;
-        mesh.frustumCulled = false;
-
-        const sourceMaterials = Array.isArray(mesh.material)
-          ? mesh.material
-          : [mesh.material];
-
-        const nextMaterials = sourceMaterials.map((mat) => {
-          if (!mat) return mat;
-          const clonedMat = mat.clone();
-          prepareMaterial(clonedMat);
-          return clonedMat;
-        });
-
-        mesh.material =
-          nextMaterials.length === 1 ? nextMaterials[0] : nextMaterials;
-      }
-    });
-    return root;
+  // Mutate once — do NOT clone this 72MB / 810k-tri asset (clone OOMs / blanks WebGL)
+  useLayoutEffect(() => {
+    if (preparedRef.current) return;
+    preparedRef.current = true;
+    prepareMaterials(scene);
   }, [scene]);
 
   const [scale, setScale] = useState<number>(MODEL_CONFIG.scale);
@@ -117,7 +80,6 @@ export default function Model(props: ThreeElements["group"]) {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Confirm readiness only after the mesh has actually entered the render loop
   useFrame(() => {
     if (paintedRef.current) return;
     paintedRef.current = true;
@@ -133,7 +95,7 @@ export default function Model(props: ThreeElements["group"]) {
     <group ref={scrollRef} {...props} dispose={null}>
       <group ref={idleRef}>
         <primitive
-          object={cloned}
+          object={scene}
           scale={scale}
           position={position}
           rotation={rotation}
