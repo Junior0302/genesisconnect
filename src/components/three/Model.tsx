@@ -10,9 +10,9 @@ import { useModelIdle } from "./hooks/useModelIdle";
 import { useModelScroll } from "./hooks/useModelScroll";
 import { MODEL_URL } from "./preloadModel";
 
-/** Chemise marron sombre / quasi noir + peau marron (même material Meshy). */
-const SHIRT_DARK = new THREE.Color("#14100D");
-const SKIN_BROWN = new THREE.Color("#5A3A28");
+/** Chemise quasi noire + peau marron (même material Meshy). */
+const SHIRT_DARK = new THREE.Color("#0C0A09");
+const SKIN_BROWN = new THREE.Color("#4A3224");
 
 function forceBrownBody(mat: THREE.MeshStandardMaterial) {
   mat.color.copy(SHIRT_DARK);
@@ -34,20 +34,20 @@ function forceBrownBody(mat: THREE.MeshStandardMaterial) {
         #include <map_fragment>
         {
           float lum = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-          // Bright fabric → chemise sombre ; darker head → peau marron
-          float shirtMask = smoothstep(0.28, 0.55, lum);
-          float skinMask = 1.0 - smoothstep(0.12, 0.48, lum);
+          // Fabric is bright → force near-black shirt; head stays marron
+          float shirtMask = smoothstep(0.22, 0.48, lum);
+          float skinMask = 1.0 - smoothstep(0.1, 0.42, lum);
 
-          vec3 shirt = uShirtDark * (0.7 + lum * 0.45);
-          vec3 skin = uSkinBrown * (0.55 + lum * 0.95);
+          vec3 shirt = uShirtDark * (0.85 + lum * 0.2);
+          vec3 skin = uSkinBrown * (0.5 + lum * 0.9);
 
-          diffuseColor.rgb = mix(diffuseColor.rgb, skin, skinMask * 0.92);
-          diffuseColor.rgb = mix(diffuseColor.rgb, shirt, shirtMask * 0.97);
+          diffuseColor.rgb = mix(diffuseColor.rgb, skin, skinMask * 0.94);
+          diffuseColor.rgb = mix(diffuseColor.rgb, shirt, shirtMask * 0.99);
         }
         `
       );
   };
-  mat.customProgramCacheKey = () => "shirt-dark-skin-brown-v3";
+  mat.customProgramCacheKey = () => "shirt-near-black-skin-v4";
 }
 
 function prepareMaterials(root: THREE.Object3D) {

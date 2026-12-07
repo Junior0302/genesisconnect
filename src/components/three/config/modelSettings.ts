@@ -2,12 +2,12 @@
  * Hero bust framing — lower + right so content stays readable.
  */
 export const MODEL_CONFIG = {
-  scale: 10.2,
-  // Lower in frame so the bust doesn't sit over the copy
-  position: [3.15, -10.05, 0] as [number, number, number],
+  scale: 9.6,
+  // Lower + right — aesthetic presence without covering the copy
+  position: [3.35, -10.55, 0] as [number, number, number],
 
-  scaleMobile: 6.4,
-  positionMobile: [0.35, -6.85, 0] as [number, number, number],
+  scaleMobile: 6.0,
+  positionMobile: [0.4, -7.15, 0] as [number, number, number],
 
   rotation: [0, 0.18, 0] as [number, number, number],
 } as const;
