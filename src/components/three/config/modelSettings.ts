@@ -1,15 +1,16 @@
 /**
  * Placement / scale for Meshy_AI_Crimson_Luxe.glb
- * Keep the bust on the right so hero type stays readable (text z-20 over canvas z-10).
+ * Native bounds ≈ 0.73 × 1.90 × 0.38, centered near origin.
+ * Camera at z=18 / fov=30 → visible height ≈ 9.6 at origin.
  */
 export const MODEL_CONFIG = {
-  // Desktop — right side of the hero
-  scale: 11.5,
-  position: [3.1, -8.4, 0] as [number, number, number],
+  // Desktop — bust fills the right half of the hero
+  scale: 11,
+  position: [1.15, -8.2, 0] as [number, number, number],
 
-  // Mobile — centered, smaller
+  // Mobile — centered, slightly smaller
   scaleMobile: 7.2,
-  positionMobile: [0.2, -5.6, 0] as [number, number, number],
+  positionMobile: [0, -5.6, 0] as [number, number, number],
 
-  rotation: [0, 0.18, 0] as [number, number, number],
+  rotation: [0, 0.15, 0] as [number, number, number],
 } as const;

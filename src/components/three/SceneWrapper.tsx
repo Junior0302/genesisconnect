@@ -17,9 +17,12 @@ export default function SceneWrapper() {
   const { setAssetsLoaded, setLoadProgress, currentState } = useTransition();
 
   const isHome = pathname === "/" || /^\/(fr|en|zh)\/?$/.test(pathname);
-
-  // Mount WebGL during intro (hidden under curtain) so the bust is ready when it opens
-  const showScene = isHome && enabled;
+  // Mount WebGL only once the user is in (or past) the experience — keeps intro snappy
+  const showScene =
+    isHome &&
+    enabled &&
+    (currentState === "EXPERIENCE_RUNNING" ||
+      currentState === "INK_MORPH_REVEAL");
 
   useEffect(() => {
     if (!isHome) {
@@ -44,21 +47,23 @@ export default function SceneWrapper() {
       return;
     }
 
-    // Fast intro — do not block Entrer on GLB
-    setLoadProgress(40);
+    // Fast intro: do NOT wait for the 70MB+ GLB. Finish loader in ~1s.
+    setLoadProgress(35);
     const t1 = window.setTimeout(() => {
-      if (!cancelled) setLoadProgress(75);
-    }, 220);
+      if (cancelled) return;
+      setLoadProgress(70);
+    }, 280);
     const t2 = window.setTimeout(() => {
       if (cancelled) return;
       setLoadProgress(100);
       setAssetsLoaded(true);
-    }, 700);
+    }, 900);
 
+    // Warm the GLB in the background so it's ready (or nearly) after Entrer
     void preloadModelWithProgress(() => {
-      /* background warm cache */
+      /* silent background progress */
     }).catch(() => {
-      /* Scene/useGLTF retries on mount */
+      /* Scene/useGLTF will retry on mount */
     });
 
     const onMotionChange = () => {
@@ -88,26 +93,13 @@ export default function SceneWrapper() {
     };
   }, [isHome, setAssetsLoaded, setLoadProgress]);
 
-  // Reveal only after the curtain has fully opened — Canvas already warmed
-  // under opacity-0 with lights + env map compiling in the background.
-  const sceneVisible = currentState === "EXPERIENCE_RUNNING";
-
   return (
     <>
       <div
         className="pointer-events-none fixed inset-0 z-0 bg-[#2A1C15]"
         aria-hidden
       />
-      {showScene ? (
-        <div
-          className={`pointer-events-none fixed inset-0 z-[10] transition-opacity duration-[900ms] ease-out ${
-            sceneVisible ? "opacity-100" : "opacity-0"
-          }`}
-          aria-hidden
-        >
-          <Scene />
-        </div>
-      ) : null}
+      {showScene ? <Scene /> : null}
     </>
   );
 }
