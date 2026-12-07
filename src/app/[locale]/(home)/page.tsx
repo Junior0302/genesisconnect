@@ -153,8 +153,9 @@ export default function Home() {
   return (
     <div ref={containerRef} className="relative w-full max-w-full bg-transparent">
       {/* HERO — priorité lisibilité mobile */}
-      <section className="relative z-30 flex min-h-[100svh] flex-col justify-center px-5 pb-12 pt-24 sm:px-6 md:px-10 md:pb-20 md:pt-28 pointer-events-none">
-        <div className="mx-auto w-full max-w-6xl text-center md:text-left pointer-events-auto">
+      {/* z-20 = texte devant le canvas (z-10) ; z-0 = texte derrière le buste */}
+      <section className="relative z-20 flex min-h-[100svh] flex-col justify-center px-5 pb-12 pt-24 sm:px-6 md:px-10 md:pb-20 md:pt-28">
+        <div className="mx-auto w-full max-w-6xl text-center md:text-left">
           <p className="hero-text-1 mb-4 text-[10px] uppercase tracking-[0.22em] text-[#FAF9F6]/62 sm:mb-5 sm:text-[11px] sm:tracking-[0.24em]">
             {t("Hero.kicker")}
           </p>

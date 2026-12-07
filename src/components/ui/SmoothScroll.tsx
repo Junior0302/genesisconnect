@@ -28,6 +28,13 @@ export default function SmoothScroll() {
       autoRaf: false,
     });
 
+    // Expose for the 3D scroll choreography (useModelScroll)
+    (
+      window as Window & {
+        __lenis?: { scroll: number; limit: number };
+      }
+    ).__lenis = lenis;
+
     lenis.on("scroll", ScrollTrigger.update);
 
     const onTick = (time: number) => {
@@ -42,6 +49,10 @@ export default function SmoothScroll() {
 
     return () => {
       gsap.ticker.remove(onTick);
+      const w = window as Window & {
+        __lenis?: { scroll: number; limit: number };
+      };
+      if (w.__lenis === lenis) delete w.__lenis;
       lenis.destroy();
     };
   }, []);

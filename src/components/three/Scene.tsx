@@ -29,7 +29,8 @@ export default function Scene() {
         inset: 0,
         width: "100%",
         height: "100%",
-        zIndex: 25,
+        // Between z-0 (text behind) and z-20 (text in front)
+        zIndex: 10,
         pointerEvents: "none",
       }}
       className="pointer-events-none"
