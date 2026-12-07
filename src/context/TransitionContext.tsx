@@ -97,14 +97,14 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     }
   }, [isHome, assetsLoaded]);
 
-  // Soft safety net — only as last resort (GLB ~69MB can be slow)
+  // Soft safety net — GLB ~69MB; do not fake-ready too early or Enter shows an empty canvas
   useEffect(() => {
     if (!entryResolved || currentState !== "LOADING_ASSETS") return;
     if (!isHome) return;
     const timer = window.setTimeout(() => {
       setLoadProgress(100);
       setAssetsLoaded(true);
-    }, 28000);
+    }, 90000);
     return () => window.clearTimeout(timer);
   }, [entryResolved, currentState, isHome]);
 

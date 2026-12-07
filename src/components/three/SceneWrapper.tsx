@@ -52,7 +52,10 @@ export default function SceneWrapper() {
 
   return (
     <>
-      <div className="pointer-events-none fixed inset-0 z-0 bg-[#2A1C15]" />
+      <div
+        className="pointer-events-none fixed inset-0 z-0 bg-[#2A1C15]"
+        aria-hidden
+      />
       {isHome && enabled ? <Scene /> : null}
     </>
   );

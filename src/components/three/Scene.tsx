@@ -10,13 +10,14 @@ import Lights from "./Lights";
 import { CAMERA_CONFIG } from "./config/cameraSettings";
 
 function LoadReporter() {
-  const { progress } = useProgress();
+  const { progress, active } = useProgress();
   const { setLoadProgress } = useTransition();
 
   useEffect(() => {
-    // Progress only — Model confirms readiness after first paint
-    setLoadProgress(Math.min(99, Math.max(progress, 1)));
-  }, [progress, setLoadProgress]);
+    // Never claim 100 here — Model confirms after first real paint
+    const next = active ? Math.min(99, Math.max(progress, 1)) : Math.max(progress, 1);
+    setLoadProgress(next);
+  }, [progress, active, setLoadProgress]);
 
   return null;
 }
@@ -33,13 +34,13 @@ export default function Scene() {
     }
   }, [isHome, setAssetsLoaded, setLoadProgress]);
 
-  // Hard fallback if GLB stalls — keep loader up while the heavy model downloads
+  // Last-resort only — heavy GLB can exceed a minute on slow networks
   useEffect(() => {
     if (!isHome) return;
     const timer = window.setTimeout(() => {
       setLoadProgress(100);
       setAssetsLoaded(true);
-    }, 28000);
+    }, 90000);
     return () => window.clearTimeout(timer);
   }, [isHome, setAssetsLoaded, setLoadProgress]);
 
@@ -47,18 +48,32 @@ export default function Scene() {
 
   return (
     <Canvas
-      shadows
+      shadows={false}
       dpr={[1, 1.5]}
       camera={CAMERA_CONFIG}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-      className="!fixed !inset-0 !h-full !w-full !z-10 pointer-events-none"
+      gl={{
+        antialias: true,
+        alpha: true,
+        powerPreference: "high-performance",
+        failIfMajorPerformanceCaveat: false,
+      }}
+      style={{
+        position: "fixed",
+        inset: 0,
+        width: "100%",
+        height: "100%",
+        zIndex: 10,
+        pointerEvents: "none",
+      }}
+      className="pointer-events-none"
       onCreated={({ gl }) => {
         gl.setClearColor(0x000000, 0);
+        gl.toneMappingExposure = 1.15;
       }}
     >
       <LoadReporter />
+      <Lights />
       <Suspense fallback={null}>
-        <Lights />
         <Model />
       </Suspense>
     </Canvas>
