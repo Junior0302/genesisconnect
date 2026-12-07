@@ -3,10 +3,8 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { useGLTF } from "@react-three/drei";
 import { useTransition } from "@/context/TransitionContext";
-
-const MODEL_URL = "/model/Meshy_AI_Crimson_Luxe.glb";
+import { preloadModelWithProgress } from "./preloadModel";
 
 const Scene = dynamic(() => import("./Scene"), {
   ssr: false,
@@ -15,6 +13,7 @@ const Scene = dynamic(() => import("./Scene"), {
 
 export default function SceneWrapper() {
   const [enabled, setEnabled] = useState(false);
+  const [modelBuffered, setModelBuffered] = useState(false);
   const pathname = usePathname();
   const { setAssetsLoaded, setLoadProgress } = useTransition();
 
@@ -25,29 +24,60 @@ export default function SceneWrapper() {
       setLoadProgress(100);
       setAssetsLoaded(true);
       setEnabled(false);
+      setModelBuffered(false);
       return;
     }
 
-    useGLTF.preload(MODEL_URL);
-
     const reducedMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => {
+    let cancelled = false;
+
+    const applyMotion = () => {
       const allow3d = !reducedMotionMq.matches;
       setEnabled(allow3d);
       if (!allow3d) {
         setLoadProgress(100);
         setAssetsLoaded(true);
+        setModelBuffered(false);
       }
+      return allow3d;
     };
-    update();
 
-    if (typeof reducedMotionMq.addEventListener === "function") {
-      reducedMotionMq.addEventListener("change", update);
-      return () => reducedMotionMq.removeEventListener("change", update);
+    if (!applyMotion()) {
+      return;
     }
 
-    reducedMotionMq.addListener(update);
-    return () => reducedMotionMq.removeListener(update);
+    // Download first (byte progress), then mount Canvas so useGLTF hits THREE.Cache
+    void preloadModelWithProgress((pct) => {
+      if (!cancelled) setLoadProgress(pct);
+    })
+      .then(() => {
+        if (cancelled) return;
+        setLoadProgress(96);
+        setModelBuffered(true);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        // Still mount Scene — useGLTF will fetch as fallback
+        setModelBuffered(true);
+      });
+
+    const onMotionChange = () => {
+      applyMotion();
+    };
+
+    if (typeof reducedMotionMq.addEventListener === "function") {
+      reducedMotionMq.addEventListener("change", onMotionChange);
+      return () => {
+        cancelled = true;
+        reducedMotionMq.removeEventListener("change", onMotionChange);
+      };
+    }
+
+    reducedMotionMq.addListener(onMotionChange);
+    return () => {
+      cancelled = true;
+      reducedMotionMq.removeListener(onMotionChange);
+    };
   }, [isHome, setAssetsLoaded, setLoadProgress]);
 
   return (
@@ -56,7 +86,7 @@ export default function SceneWrapper() {
         className="pointer-events-none fixed inset-0 z-0 bg-[#2A1C15]"
         aria-hidden
       />
-      {isHome && enabled ? <Scene /> : null}
+      {isHome && enabled && modelBuffered ? <Scene /> : null}
     </>
   );
 }

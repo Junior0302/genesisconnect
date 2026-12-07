@@ -2,25 +2,11 @@
 
 import { Canvas } from "@react-three/fiber";
 import { Suspense, useEffect } from "react";
-import { useProgress } from "@react-three/drei";
 import { useTransition } from "@/context/TransitionContext";
 import { usePathname } from "next/navigation";
 import Model from "./Model";
 import Lights from "./Lights";
 import { CAMERA_CONFIG } from "./config/cameraSettings";
-
-function LoadReporter() {
-  const { progress, active } = useProgress();
-  const { setLoadProgress } = useTransition();
-
-  useEffect(() => {
-    // Never claim 100 here — Model confirms after first real paint
-    const next = active ? Math.min(99, Math.max(progress, 1)) : Math.max(progress, 1);
-    setLoadProgress(next);
-  }, [progress, active, setLoadProgress]);
-
-  return null;
-}
 
 export default function Scene() {
   const { setAssetsLoaded, setLoadProgress } = useTransition();
@@ -34,13 +20,13 @@ export default function Scene() {
     }
   }, [isHome, setAssetsLoaded, setLoadProgress]);
 
-  // Last-resort only — heavy GLB can exceed a minute on slow networks
+  // Last-resort — parse/GPU of 810k tris can still take a while after download
   useEffect(() => {
     if (!isHome) return;
     const timer = window.setTimeout(() => {
       setLoadProgress(100);
       setAssetsLoaded(true);
-    }, 90000);
+    }, 60000);
     return () => window.clearTimeout(timer);
   }, [isHome, setAssetsLoaded, setLoadProgress]);
 
@@ -62,7 +48,6 @@ export default function Scene() {
         inset: 0,
         width: "100%",
         height: "100%",
-        // Above page chrome (hero z-20) so the bust isn't trapped under main's opacity layer
         zIndex: 25,
         pointerEvents: "none",
       }}
@@ -72,7 +57,6 @@ export default function Scene() {
         gl.toneMappingExposure = 1.15;
       }}
     >
-      <LoadReporter />
       <Lights />
       <Suspense fallback={null}>
         <Model />

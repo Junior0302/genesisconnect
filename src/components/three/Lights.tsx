@@ -1,18 +1,22 @@
 import { Suspense } from "react";
 import { Environment } from "@react-three/drei";
+import { useTransition } from "@/context/TransitionContext";
 
 function SoftEnvironment() {
   return <Environment preset="city" environmentIntensity={0.7} />;
 }
 
 export default function Lights() {
+  const { currentState } = useTransition();
+  // Defer HDR until after intro — otherwise LoadingManager sticks at ~33%
+  // (1 finished item / 3 total) while the huge GLB is still downloading.
+  const enableEnv = currentState === "EXPERIENCE_RUNNING";
+
   return (
     <>
-      {/* Diffuse fill — keeps the bust readable even without HDR */}
       <ambientLight intensity={0.9} />
       <hemisphereLight args={["#FFF5EB", "#2A1C15", 1.1]} />
 
-      {/* Key */}
       <spotLight
         position={[5, 7, 14]}
         angle={0.6}
@@ -22,10 +26,8 @@ export default function Lights() {
         target-position={[0, 0.4, 0]}
       />
 
-      {/* Fill */}
       <pointLight position={[-7, 3, 10]} intensity={1.4} color="#E8D5C4" />
 
-      {/* Rim */}
       <spotLight
         position={[-2, 5, -6]}
         intensity={1.8}
@@ -35,10 +37,11 @@ export default function Lights() {
         castShadow={false}
       />
 
-      {/* Non-blocking: model must render even if HDR CDN stalls */}
-      <Suspense fallback={null}>
-        <SoftEnvironment />
-      </Suspense>
+      {enableEnv ? (
+        <Suspense fallback={null}>
+          <SoftEnvironment />
+        </Suspense>
+      ) : null}
     </>
   );
 }

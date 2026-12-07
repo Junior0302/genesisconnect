@@ -68,7 +68,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   const [currentState, setCurrentState] = useState<IntroState>("LOADING_ASSETS");
   const [entryResolved, setEntryResolved] = useState(false);
   const [assetsLoaded, setAssetsLoaded] = useState(false);
-  const [loadProgress, setLoadProgress] = useState(0);
+  const [loadProgress, setLoadProgressState] = useState(0);
   
   // New state to trigger exit animations (Text -> Button -> Curtain)
   const [isExiting, setIsExiting] = useState(false);
@@ -93,7 +93,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!isHome && !assetsLoaded) {
       setAssetsLoaded(true);
-      setLoadProgress(100);
+      setLoadProgressState(100);
     }
   }, [isHome, assetsLoaded]);
 
@@ -102,11 +102,24 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     if (!entryResolved || currentState !== "LOADING_ASSETS") return;
     if (!isHome) return;
     const timer = window.setTimeout(() => {
-      setLoadProgress(100);
+      setLoadProgressState(100);
       setAssetsLoaded(true);
-    }, 90000);
+    }, 120000);
     return () => window.clearTimeout(timer);
   }, [entryResolved, currentState, isHome]);
+
+  // Soft creep when CDN omits Content-Length (progress events stall at ~33%)
+  useEffect(() => {
+    if (!entryResolved || currentState !== "LOADING_ASSETS" || assetsLoaded) return;
+    if (!isHome) return;
+    const timer = window.setInterval(() => {
+      setLoadProgressState((prev) => {
+        if (prev >= 90) return prev;
+        return Math.min(90, prev + 1.2);
+      });
+    }, 700);
+    return () => window.clearInterval(timer);
+  }, [entryResolved, currentState, assetsLoaded, isHome]);
 
   useEffect(() => {
     return () => {
@@ -515,9 +528,14 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
         currentState,
         setAssetsLoaded: (loaded: boolean) => {
           setAssetsLoaded(loaded);
-          if (loaded) setLoadProgress(100);
+          if (loaded) setLoadProgressState(100);
         },
-        setLoadProgress,
+        // Monotonic — prevents LoadingManager / races from snapping back to 33%
+        setLoadProgress: (progress: number) => {
+          setLoadProgressState((prev) =>
+            Math.max(prev, Math.min(100, progress))
+          );
+        },
         isNavigating: isAnimating,
       }}
     >

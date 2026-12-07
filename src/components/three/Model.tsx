@@ -10,7 +10,7 @@ import { useModelIdle } from "./hooks/useModelIdle";
 import { useModelScroll } from "./hooks/useModelScroll";
 import { useTransition } from "@/context/TransitionContext";
 
-const MODEL_URL = "/model/Meshy_AI_Crimson_Luxe.glb";
+import { MODEL_URL } from "./preloadModel";
 
 function prepareMaterials(root: THREE.Object3D) {
   root.traverse((child: THREE.Object3D) => {
@@ -105,4 +105,4 @@ export default function Model(props: ThreeElements["group"]) {
   );
 }
 
-useGLTF.preload(MODEL_URL);
+// Preload is owned by SceneWrapper (byte progress + THREE.Cache)
