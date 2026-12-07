@@ -10,6 +10,35 @@ import { useModelIdle } from "./hooks/useModelIdle";
 import { useModelScroll } from "./hooks/useModelScroll";
 import { MODEL_URL } from "./preloadModel";
 
+/** Dark cloth for the bright Meshy shirt albedo (skin/chrome stay mostly intact). */
+const SHIRT_TINT = new THREE.Color("#12100E");
+
+function tintBrightFabric(mat: THREE.MeshStandardMaterial) {
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uShirtTint = { value: SHIRT_TINT };
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "void main() {",
+        /* glsl */ `
+        uniform vec3 uShirtTint;
+        void main() {
+        `
+      )
+      .replace(
+        "#include <map_fragment>",
+        /* glsl */ `
+        #include <map_fragment>
+        {
+          float fabricLum = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+          float shirtMask = smoothstep(0.38, 0.68, fabricLum);
+          diffuseColor.rgb = mix(diffuseColor.rgb, uShirtTint, shirtMask * 0.92);
+        }
+        `
+      );
+  };
+  mat.customProgramCacheKey = () => "crimson-shirt-dark-v3";
+}
+
 function prepareMaterials(root: THREE.Object3D) {
   root.traverse((child: THREE.Object3D) => {
     if (!(child as THREE.Mesh).isMesh) return;
@@ -29,14 +58,8 @@ function prepareMaterials(root: THREE.Object3D) {
       std.envMapIntensity = 0.7;
       std.side = THREE.DoubleSide;
 
-      // Keep maps active; only nudge blown-out base color
-      if (std.color) {
-        const lum =
-          std.color.r * 0.2126 + std.color.g * 0.7152 + std.color.b * 0.0722;
-        if (lum > 0.9) std.color.multiplyScalar(0.55);
-      }
+      tintBrightFabric(std);
 
-      // Ensure textures are ready for GPU upload before first visible frame
       if (std.map) {
         std.map.colorSpace = THREE.SRGBColorSpace;
         std.map.needsUpdate = true;
@@ -44,6 +67,8 @@ function prepareMaterials(root: THREE.Object3D) {
       if (std.normalMap) std.normalMap.needsUpdate = true;
       if (std.metalnessMap) std.metalnessMap.needsUpdate = true;
       if (std.roughnessMap) std.roughnessMap.needsUpdate = true;
+
+      std.needsUpdate = true;
     }
   });
 }
