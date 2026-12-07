@@ -88,10 +88,9 @@ export default function SceneWrapper() {
     };
   }, [isHome, setAssetsLoaded, setLoadProgress]);
 
-  // Soft fade-in once the curtain is gone (avoid popping mid-parse)
-  const sceneVisible =
-    currentState === "EXPERIENCE_RUNNING" ||
-    currentState === "INK_MORPH_REVEAL";
+  // Reveal only after the curtain has fully opened — Canvas already warmed
+  // under opacity-0 with lights + env map compiling in the background.
+  const sceneVisible = currentState === "EXPERIENCE_RUNNING";
 
   return (
     <>
@@ -101,7 +100,7 @@ export default function SceneWrapper() {
       />
       {showScene ? (
         <div
-          className={`pointer-events-none fixed inset-0 z-[10] transition-opacity duration-700 ${
+          className={`pointer-events-none fixed inset-0 z-[10] transition-opacity duration-[900ms] ease-out ${
             sceneVisible ? "opacity-100" : "opacity-0"
           }`}
           aria-hidden

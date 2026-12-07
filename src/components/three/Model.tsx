@@ -2,7 +2,7 @@
 
 import { useGLTF } from "@react-three/drei";
 import { useRef, useEffect, useState, useLayoutEffect } from "react";
-import { type ThreeElements } from "@react-three/fiber";
+import { useFrame, type ThreeElements } from "@react-three/fiber";
 import * as THREE from "three";
 import { MODEL_CONFIG } from "./config/modelSettings";
 import { useModelAnimation } from "./hooks/useModelAnimation";
@@ -14,7 +14,6 @@ function prepareMaterials(root: THREE.Object3D) {
   root.traverse((child: THREE.Object3D) => {
     if (!(child as THREE.Mesh).isMesh) return;
     const mesh = child as THREE.Mesh;
-    // 810k tris — shadow maps stall many GPUs
     mesh.castShadow = false;
     mesh.receiveShadow = false;
     mesh.frustumCulled = false;
@@ -23,18 +22,28 @@ function prepareMaterials(root: THREE.Object3D) {
     for (const mat of mats) {
       if (!mat || !("color" in mat)) continue;
       const std = mat as THREE.MeshStandardMaterial;
-      // Meshy export is fully metallic — force readable diffuse
-      std.metalness = Math.min(std.metalness ?? 1, 0.25);
-      std.roughness = Math.max(std.roughness ?? 1, 0.45);
-      std.envMapIntensity = 0.85;
+
+      // Meshy exports near-full metalness → looks black until env map exists
+      std.metalness = Math.min(std.metalness ?? 1, 0.12);
+      std.roughness = Math.max(std.roughness ?? 1, 0.55);
+      std.envMapIntensity = 0.7;
       std.side = THREE.DoubleSide;
-      // Soften blown-out white shirt without killing the whole albedo
+
+      // Keep maps active; only nudge blown-out base color
       if (std.color) {
         const lum =
           std.color.r * 0.2126 + std.color.g * 0.7152 + std.color.b * 0.0722;
-        if (lum > 0.85) std.color.set("#2A1C18");
+        if (lum > 0.9) std.color.multiplyScalar(0.55);
       }
-      std.needsUpdate = true;
+
+      // Ensure textures are ready for GPU upload before first visible frame
+      if (std.map) {
+        std.map.colorSpace = THREE.SRGBColorSpace;
+        std.map.needsUpdate = true;
+      }
+      if (std.normalMap) std.normalMap.needsUpdate = true;
+      if (std.metalnessMap) std.metalnessMap.needsUpdate = true;
+      if (std.roughnessMap) std.roughnessMap.needsUpdate = true;
     }
   });
 }
@@ -44,13 +53,22 @@ export default function Model(props: ThreeElements["group"]) {
   const scrollRef = useRef<THREE.Group>(null);
   const idleRef = useRef<THREE.Group>(null);
   const preparedRef = useRef(false);
+  const [ready, setReady] = useState(false);
+  const framesRef = useRef(0);
 
-  // Mutate once — do NOT clone this 72MB / 810k-tri asset (clone OOMs / blanks WebGL)
   useLayoutEffect(() => {
     if (preparedRef.current) return;
     preparedRef.current = true;
     prepareMaterials(scene);
   }, [scene]);
+
+  // Stay invisible for a couple of frames after mount so maps/shaders compile
+  // without a black intermediate flash on screen.
+  useFrame(() => {
+    if (ready) return;
+    framesRef.current += 1;
+    if (framesRef.current >= 3) setReady(true);
+  });
 
   const [scale, setScale] = useState<number>(MODEL_CONFIG.scale);
   const [position, setPosition] = useState<[number, number, number]>(() => [
@@ -81,7 +99,7 @@ export default function Model(props: ThreeElements["group"]) {
   useModelIdle(idleRef);
 
   return (
-    <group ref={scrollRef} {...props} dispose={null}>
+    <group ref={scrollRef} {...props} dispose={null} visible={ready}>
       <group ref={idleRef}>
         <primitive
           object={scene}
@@ -93,5 +111,3 @@ export default function Model(props: ThreeElements["group"]) {
     </group>
   );
 }
-
-// Preload is owned by SceneWrapper (byte progress + THREE.Cache)
