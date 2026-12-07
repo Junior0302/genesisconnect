@@ -18,7 +18,7 @@ export default function SceneWrapper() {
 
   const isHome = pathname === "/" || /^\/(fr|en|zh)\/?$/.test(pathname);
 
-  // Mount Canvas during intro (hidden) so GLB + lights compile before the curtain opens
+  // Warm Canvas during intro (hidden), reveal after Entrer
   const showScene = isHome && enabled;
   const sceneVisible = currentState === "EXPERIENCE_RUNNING";
 
@@ -32,6 +32,14 @@ export default function SceneWrapper() {
 
     const reducedMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
     let cancelled = false;
+    let finished = false;
+
+    const finish = () => {
+      if (cancelled || finished) return;
+      finished = true;
+      setLoadProgress(100);
+      setAssetsLoaded(true);
+    };
 
     const applyMotion = () => {
       const allow3d = !reducedMotionMq.matches;
@@ -40,41 +48,36 @@ export default function SceneWrapper() {
     };
 
     if (!applyMotion()) {
-      setLoadProgress(100);
-      setAssetsLoaded(true);
+      finish();
       return;
     }
 
-    // Fast intro — never block Entrer on the GLB
-    setLoadProgress(40);
-    const t1 = window.setTimeout(() => {
-      if (!cancelled) setLoadProgress(75);
-    }, 220);
-    const t2 = window.setTimeout(() => {
-      if (cancelled) return;
-      setLoadProgress(100);
-      setAssetsLoaded(true);
-    }, 750);
+    setLoadProgress(12);
 
-    void preloadModelWithProgress(() => {
-      /* warm THREE.Cache in background */
-    }).catch(() => {
-      /* Scene/useGLTF retries */
-    });
+    void preloadModelWithProgress((pct) => {
+      if (cancelled || finished) return;
+      // Map GLB bytes into the visible loader range
+      setLoadProgress(Math.max(12, Math.min(96, Math.round(pct * 0.9 + 8))));
+      if (pct >= 100) finish();
+    })
+      .then(() => finish())
+      .catch(() => {
+        // Scene/useGLTF retries on mount — don't trap the intro
+        finish();
+      });
+
+    // Soft ceiling so Entrer always appears even on slow networks
+    const safety = window.setTimeout(finish, 4500);
 
     const onMotionChange = () => {
-      if (!applyMotion()) {
-        setLoadProgress(100);
-        setAssetsLoaded(true);
-      }
+      if (!applyMotion()) finish();
     };
 
     if (typeof reducedMotionMq.addEventListener === "function") {
       reducedMotionMq.addEventListener("change", onMotionChange);
       return () => {
         cancelled = true;
-        window.clearTimeout(t1);
-        window.clearTimeout(t2);
+        window.clearTimeout(safety);
         reducedMotionMq.removeEventListener("change", onMotionChange);
       };
     }
@@ -82,8 +85,7 @@ export default function SceneWrapper() {
     reducedMotionMq.addListener(onMotionChange);
     return () => {
       cancelled = true;
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
+      window.clearTimeout(safety);
       reducedMotionMq.removeListener(onMotionChange);
     };
   }, [isHome, setAssetsLoaded, setLoadProgress]);

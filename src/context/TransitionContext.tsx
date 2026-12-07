@@ -508,24 +508,35 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     };
   }, [currentState]);
 
+  const setAssetsLoadedStable = useCallback((loaded: boolean) => {
+    setAssetsLoaded(loaded);
+    if (loaded) setLoadProgressState(100);
+  }, []);
+
+  // Monotonic — prevents LoadingManager / races from snapping progress backward
+  const setLoadProgressStable = useCallback((progress: number) => {
+    setLoadProgressState((prev) => Math.max(prev, Math.min(100, progress)));
+  }, []);
+
+  const contextValue = useMemo(
+    () => ({
+      navigate,
+      currentState,
+      setAssetsLoaded: setAssetsLoadedStable,
+      setLoadProgress: setLoadProgressStable,
+      isNavigating: isAnimating,
+    }),
+    [
+      navigate,
+      currentState,
+      setAssetsLoadedStable,
+      setLoadProgressStable,
+      isAnimating,
+    ]
+  );
+
   return (
-    <TransitionContext.Provider
-      value={{
-        navigate,
-        currentState,
-        setAssetsLoaded: (loaded: boolean) => {
-          setAssetsLoaded(loaded);
-          if (loaded) setLoadProgressState(100);
-        },
-        // Monotonic — prevents LoadingManager / races from snapping back to 33%
-        setLoadProgress: (progress: number) => {
-          setLoadProgressState((prev) =>
-            Math.max(prev, Math.min(100, progress))
-          );
-        },
-        isNavigating: isAnimating,
-      }}
-    >
+    <TransitionContext.Provider value={contextValue}>
       {children}
       
       {/* Placeholder identique SSR/client pendant la lecture de sessionStorage */}

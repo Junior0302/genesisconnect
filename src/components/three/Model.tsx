@@ -11,7 +11,7 @@ import { useModelScroll } from "./hooks/useModelScroll";
 import { MODEL_URL } from "./preloadModel";
 
 /** Dark cloth remap for the bright Meshy shirt albedo. */
-const SHIRT_TINT = new THREE.Color("#14110F");
+const SHIRT_TINT = new THREE.Color("#0E0C0B");
 
 function tintBrightFabric(mat: THREE.MeshStandardMaterial) {
   mat.onBeforeCompile = (shader) => {
@@ -30,13 +30,13 @@ function tintBrightFabric(mat: THREE.MeshStandardMaterial) {
         #include <map_fragment>
         {
           float fabricLum = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-          float shirtMask = smoothstep(0.4, 0.7, fabricLum);
-          diffuseColor.rgb = mix(diffuseColor.rgb, uShirtTint, shirtMask * 0.9);
+          float shirtMask = smoothstep(0.28, 0.62, fabricLum);
+          diffuseColor.rgb = mix(diffuseColor.rgb, uShirtTint, shirtMask * 0.96);
         }
         `
       );
   };
-  mat.customProgramCacheKey = () => "crimson-shirt-dark-stable-v1";
+  mat.customProgramCacheKey = () => "crimson-shirt-dark-stable-v2";
 }
 
 function prepareMaterials(root: THREE.Object3D) {

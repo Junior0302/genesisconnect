@@ -30,11 +30,24 @@ export default function SmoothScroll() {
 
     (
       window as Window & {
-        __lenis?: { scroll: number; limit: number };
+        __lenis?: Lenis;
       }
     ).__lenis = lenis;
 
     lenis.on("scroll", ScrollTrigger.update);
+
+    const syncIntroLock = () => {
+      const pending = document.documentElement.dataset.intro === "pending";
+      if (pending) lenis.stop();
+      else lenis.start();
+    };
+
+    syncIntroLock();
+    const introObserver = new MutationObserver(syncIntroLock);
+    introObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-intro"],
+    });
 
     const onTick = (time: number) => {
       lenis.raf(time * 1000);
@@ -46,9 +59,10 @@ export default function SmoothScroll() {
     requestAnimationFrame(() => ScrollTrigger.refresh());
 
     return () => {
+      introObserver.disconnect();
       gsap.ticker.remove(onTick);
       const w = window as Window & {
-        __lenis?: { scroll: number; limit: number };
+        __lenis?: Lenis;
       };
       if (w.__lenis === lenis) delete w.__lenis;
       lenis.destroy();
