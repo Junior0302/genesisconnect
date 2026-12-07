@@ -1,41 +1,22 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import { Suspense, useEffect } from "react";
-import { useTransition } from "@/context/TransitionContext";
+import { Suspense } from "react";
 import { usePathname } from "next/navigation";
 import Model from "./Model";
 import Lights from "./Lights";
 import { CAMERA_CONFIG } from "./config/cameraSettings";
 
 export default function Scene() {
-  const { setAssetsLoaded, setLoadProgress } = useTransition();
   const pathname = usePathname();
   const isHome = pathname === "/" || /^\/(fr|en|zh)\/?$/.test(pathname);
-
-  useEffect(() => {
-    if (!isHome) {
-      setLoadProgress(100);
-      setAssetsLoaded(true);
-    }
-  }, [isHome, setAssetsLoaded, setLoadProgress]);
-
-  // Last-resort — parse/GPU of 810k tris can still take a while after download
-  useEffect(() => {
-    if (!isHome) return;
-    const timer = window.setTimeout(() => {
-      setLoadProgress(100);
-      setAssetsLoaded(true);
-    }, 60000);
-    return () => window.clearTimeout(timer);
-  }, [isHome, setAssetsLoaded, setLoadProgress]);
 
   if (!isHome) return null;
 
   return (
     <Canvas
       shadows={false}
-      dpr={[1, 1.5]}
+      dpr={[1, 1.25]}
       camera={CAMERA_CONFIG}
       gl={{
         antialias: true,

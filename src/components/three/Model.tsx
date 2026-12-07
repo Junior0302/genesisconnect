@@ -2,14 +2,12 @@
 
 import { useGLTF } from "@react-three/drei";
 import { useRef, useEffect, useState, useLayoutEffect } from "react";
-import { useFrame, type ThreeElements } from "@react-three/fiber";
+import { type ThreeElements } from "@react-three/fiber";
 import * as THREE from "three";
 import { MODEL_CONFIG } from "./config/modelSettings";
 import { useModelAnimation } from "./hooks/useModelAnimation";
 import { useModelIdle } from "./hooks/useModelIdle";
 import { useModelScroll } from "./hooks/useModelScroll";
-import { useTransition } from "@/context/TransitionContext";
-
 import { MODEL_URL } from "./preloadModel";
 
 function prepareMaterials(root: THREE.Object3D) {
@@ -43,10 +41,8 @@ function prepareMaterials(root: THREE.Object3D) {
 
 export default function Model(props: ThreeElements["group"]) {
   const { scene, animations } = useGLTF(MODEL_URL);
-  const { setAssetsLoaded, setLoadProgress } = useTransition();
   const scrollRef = useRef<THREE.Group>(null);
   const idleRef = useRef<THREE.Group>(null);
-  const paintedRef = useRef(false);
   const preparedRef = useRef(false);
 
   // Mutate once — do NOT clone this 72MB / 810k-tri asset (clone OOMs / blanks WebGL)
@@ -79,13 +75,6 @@ export default function Model(props: ThreeElements["group"]) {
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
-
-  useFrame(() => {
-    if (paintedRef.current) return;
-    paintedRef.current = true;
-    setLoadProgress(100);
-    setAssetsLoaded(true);
-  });
 
   useModelAnimation(animations, scrollRef);
   useModelScroll(scrollRef);

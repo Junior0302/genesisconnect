@@ -97,29 +97,16 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     }
   }, [isHome, assetsLoaded]);
 
-  // Soft safety net — GLB ~69MB; do not fake-ready too early or Enter shows an empty canvas
+  // Soft safety net — intro no longer waits on the heavy GLB
   useEffect(() => {
     if (!entryResolved || currentState !== "LOADING_ASSETS") return;
     if (!isHome) return;
     const timer = window.setTimeout(() => {
       setLoadProgressState(100);
       setAssetsLoaded(true);
-    }, 120000);
+    }, 2500);
     return () => window.clearTimeout(timer);
   }, [entryResolved, currentState, isHome]);
-
-  // Soft creep when CDN omits Content-Length (progress events stall at ~33%)
-  useEffect(() => {
-    if (!entryResolved || currentState !== "LOADING_ASSETS" || assetsLoaded) return;
-    if (!isHome) return;
-    const timer = window.setInterval(() => {
-      setLoadProgressState((prev) => {
-        if (prev >= 90) return prev;
-        return Math.min(90, prev + 1.2);
-      });
-    }, 700);
-    return () => window.clearInterval(timer);
-  }, [entryResolved, currentState, assetsLoaded, isHome]);
 
   useEffect(() => {
     return () => {

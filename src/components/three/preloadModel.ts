@@ -1,14 +1,14 @@
 import * as THREE from "three";
 
 const MODEL_URL = "/model/Meshy_AI_Crimson_Luxe.glb";
-/** Known size when CDN omits Content-Length (common on Vercel). */
-const MODEL_BYTES_FALLBACK = 72_027_428;
+/** Approx size of optimized GLB (CDN often omits Content-Length). */
+const MODEL_BYTES_FALLBACK = 9_086_340;
 
 let inflight: Promise<void> | null = null;
 
 /**
- * Download the hero GLB with real byte progress and seed THREE.Cache
- * so useGLTF / FileLoader reuse the same buffer (no second fetch).
+ * Background download of the hero GLB into THREE.Cache.
+ * Intro no longer waits on this — call for warm cache only.
  */
 export function preloadModelWithProgress(
   onProgress: (pct: number) => void
@@ -17,7 +17,7 @@ export function preloadModelWithProgress(
 
   THREE.Cache.enabled = true;
   if (THREE.Cache.get(MODEL_URL)) {
-    onProgress(94);
+    onProgress(100);
     return Promise.resolve();
   }
 
@@ -33,9 +33,7 @@ export function preloadModelWithProgress(
         ? event.total
         : MODEL_BYTES_FALLBACK;
       if (!total) return;
-      // Leave headroom for parse + first paint (Model → 100)
-      const pct = Math.min(92, Math.round((event.loaded / total) * 92));
-      onProgress(pct);
+      onProgress(Math.min(99, Math.round((event.loaded / total) * 100)));
     };
 
     xhr.onload = () => {
@@ -45,7 +43,7 @@ export function preloadModelWithProgress(
         return;
       }
       THREE.Cache.add(MODEL_URL, xhr.response);
-      onProgress(94);
+      onProgress(100);
       resolve();
     };
 

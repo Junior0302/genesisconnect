@@ -49,3 +49,6 @@ CODES_A_COLLER.txt
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# heavy unoptimized Meshy source (keep local only)
+/public/model/*.source.glb
