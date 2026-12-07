@@ -44,8 +44,8 @@ export default async function ServicesDomainDetailPage({
   }
 
   return (
-    <div className="bg-[#2A1C15] px-6 pb-20 text-[#FAF9F6] md:px-12">
-      <div className="mx-auto max-w-7xl py-16 md:py-20">
+    <div className="max-w-full overflow-x-clip bg-[#2A1C15] px-5 pb-20 text-[#FAF9F6] md:px-10">
+      <div className="mx-auto max-w-6xl py-16 md:py-20">
         <Reveal className="rounded-[40px] border border-[#FAF9F6]/10 bg-[#241710]/70 p-8 md:p-12">
           <p className="text-[11px] uppercase tracking-[0.28em] text-[#D7B07A]">
             Genesis Services

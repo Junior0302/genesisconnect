@@ -3,59 +3,57 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useGLTF } from "@react-three/drei";
 import { useTransition } from "@/context/TransitionContext";
+
+const MODEL_URL = "/model/Meshy_AI_Crimson_Luxe.glb";
 
 const Scene = dynamic(() => import("./Scene"), {
   ssr: false,
-  loading: () => <div className="fixed inset-0 z-[-1] bg-[#2A1C15]" />,
+  loading: () => null,
 });
 
 export default function SceneWrapper() {
   const [enabled, setEnabled] = useState(false);
   const pathname = usePathname();
-  const { setAssetsLoaded } = useTransition();
+  const { setAssetsLoaded, setLoadProgress } = useTransition();
 
   const isHome = pathname === "/" || /^\/(fr|en|zh)\/?$/.test(pathname);
 
   useEffect(() => {
     if (!isHome) {
+      setLoadProgress(100);
       setAssetsLoaded(true);
+      setEnabled(false);
+      return;
     }
-  }, [isHome, setAssetsLoaded]);
 
-  useEffect(() => {
-    if (!isHome) return;
+    useGLTF.preload(MODEL_URL);
+
     const reducedMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => {
-      setEnabled(!reducedMotionMq.matches);
+      const allow3d = !reducedMotionMq.matches;
+      setEnabled(allow3d);
+      if (!allow3d) {
+        setLoadProgress(100);
+        setAssetsLoaded(true);
+      }
     };
     update();
 
     if (typeof reducedMotionMq.addEventListener === "function") {
       reducedMotionMq.addEventListener("change", update);
-      return () => {
-        reducedMotionMq.removeEventListener("change", update);
-      };
+      return () => reducedMotionMq.removeEventListener("change", update);
     }
 
     reducedMotionMq.addListener(update);
-    return () => {
-      reducedMotionMq.removeListener(update);
-    };
-  }, [isHome]);
-
-  if (!isHome) {
-    return <div className="fixed inset-0 z-[-1] bg-[#2A1C15]" />;
-  }
-
-  if (!enabled) {
-    return <div className="fixed inset-0 z-[-1] bg-[#2A1C15]" />;
-  }
+    return () => reducedMotionMq.removeListener(update);
+  }, [isHome, setAssetsLoaded, setLoadProgress]);
 
   return (
     <>
-      <div className="fixed inset-0 z-[-1] bg-[#2A1C15]" />
-      <Scene />
+      <div className="pointer-events-none fixed inset-0 z-0 bg-[#2A1C15]" />
+      {isHome && enabled ? <Scene /> : null}
     </>
   );
 }

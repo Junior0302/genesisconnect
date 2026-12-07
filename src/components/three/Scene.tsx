@@ -9,24 +9,39 @@ import Model from "./Model";
 import Lights from "./Lights";
 import { CAMERA_CONFIG } from "./config/cameraSettings";
 
-export default function Scene() {
+function LoadReporter() {
   const { progress } = useProgress();
-  const { setAssetsLoaded } = useTransition();
-  const pathname = usePathname();
+  const { setLoadProgress } = useTransition();
 
   useEffect(() => {
-    if (progress === 100) {
-      setAssetsLoaded(true);
-    }
-  }, [progress, setAssetsLoaded]);
+    // Progress only — Model confirms readiness after first paint
+    setLoadProgress(Math.min(99, Math.max(progress, 1)));
+  }, [progress, setLoadProgress]);
 
+  return null;
+}
+
+export default function Scene() {
+  const { setAssetsLoaded, setLoadProgress } = useTransition();
+  const pathname = usePathname();
   const isHome = pathname === "/" || /^\/(fr|en|zh)\/?$/.test(pathname);
 
   useEffect(() => {
     if (!isHome) {
+      setLoadProgress(100);
       setAssetsLoaded(true);
     }
-  }, [isHome, setAssetsLoaded]);
+  }, [isHome, setAssetsLoaded, setLoadProgress]);
+
+  // Hard fallback if GLB stalls — keep loader up while the heavy model downloads
+  useEffect(() => {
+    if (!isHome) return;
+    const timer = window.setTimeout(() => {
+      setLoadProgress(100);
+      setAssetsLoaded(true);
+    }, 28000);
+    return () => window.clearTimeout(timer);
+  }, [isHome, setAssetsLoaded, setLoadProgress]);
 
   if (!isHome) return null;
 
@@ -35,9 +50,13 @@ export default function Scene() {
       shadows
       dpr={[1, 1.5]}
       camera={CAMERA_CONFIG}
-      gl={{ antialias: true, alpha: true }}
-      className="!fixed !inset-0 !w-full !h-full !z-10 pointer-events-none"
+      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      className="!fixed !inset-0 !h-full !w-full !z-10 pointer-events-none"
+      onCreated={({ gl }) => {
+        gl.setClearColor(0x000000, 0);
+      }}
     >
+      <LoadReporter />
       <Suspense fallback={null}>
         <Lights />
         <Model />

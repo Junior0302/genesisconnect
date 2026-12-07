@@ -153,19 +153,19 @@ export default function WorkPage() {
   }, []);
 
   return (
-    <div ref={containerRef} className="w-full min-h-screen bg-[#2A1C15] text-[#FAF9F6] overflow-hidden">
+    <div ref={containerRef} className="w-full max-w-full min-h-screen overflow-x-clip bg-[#2A1C15] text-[#FAF9F6]">
       
       {/* 1. HERO REVEAL (Initial Load) */}
-      <section className="min-h-[100svh] flex flex-col justify-center items-center pr-6 md:px-12 pt-20 pb-0">
-        <div className="max-w-7xl w-full mx-auto flex flex-col justify-center h-full">
-            <h1 className="hero-title whitespace-pre-line text-2xl sm:text-4xl md:text-6xl lg:text-7xl font-serif leading-[0.9] mb-4 md:mb-6 tracking-tight mix-blend-difference text-[#FAF9F6]">
+      <section className="flex min-h-[100svh] flex-col justify-center px-5 pb-16 pt-28 md:px-10">
+        <div className="mx-auto flex h-full w-full max-w-6xl flex-col justify-center">
+            <h1 className="hero-title mb-5 max-w-4xl whitespace-pre-line font-serif text-4xl leading-[0.95] tracking-tight text-[#FAF9F6] sm:text-5xl md:mb-6 md:text-6xl lg:text-7xl">
                 {t('Hero.title')}
             </h1>
-            <div className="hero-desc w-full md:w-2/3 lg:w-1/2 backdrop-blur-sm md:backdrop-blur-none bg-[#2A1C15]/10 md:bg-transparent py-2">
-                <p className="text-sm md:text-2xl font-serif text-[#FAF9F6] mb-2 md:mb-5 leading-tight">
+            <div className="hero-desc w-full max-w-xl py-2">
+                <p className="mb-3 font-serif text-lg leading-tight text-[#FAF9F6] md:mb-5 md:text-2xl">
                     {t('Hero.subtitle')}
                 </p>
-                <p className="text-xs md:text-lg font-light text-[#FAF9F6]/60 leading-relaxed max-w-xl">
+                <p className="max-w-xl text-sm font-light leading-relaxed text-[#FAF9F6]/60 md:text-lg">
                     {t('Hero.description')}
                 </p>
             </div>
@@ -173,8 +173,8 @@ export default function WorkPage() {
       </section>
 
       {/* 2. PROJECT LIST */}
-      <section className="w-full px-8 md:px-24 pb-32">
-        <div className="flex flex-col gap-24 md:gap-40">
+      <section className="w-full px-5 pb-24 md:px-10 md:pb-32">
+        <div className="mx-auto flex max-w-6xl flex-col gap-16 md:gap-28">
             {projects.map((project) => (
                 <div 
                     key={project.id} 
@@ -255,14 +255,14 @@ export default function WorkPage() {
       </section>
 
       {/* 3. APPROACH / CLOSING */}
-      <section className="min-h-[60vh] flex flex-col justify-center items-center text-center px-8 py-24 bg-[#251812]">
-        <div className="reveal-text max-w-4xl">
-             <h2 className="text-xs uppercase tracking-[0.4em] mb-12 text-[#FAF9F6]/40">{t('Approach.title')}</h2>
-             <div className="flex flex-col gap-4 mb-12">
-                 <p className="text-2xl md:text-4xl font-serif text-[#FAF9F6]">{t('Approach.statement1')}</p>
-                 <p className="text-2xl md:text-4xl font-serif text-[#FAF9F6] italic opacity-60">{t('Approach.statement2')}</p>
+      <section className="flex min-h-[50vh] flex-col items-center justify-center bg-[#251812] px-5 py-20 text-center md:px-10 md:py-24">
+        <div className="reveal-text max-w-3xl">
+             <h2 className="mb-10 text-xs uppercase tracking-[0.4em] text-[#FAF9F6]/40">{t('Approach.title')}</h2>
+             <div className="mb-10 flex flex-col gap-3">
+                 <p className="font-serif text-2xl text-[#FAF9F6] md:text-4xl">{t('Approach.statement1')}</p>
+                 <p className="font-serif text-2xl italic text-[#FAF9F6] opacity-60 md:text-4xl">{t('Approach.statement2')}</p>
              </div>
-             <p className="text-base font-light text-[#FAF9F6]/70 max-w-2xl mx-auto leading-relaxed">
+             <p className="mx-auto max-w-2xl text-base font-light leading-relaxed text-[#FAF9F6]/70">
                 {t('Approach.text')}
              </p>
              <TransitionLink

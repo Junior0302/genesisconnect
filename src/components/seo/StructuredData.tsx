@@ -5,14 +5,21 @@ import { usePathname } from "@/i18n/routing";
 import {
   absoluteUrl,
   aiSearchPlatforms,
+  alsaceCities,
   businessEmail,
+  businessNap,
+  businessPhone,
+  ileDeFranceCities,
+  priorityRegions,
   serviceCatalog,
   servedLocations,
   siteName,
   siteUrl,
+  studioAddress,
   type SeoLocale,
 } from "@/lib/seo";
 import { socialProfileUrls } from "@/lib/socialLinks";
+import { serviceSlugs } from "@/lib/servicesSiteContent";
 
 type FaqItem = {
   question: string;
@@ -98,12 +105,22 @@ const faqByPage: Record<SeoLocale, Partial<Record<string, FaqItem[]>>> = {
       {
         question: "Optimisez-vous aussi les recherches IA ?",
         answer:
-          "Oui. Nous integrons schema.org, contenu structure, SEO local, GEO SEO et AI Search Optimization pour mieux ressortir dans Google, Bing, ChatGPT, Gemini et Perplexity.",
+          "Oui. Nous integrons schema.org, contenu structure, SEO local, GEO SEO et AI Search Optimization pour mieux ressortir dans Google, Bing, ChatGPT, Gemini, Claude et Perplexity.",
+      },
+      {
+        question: "Qu'est-ce que le GEO SEO et l'AI Search Optimization ?",
+        answer:
+          "Le GEO SEO (Generative Engine Optimization) et l'AI Search Optimization structurent vos contenus, FAQ et donnees schema.org pour que les assistants IA et moteurs generatifs citent correctement votre marque et vos services.",
+      },
+      {
+        question: "Etes-vous presents en Alsace et en Ile-de-France ?",
+        answer:
+          "Oui. Le studio est a Paris 8e (29 rue Tronchet). Nous couvrons l'Ile-de-France et l'Alsace : Strasbourg, Schiltigheim, Illkirch-Graffenstaden, Lingolsheim, Haguenau, Obernai, Colmar, Mulhouse, ainsi que le suivi a distance.",
       },
       {
         question: "Dans quelles zones Genesis Connect intervient-il ?",
         answer:
-          "Genesis Connect accompagne des projets a Paris, Strasbourg, Schiltigheim, Illkirch-Graffenstaden, Lingolsheim, Bischheim, Ostwald, Haguenau, Obernai, Selestat, Colmar, Mulhouse, Lyon, Marseille, Toulouse, Bordeaux, Nantes, Lille, Nice, Montpellier, ainsi qu'a Geneve, Lausanne, Zurich, Bale, New York, Miami, Los Angeles, San Francisco, Dallas, Austin, Seattle et a distance.",
+          "Priorite Ile-de-France et Alsace, puis Lyon, Marseille, Toulouse, Bordeaux, Nantes, Lille, Nice, Montpellier, Suisse, Etats-Unis et a distance.",
       },
     ],
     "/services": [
@@ -363,8 +380,33 @@ export default function StructuredData() {
     "@id": `${siteUrl}#website`,
     name: siteName,
     url: siteUrl,
+    inLanguage: ["fr-FR", "en-US", "zh-CN"],
     publisher: { "@id": `${siteUrl}#organization` },
-    about: [...serviceCatalog.map((service) => service.name), ...aiSearchPlatforms],
+    about: [
+      ...serviceCatalog.map((service) => service.name),
+      "GEO SEO",
+      "AI Search Optimization",
+      ...aiSearchPlatforms,
+    ],
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "h2", "[data-speakable]"],
+    },
+  };
+
+  const webPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${absoluteUrl(`/${locale}${pathname === "/" ? "" : pathname}`)}#webpage`,
+    url: absoluteUrl(`/${locale}${pathname === "/" ? "" : pathname}`),
+    name: pageLabels[locale][pathname] ?? siteName,
+    isPartOf: { "@id": `${siteUrl}#website` },
+    about: { "@id": `${siteUrl}#organization` },
+    inLanguage: locale === "en" ? "en-US" : locale === "zh" ? "zh-CN" : "fr-FR",
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "h2"],
+    },
   };
 
   const organizationSchema = {
@@ -372,15 +414,41 @@ export default function StructuredData() {
     "@type": "Organization",
     "@id": `${siteUrl}#organization`,
     name: siteName,
+    legalName: "Tamba Niaty Junior",
     url: siteUrl,
     email: businessEmail,
-    logo: absoluteUrl("/images/favicon/10.png"),
+    telephone: businessPhone,
+    logo: {
+      "@type": "ImageObject",
+      url: absoluteUrl("/images/favicon/10.png"),
+    },
+    image: absoluteUrl("/opengraph-image"),
     sameAs: socialProfileUrls,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: studioAddress.streetAddress,
+      addressLocality: studioAddress.addressLocality,
+      postalCode: studioAddress.postalCode,
+      addressRegion: studioAddress.addressRegion,
+      addressCountry: studioAddress.addressCountry,
+    },
+    areaServed: [
+      ...priorityRegions.map((region) => ({
+        "@type": region.type,
+        name: region.name,
+        addressCountry: region.countryCode,
+      })),
+      ...buildServedAreas(),
+    ],
     knowsAbout: [
       ...serviceCatalog.map((service) => service.name),
       "developpement web",
-      "SEO local",
+      "SEO local Paris",
+      "SEO local Strasbourg",
+      "SEO local Alsace",
+      "SEO local Île-de-France",
       "AI Search Optimization",
+      "GEO SEO",
       "cybersecurite",
       "solutions cloud",
       "experiences numeriques premium",
@@ -389,8 +457,10 @@ export default function StructuredData() {
     contactPoint: [
       {
         "@type": "ContactPoint",
+        telephone: businessPhone,
         email: businessEmail,
         contactType: "customer support",
+        areaServed: ["FR", "CH", "US"],
         availableLanguage: ["French", "English", "Chinese"],
       },
     ],
@@ -398,44 +468,107 @@ export default function StructuredData() {
 
   const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": ["LocalBusiness", "ProfessionalService"],
     "@id": `${siteUrl}#local-business`,
-    name: siteName,
-    image: absoluteUrl("/images/favicon/10.png"),
+    name: businessNap.name,
+    image: [
+      absoluteUrl("/images/favicon/10.png"),
+      absoluteUrl("/opengraph-image"),
+    ],
     url: siteUrl,
-    email: businessEmail,
+    email: businessNap.email,
+    telephone: businessNap.phone,
+    priceRange: businessNap.priceRange,
     sameAs: socialProfileUrls,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "29 rue Tronchet",
-      addressLocality: "Paris",
-      postalCode: "75008",
-      addressCountry: "FR",
+      streetAddress: businessNap.streetAddress,
+      addressLocality: businessNap.addressLocality,
+      postalCode: businessNap.postalCode,
+      addressRegion: businessNap.addressRegion,
+      addressCountry: businessNap.addressCountry,
     },
-    areaServed: buildServedAreas(),
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: businessNap.latitude,
+      longitude: businessNap.longitude,
+    },
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${businessNap.latitude},${businessNap.longitude}`,
+    openingHoursSpecification: businessNap.openingHours.map((slot) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: slot.days,
+      opens: slot.opens,
+      closes: slot.closes,
+    })),
+    areaServed: [
+      ...priorityRegions.map((region) => ({
+        "@type": region.type,
+        name: region.name,
+        addressCountry: region.countryCode,
+      })),
+      ...ileDeFranceCities.map((city) => ({
+        "@type": city.type,
+        name: city.name,
+        addressCountry: city.countryCode,
+      })),
+      ...alsaceCities.map((city) => ({
+        "@type": city.type,
+        name: city.name,
+        addressCountry: city.countryCode,
+      })),
+      ...buildServedAreas(),
+    ],
   };
 
   const professionalServiceSchema = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "@id": `${siteUrl}#professional-service`,
-    name: `${siteName} Professional Service`,
+    name: `${siteName} — Informatique, web & SEO local`,
+    url: siteUrl,
     provider: { "@id": `${siteUrl}#organization` },
+    telephone: businessPhone,
+    email: businessEmail,
     serviceType: serviceCatalog.map((service) => service.name),
-    areaServed: buildServedAreas(),
+    areaServed: [
+      ...priorityRegions.map((region) => ({
+        "@type": region.type,
+        name: region.name,
+        addressCountry: region.countryCode,
+      })),
+      ...buildServedAreas(),
+    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Services Genesis Connect",
-      itemListElement: serviceCatalog.map((service) => ({
+      itemListElement: serviceCatalog.map((service, index) => ({
         "@type": "Offer",
+        position: index + 1,
         itemOffered: {
           "@type": "Service",
           name: service.name,
           description: service.description,
+          provider: { "@id": `${siteUrl}#organization` },
+          areaServed: ["Île-de-France", "Alsace", "Grand Est", "France"],
         },
       })),
     },
   };
+
+  const serviceItemListSchema =
+    pathname === "/" || pathname === "/services"
+      ? {
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Services Genesis Connect",
+          itemListElement: serviceSlugs.map((slug, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: pageLabels[locale][`/services/domaines/${slug}`] ?? slug,
+            url: absoluteUrl(`/${locale}/services/domaines/${slug}`),
+          })),
+        }
+      : null;
 
   const faqItems = faqByPage[locale][pathname];
   const faqSchema =
@@ -481,9 +614,11 @@ export default function StructuredData() {
 
   const schemas = [
     websiteSchema,
+    webPageSchema,
     organizationSchema,
     localBusinessSchema,
     professionalServiceSchema,
+    serviceItemListSchema,
     buildBreadcrumbs(locale, pathname),
     faqSchema,
     pageServiceSchema,

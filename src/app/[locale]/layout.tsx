@@ -73,16 +73,31 @@ export async function generateMetadata({
   const baseSeo: Metadata = { ...defaultSEO };
   delete baseSeo.alternates;
 
+  const origin = (process.env.NEXT_PUBLIC_APP_URL ?? "https://www.genesisconnectstudio.com").replace(
+    /\/+$/,
+    ""
+  );
+
   return {
     ...baseSeo,
     title: localizedHomeSeo.title,
     description: localizedHomeSeo.description,
     keywords: defaultSEO.keywords,
+    alternates: {
+      canonical: `${origin}/${safeLocale}`,
+      languages: {
+        "fr-FR": `${origin}/fr`,
+        "en-US": `${origin}/en`,
+        "zh-CN": `${origin}/zh`,
+        "x-default": `${origin}/fr`,
+      },
+    },
     openGraph: {
       ...defaultSEO.openGraph,
       title: localizedHomeSeo.title,
       description: localizedHomeSeo.description,
       locale: safeLocale === "en" ? "en_US" : safeLocale === "zh" ? "zh_CN" : "fr_FR",
+      url: `${origin}/${safeLocale}`,
     },
     twitter: {
       ...defaultSEO.twitter,
@@ -126,7 +141,7 @@ export default async function LocaleLayout({
               <ScrollControls />
               <CustomCursor />
               <Navbar />
-              <main className="content-offset flex-grow">{children}</main>
+              <main className="content-offset max-w-full flex-grow">{children}</main>
               <Footer />
             </TransitionProvider>
           </SoundProvider>

@@ -66,8 +66,38 @@
       "text2": "我们的视野是全球性的。我们的标准毫不妥协。"
     },
     "SeoSection": {
-      "title": "面向个人与企业的 IT 与数字解决方案",
-      "text": "Genesis Connect 为企业、创业者、手工业者、商家、协会与组织提供高端数字体验、Web 开发、线上可见度、IT 基础设施与数字化优化。\n\n我们融合设计、技术、策略与创新，打造优雅、高性能且可长期演进的平台。"
+      "title": "巴黎、法兰西岛与阿尔萨斯的 IT、网站与本地 SEO",
+      "text": "Genesis Connect 为企业与协会提供 IT 支持、网络安全、云、网站建设、Web 开发、本地 SEO 与 AI Search Optimization。\n\n位于巴黎 8 区，服务法兰西岛与阿尔萨斯（斯特拉斯堡、科尔马、米卢斯、阿格诺等），并支持远程协作。"
+    },
+    "LocalSeo": {
+      "eyebrow": "本地 SEO 与服务区域",
+      "title": "巴黎、法兰西岛与阿尔萨斯",
+      "text": "统一 NAP、本地内容与结构化数据，强化 Google Maps、本地 SEO 与 AI 搜索引用。",
+      "idfTitle": "法兰西岛",
+      "idfText": "为巴黎及周边提供数字与 IT 支持：网站、本地 SEO、维护与网络安全。",
+      "alsaceTitle": "阿尔萨斯 / 大东部",
+      "alsaceText": "覆盖斯特拉斯堡与阿尔萨斯：网站建设、本地 SEO、IT 支持与数字化转型。",
+      "faqTitle": "常见问题（SEO 与本地）",
+      "ctaServices": "查看服务",
+      "ctaContact": "联系我们",
+      "faqs": {
+        "0": {
+          "q": "是否覆盖阿尔萨斯与法兰西岛？",
+          "a": "是。工作室位于巴黎（特龙歇街 29 号，75008）。我们覆盖法兰西岛与阿尔萨斯，并在合适时提供远程支持。"
+        },
+        "1": {
+          "q": "是否提供巴黎与斯特拉斯堡本地 SEO？",
+          "a": "是。我们优化 Google Business Profile、本地内容、内链、schema.org、GEO SEO 与 AI Search Optimization。"
+        },
+        "2": {
+          "q": "提供哪些 IT 服务？",
+          "a": "故障排查、维护、远程协助、网络/Wi-Fi、网络安全、备份、Microsoft 365 / Google Workspace、网站与 Web 开发。"
+        },
+        "3": {
+          "q": "如何启动项目？",
+          "a": "通过邮件或电话说明需求、目标、区域与时间表，我们会给出清晰方案。"
+        }
+      }
     },
     "Complementary": {
       "title": "补充工艺",
@@ -107,7 +137,42 @@
       "description": "清晰的首次沟通可以更快明确背景、目标、优先级以及所需支持级别。",
       "button": "联系我们",
       "mailLabel": "直接邮箱",
-      "mailPreview": "contact@genesisconnectstudio.com"
+      "mailPreview": "contact@genesisconnectstudio.com",
+      "phoneLabel": "电话"
+    },
+    "Form": {
+      "eyebrow": "需求",
+      "title": "描述您的项目",
+      "name": "姓名",
+      "email": "邮箱",
+      "company": "公司",
+      "projectType": "项目类型",
+      "budgetLabel": "预估预算",
+      "message": "留言",
+      "submit": "发送",
+      "sending": "发送中...",
+      "error": "发送失败。请重试或直接发邮件联系我们。",
+      "successLabel": "已收到",
+      "successTitle": "感谢您的留言。",
+      "successText": "我们会尽快回复并给出清晰的下一步。",
+      "privacyNote": "提交此表单即表示您同意我们的",
+      "privacyNoteLink": "隐私政策",
+      "project": {
+        "placeholder": "选择类型",
+        "website": "网站",
+        "platform": "Web 平台",
+        "exp3d": "3D 体验",
+        "redesign": "改版",
+        "other": "其他"
+      },
+      "budget": {
+        "placeholder": "选择区间",
+        "range1": "1–2.5万欧元",
+        "range2": "2.5–5万欧元",
+        "range3": "5–10万欧元",
+        "range4": "10万欧元以上",
+        "tbd": "待定"
+      }
     },
     "Conversation": {
       "title": "优化 mailto",
@@ -345,7 +410,7 @@
     "copyright": "© 2026 Genesis Connect. 保留所有权利。"
   },
   "Transition": {
-    "loading": "准备体验中。",
+    "loading": "加载中",
     "intro": "从创意到影响。",
     "enter": "进入",
     "narrative": {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Reveal from "@/components/ui/Reveal";
 import { Link } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/pageMetadata";
-import { siteName } from "@/lib/seo";
+import { pageSeo, type SeoLocale } from "@/lib/seo";
 import { getServicesSiteContent } from "@/lib/servicesSiteContent";
 
 export async function generateMetadata({
@@ -11,13 +11,9 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const site = getServicesSiteContent(locale);
-  return buildPageMetadata(
-    locale,
-    "/services",
-    `${site.home.title} | ${siteName}`,
-    site.home.description
-  );
+  const safeLocale = (["fr", "en", "zh"].includes(locale) ? locale : "fr") as SeoLocale;
+  const seo = pageSeo["/services"][safeLocale];
+  return buildPageMetadata(safeLocale, "/services", seo.title, seo.description);
 }
 
 export default async function ServicesHomePage({
@@ -29,8 +25,8 @@ export default async function ServicesHomePage({
   const site = getServicesSiteContent(locale);
 
   return (
-    <div className="bg-[#2A1C15] px-6 pb-20 text-[#FAF9F6] md:px-12">
-      <div className="mx-auto max-w-7xl">
+    <div className="max-w-full overflow-x-clip bg-[#2A1C15] px-5 pb-20 text-[#FAF9F6] md:px-10">
+      <div className="mx-auto max-w-6xl">
         <section className="grid gap-10 py-16 md:grid-cols-[1.25fr_0.75fr] md:py-24">
           <Reveal className="rounded-[40px] border border-[#FAF9F6]/10 bg-[#241710]/70 p-8 shadow-[0_24px_80px_rgba(0,0,0,0.18)] md:p-12">
             <p className="text-[11px] uppercase tracking-[0.28em] text-[#D7B07A]">

@@ -7,6 +7,7 @@ import { MODEL_CONFIG } from "./config/modelSettings";
 import { useModelAnimation } from "./hooks/useModelAnimation";
 import { useModelIdle } from "./hooks/useModelIdle";
 import { useModelScroll } from "./hooks/useModelScroll";
+import { useTransition } from "@/context/TransitionContext";
 
 import { ThreeElements } from "@react-three/fiber";
 
@@ -69,8 +70,27 @@ function tintBrightFabric(mat: THREE.Material) {
 
 export default function Model(props: ThreeElements["group"]) {
   const { scene, animations } = useGLTF(MODEL_URL);
+  const { setAssetsLoaded, setLoadProgress } = useTransition();
   const scrollRef = useRef<THREE.Group>(null);
   const idleRef = useRef<THREE.Group>(null);
+
+  // Model parsed — wait 2 frames so the first paint exists before dismissing loader
+  useEffect(() => {
+    let cancelled = false;
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        if (cancelled) return;
+        setLoadProgress(100);
+        setAssetsLoaded(true);
+      });
+    });
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [setAssetsLoaded, setLoadProgress]);
 
   const cloned = useMemo(() => {
     const root = scene.clone(true);

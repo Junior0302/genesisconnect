@@ -20,16 +20,16 @@ export function useModelIdle(idleRef: React.RefObject<THREE.Group | null>) {
     const pulse = 1 + Math.sin(time * 0.9) * 0.018;
     idleRef.current.scale.setScalar(pulse);
 
-    // Head look-around — clearer arcs, still slow
+    // Head look-around — visible but calm (outer group also moves on scroll)
     const yaw =
-      Math.sin(time * 0.32) * 0.38 +
-      Math.sin(time * 0.13) * 0.16;
+      Math.sin(time * 0.28) * 0.22 +
+      Math.sin(time * 0.11) * 0.08;
     const pitch =
-      Math.sin(time * 0.26) * 0.16 +
-      Math.sin(time * 0.1) * 0.07;
+      Math.sin(time * 0.22) * 0.09 +
+      Math.sin(time * 0.09) * 0.04;
     const roll =
-      Math.sin(time * 0.2) * 0.09 +
-      Math.sin(time * 0.08) * 0.04;
+      Math.sin(time * 0.18) * 0.05 +
+      Math.sin(time * 0.07) * 0.02;
 
     idleRef.current.rotation.y = yaw;
     idleRef.current.rotation.x = pitch;

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useMemo, useState, useRef, useEffect, ReactNode } from "react";
+import React, { createContext, useContext, useMemo, useState, useRef, useEffect, useCallback, ReactNode } from "react";
 import { useRouter, usePathname } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import gsap from "gsap";
@@ -29,6 +29,7 @@ interface TransitionContextType {
   navigate: (href: string, options?: NavigateOptions) => void;
   currentState: IntroState;
   setAssetsLoaded: (loaded: boolean) => void;
+  setLoadProgress: (progress: number) => void;
   isNavigating: boolean;
 }
 
@@ -37,7 +38,7 @@ const TransitionContext = createContext<TransitionContextType | undefined>(undef
 export function TransitionProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const { playSound, initAudio, isInitialized: isAudioInitialized } = useSoundContext();
+  const { playSound, initAudio } = useSoundContext();
   const t = useTranslations('Transition');
   const isTouchDevice = useMemo(() => {
     if (typeof window === "undefined") return false;
@@ -63,9 +64,11 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     imageTimeoutMs: 1200,
   });
 
-  // INTRO STATE MACHINE
-  const [currentState, setCurrentState] = useState<IntroState>('EXPERIENCE_RUNNING');
+  // INTRO STATE MACHINE — always same initial state (SSR + client) to avoid hydration mismatch
+  const [currentState, setCurrentState] = useState<IntroState>("LOADING_ASSETS");
+  const [entryResolved, setEntryResolved] = useState(false);
   const [assetsLoaded, setAssetsLoaded] = useState(false);
+  const [loadProgress, setLoadProgress] = useState(0);
   
   // New state to trigger exit animations (Text -> Button -> Curtain)
   const [isExiting, setIsExiting] = useState(false);
@@ -73,20 +76,37 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   // Refs pour l'intro
   const introOverlayRef = useRef<HTMLDivElement>(null);
 
-  // 1. INITIALISATION & LOGIQUE D'ETATS
-  useGSAP(() => {
-    setAssetsLoaded(true);
-    setCurrentState('EXPERIENCE_RUNNING');
-    return;
+  const isHome =
+    pathname === "/" || /^\/(fr|en|zh)\/?$/.test(pathname);
+
+  // Hydration-safe boot — always show loader + Entrer (never skip the panel)
+  useEffect(() => {
+    try {
+      sessionStorage.removeItem("hasEntered");
+    } catch {
+      /* private mode */
+    }
+    setEntryResolved(true);
   }, []);
 
-  // Bypass asset loading on non-home pages
+  // Non-home: skip waiting for the 3D scene
   useEffect(() => {
-    if (pathname !== "/" && !assetsLoaded) {
-      const t = setTimeout(() => setAssetsLoaded(true), 0);
-      return () => clearTimeout(t);
+    if (!isHome && !assetsLoaded) {
+      setAssetsLoaded(true);
+      setLoadProgress(100);
     }
-  }, [pathname, assetsLoaded]);
+  }, [isHome, assetsLoaded]);
+
+  // Soft safety net — only as last resort (GLB ~69MB can be slow)
+  useEffect(() => {
+    if (!entryResolved || currentState !== "LOADING_ASSETS") return;
+    if (!isHome) return;
+    const timer = window.setTimeout(() => {
+      setLoadProgress(100);
+      setAssetsLoaded(true);
+    }, 28000);
+    return () => window.clearTimeout(timer);
+  }, [entryResolved, currentState, isHome]);
 
   useEffect(() => {
     return () => {
@@ -98,33 +118,19 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (currentState !== "EXPERIENCE_RUNNING") return;
-    if (!isAnimating) return;
+    if (currentState === "EXPERIENCE_RUNNING" && !isAnimating) return;
     const prevOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = prevOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
     };
   }, [currentState, isAnimating]);
 
-  // 2. ORCHESTRATION DES ETATS (State Machine Logic)
-  useGSAP(() => {
-    // STATE 0: LOADING_ASSETS
-    if (currentState === 'LOADING_ASSETS') {
-        document.body.style.cursor = 'default';
-        
-        // Use a simple timeline for the "Preparing" text or visual
-        // We will do a clean counter or bar
-        gsap.to(".loader-progress", {
-            scaleX: 0.9, // Go to 90% while loading
-            duration: 2.0,
-            ease: "power2.out"
-        });
-    }
-  }, [currentState]);
-
   useEffect(() => {
-    if (pathname !== "/") return;
+    if (!isHome) return;
     if (hasPrefetchedRef.current) return;
     const r = router as unknown as { prefetch?: (href: string) => void | Promise<void> };
     if (typeof r.prefetch !== "function") return;
@@ -133,72 +139,103 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     void r.prefetch("/studio");
     void r.prefetch("/services");
     void r.prefetch("/contact");
-  }, [pathname, router]);
+  }, [isHome, router]);
 
-  // Surveiller assetsLoaded
+  const displayProgress = Math.max(
+    6,
+    Math.min(100, loadProgress || (assetsLoaded ? 100 : 6))
+  );
+
+  // Drive the luxury progress bar from real load progress
   useEffect(() => {
-    // Wait for BOTH assetsLoaded AND isAudioInitialized
-    if (currentState === 'LOADING_ASSETS' && assetsLoaded && isAudioInitialized) {
-        // Complete loading bar to 100%
-        gsap.to(".loader-progress", {
-            scaleX: 1,
-            duration: 0.5,
-            ease: "power2.out",
-            onComplete: () => {
-                 // Fade out loader UI then switch state
-                 gsap.to(".loader-wrapper", {
-                    opacity: 0,
-                    y: -20,
-                    duration: 0.5,
-                    ease: "power2.in",
-                    onComplete: () => setCurrentState('INTRO_TEXT')
-                });
-            }
-        });
-    }
-  }, [currentState, assetsLoaded, isAudioInitialized]);
+    if (!entryResolved || currentState !== "LOADING_ASSETS") return;
+    document.body.style.cursor = "default";
+    gsap.to(".loader-progress", {
+      scaleX: displayProgress / 100,
+      duration: 0.25,
+      ease: "power2.out",
+      overwrite: "auto",
+    });
+  }, [entryResolved, currentState, displayProgress]);
+
+  // Advance when assets are ready — do NOT wait for audio (needs user gesture)
+  useEffect(() => {
+    if (!entryResolved || currentState !== "LOADING_ASSETS" || !assetsLoaded) return;
+
+    const tl = gsap.timeline({
+      onComplete: () => setCurrentState("INTRO_TEXT"),
+    });
+    tl.to(".loader-progress", {
+      scaleX: 1,
+      duration: 0.25,
+      ease: "power2.out",
+    }).to(
+      ".loader-wrapper",
+      {
+        opacity: 0,
+        y: -12,
+        duration: 0.4,
+        ease: "power2.inOut",
+      },
+      "-=0.05"
+    );
+  }, [entryResolved, currentState, assetsLoaded]);
 
   useGSAP(() => {
-    // STATE 1: INTRO_TEXT
-    if (currentState === 'INTRO_TEXT') {
-        // 1. Initial State: Hidden
-        gsap.set(".intro-logo-anim", { y: 20, opacity: 0 });
-        gsap.set(".intro-text-anim", { y: 30, opacity: 0 });
-        gsap.set(".intro-button-anim", { y: 20, opacity: 0 });
-        
-        const tl = gsap.timeline({
-            onComplete: () => {
-                setCurrentState('INTRO_READY');
-            }
-        });
+    // STATE 1: INTRO_TEXT — entrée douce, pièce par pièce
+    if (currentState === "INTRO_TEXT") {
+      gsap.set(".intro-logo-anim", { y: 16, opacity: 0 });
+      gsap.set(".intro-rule-anim", { scaleX: 0, opacity: 0 });
+      gsap.set(".intro-text-anim", { y: 20, opacity: 0 });
+      gsap.set(".intro-button-anim", { y: 12, opacity: 0 });
 
-        // 2. Staggered Reveal
-        tl.to(".intro-logo-anim", {
+      const tl = gsap.timeline({
+        onComplete: () => setCurrentState("INTRO_READY"),
+      });
+
+      tl.to(".intro-logo-anim", {
+        y: 0,
+        opacity: 1,
+        duration: 0.7,
+        ease: "power2.out",
+      })
+        .to(
+          ".intro-rule-anim",
+          {
+            scaleX: 1,
+            opacity: 1,
+            duration: 0.55,
+            ease: "power2.out",
+          },
+          "-=0.35"
+        )
+        .to(
+          ".intro-text-anim",
+          {
             y: 0,
             opacity: 1,
-            duration: 1.0,
-            ease: "power3.out"
-        })
-        .to(".intro-text-anim", {
+            duration: 0.75,
+            ease: "power2.out",
+          },
+          "-=0.3"
+        )
+        .to(
+          ".intro-button-anim",
+          {
             y: 0,
             opacity: 1,
-            duration: 1.2,
-            ease: "power3.out"
-        }, "-=0.8")
-        .to({}, { duration: 0.2 }); // Short pause before button
+            duration: 0.55,
+            ease: "power2.out",
+          },
+          "-=0.25"
+        )
+        .to({}, { duration: 0.12 });
     }
 
     // STATE 2: INTRO_READY
-    if (currentState === 'INTRO_READY') {
-        document.body.style.cursor = 'auto';
-        
-        // Button Reveal (Slide Up + Fade)
-        gsap.to(".intro-button-anim", { 
-            opacity: 1, 
-            y: 0, 
-            duration: 1.0, 
-            ease: "power3.out"
-        });
+    if (currentState === "INTRO_READY") {
+      document.body.style.cursor = "auto";
+      gsap.set(".intro-button-anim", { opacity: 1, y: 0 });
     }
 
     // STATE 3: INK_MORPH_REVEAL handled by Effect below (handleEnter triggers transition)
@@ -219,15 +256,14 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
 
   // 3. EVENT HANDLERS
   const handleEnter = () => {
-    if (currentState !== 'INTRO_READY') return;
-    
-    // Initialize audio on interaction (Backup if onPointerDown missed)
-    initAudio();
+    if (currentState !== "INTRO_READY") return;
 
-    // 1. Play Sound IMMEDIATELY (Before any state updates/repaints)
+    initAudio();
     playSound("click");
 
-    const r = router as unknown as { prefetch?: (href: string) => void | Promise<void> };
+    const r = router as unknown as {
+      prefetch?: (href: string) => void | Promise<void>;
+    };
     if (typeof r.prefetch === "function") {
       void r.prefetch("/work");
       void r.prefetch("/studio");
@@ -235,16 +271,16 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       void r.prefetch("/contact");
     }
 
-    // 2. Trigger Exit Animations
     setIsExiting(true);
-
-    // 3. Wait for exit animations to complete before triggering InkReveal
-    // Text/Button fade out takes ~0.5s. We want the curtain to rise *after* or *as* they finish.
-    setTimeout(() => {
-        // Trigger InkReveal (Curtain Effect)
-        setCurrentState('INK_MORPH_REVEAL');
-    }, 500); // Short delay to let decorative lines fade out
+    // Lancer le rideau tout de suite (léger délai pour le fade texte)
+    window.setTimeout(() => {
+      setCurrentState("INK_MORPH_REVEAL");
+    }, 120);
   };
+
+  const onCurtainComplete = useCallback(() => {
+    setCurrentState("EXPERIENCE_RUNNING");
+  }, []);
 
   // --- LOGIQUE TRANSITION PAGE (Inchangée mais connectée au contexte) ---
   const getTransitionText = (current: string, target: string) => {
@@ -464,197 +500,110 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     })();
   }, [isAnimating, pathname]);
 
+  useEffect(() => {
+    document.documentElement.dataset.intro =
+      currentState === "EXPERIENCE_RUNNING" ? "ready" : "pending";
+    return () => {
+      delete document.documentElement.dataset.intro;
+    };
+  }, [currentState]);
+
   return (
-    <TransitionContext.Provider value={{ navigate, currentState, setAssetsLoaded, isNavigating: isAnimating }}>
+    <TransitionContext.Provider
+      value={{
+        navigate,
+        currentState,
+        setAssetsLoaded: (loaded: boolean) => {
+          setAssetsLoaded(loaded);
+          if (loaded) setLoadProgress(100);
+        },
+        setLoadProgress,
+        isNavigating: isAnimating,
+      }}
+    >
       {children}
       
+      {/* Placeholder identique SSR/client pendant la lecture de sessionStorage */}
+      {!entryResolved && (
+        <div
+          className="fixed inset-0 z-[10000] bg-[#F4EFE8]"
+          aria-hidden
+        />
+      )}
+
       {/* --- INTRO OVERLAY (STATE DRIVEN) --- */}
-      {currentState !== 'EXPERIENCE_RUNNING' && (
+      {entryResolved && currentState !== 'EXPERIENCE_RUNNING' && (
           <div 
             ref={introOverlayRef}
             className="fixed inset-0 w-full h-full z-[10000]"
           >
-            <InkReveal 
-                reveal={currentState === 'INK_MORPH_REVEAL'} 
-                onComplete={() => setCurrentState('EXPERIENCE_RUNNING')}
+            <InkReveal
+                reveal={currentState === "INK_MORPH_REVEAL"}
+                onComplete={onCurtainComplete}
             >
-                {/* DECORATIVE ELEMENTS (Inside the single InkReveal container) */}
-                <div className="absolute inset-0 pointer-events-none">
-                    <div className={`absolute top-0 left-1/2 -translate-x-1/2 w-[1px] h-8 md:h-12 bg-[#4E2A2A]/20 transition-opacity duration-500 ${isExiting ? 'opacity-0' : 'opacity-100'}`} />
-                    <div className={`absolute bottom-0 left-1/2 -translate-x-1/2 w-[1px] h-8 md:h-12 bg-[#4E2A2A]/20 transition-opacity duration-500 ${isExiting ? 'opacity-0' : 'opacity-100'}`} />
-                    <div className={`absolute top-1/2 left-0 -translate-y-1/2 w-8 md:w-12 h-[1px] bg-[#4E2A2A]/20 transition-opacity duration-500 ${isExiting ? 'opacity-0' : 'opacity-100'}`} />
-                    <div className={`absolute top-1/2 right-0 -translate-y-1/2 w-8 md:w-12 h-[1px] bg-[#4E2A2A]/20 transition-opacity duration-500 ${isExiting ? 'opacity-0' : 'opacity-100'}`} />
-                    
-                    {/* Corner accents (Updated to variable length and safe zone) */}
-                    {/* TL */}
-                    <div 
-                      className={`absolute bg-[#4E2A2A]/20 transition-opacity duration-500 ${isExiting ? 'opacity-0' : 'opacity-100'}`}
-                      style={{ 
-                        top: 'var(--corner-safe-zone)', 
-                        left: 'var(--corner-safe-zone)',
-                        width: 'var(--corner-length)',
-                        height: '1px'
-                      }}
-                    />
-                    <div 
-                      className={`absolute bg-[#4E2A2A]/20 transition-opacity duration-500 ${isExiting ? 'opacity-0' : 'opacity-100'}`}
-                      style={{ 
-                        top: 'var(--corner-safe-zone)', 
-                        left: 'var(--corner-safe-zone)',
-                        width: '1px',
-                        height: 'var(--corner-length)'
-                      }}
-                    />
-                    
-                    {/* TR */}
-                    <div 
-                      className={`absolute bg-[#4E2A2A]/20 transition-opacity duration-500 ${isExiting ? 'opacity-0' : 'opacity-100'}`}
-                      style={{ 
-                        top: 'var(--corner-safe-zone)', 
-                        right: 'var(--corner-safe-zone)',
-                        width: 'var(--corner-length)',
-                        height: '1px'
-                      }}
-                    />
-                    <div 
-                      className={`absolute bg-[#4E2A2A]/20 transition-opacity duration-500 ${isExiting ? 'opacity-0' : 'opacity-100'}`}
-                      style={{ 
-                        top: 'var(--corner-safe-zone)', 
-                        right: 'var(--corner-safe-zone)',
-                        width: '1px',
-                        height: 'var(--corner-length)'
-                      }}
-                    />
-                    
-                    {/* BL */}
-                    <div 
-                      className={`absolute bg-[#4E2A2A]/20 transition-opacity duration-500 ${isExiting ? 'opacity-0' : 'opacity-100'}`}
-                      style={{ 
-                        bottom: 'var(--corner-safe-zone)', 
-                        left: 'var(--corner-safe-zone)',
-                        width: 'var(--corner-length)',
-                        height: '1px'
-                      }}
-                    />
-                    <div 
-                      className={`absolute bg-[#4E2A2A]/20 transition-opacity duration-500 ${isExiting ? 'opacity-0' : 'opacity-100'}`}
-                      style={{ 
-                        bottom: 'var(--corner-safe-zone)', 
-                        left: 'var(--corner-safe-zone)',
-                        width: '1px',
-                        height: 'var(--corner-length)'
-                      }}
-                    />
-                    
-                    {/* BR */}
-                    <div 
-                      className={`absolute bg-[#4E2A2A]/20 transition-opacity duration-500 ${isExiting ? 'opacity-0' : 'opacity-100'}`}
-                      style={{ 
-                        bottom: 'var(--corner-safe-zone)', 
-                        right: 'var(--corner-safe-zone)',
-                        width: 'var(--corner-length)',
-                        height: '1px'
-                      }}
-                    />
-                    <div 
-                      className={`absolute bg-[#4E2A2A]/20 transition-opacity duration-500 ${isExiting ? 'opacity-0' : 'opacity-100'}`}
-                      style={{ 
-                        bottom: 'var(--corner-safe-zone)', 
-                        right: 'var(--corner-safe-zone)',
-                        width: '1px',
-                        height: 'var(--corner-length)'
-                      }}
-                    />
+                {/* Cadre discret */}
+                <div className="pointer-events-none absolute inset-0">
+                  <div
+                    className={`absolute left-1/2 top-0 h-12 w-px -translate-x-1/2 bg-[#2A1C15]/20 transition-opacity duration-700 md:h-16 ${isExiting ? "opacity-0" : "opacity-100"}`}
+                  />
+                  <div
+                    className={`absolute bottom-0 left-1/2 h-12 w-px -translate-x-1/2 bg-[#2A1C15]/20 transition-opacity duration-700 md:h-16 ${isExiting ? "opacity-0" : "opacity-100"}`}
+                  />
                 </div>
 
-                {/* CONTENT (Centered inside InkReveal) */}
-                <div className="relative w-full h-full z-10 min-h-[200px]">
-                    
-                    {/* A. MOBILE LAYOUT (Optimized for small screens) */}
-                    <div className="md:hidden w-full h-full flex flex-col items-center justify-center gap-8">
-                        {/* STATE 0: LOADER */}
-                        {currentState === 'LOADING_ASSETS' && (
-                            <div className="loader-wrapper flex flex-col items-center">
-                                <p className="font-sans text-xs uppercase tracking-[0.3em] text-[#4E2A2A]/60 mb-6 font-medium text-center">
-                                    {t('loading')}
-                                </p>
-                                <div className="w-24 h-[2px] bg-[#4E2A2A]/10 overflow-hidden">
-                                    <div className="loader-progress w-full h-full bg-[#4E2A2A] origin-left scale-x-0" />
-                                </div>
-                            </div>
-                        )}
-
-                        {/* STATE 1-3: INTRO TEXT */}
-                        {(currentState === 'INTRO_TEXT' || currentState === 'INTRO_READY' || currentState === 'INK_MORPH_REVEAL') && (
-                            <div 
-                                className="intro-element intro-text-anim text-center px-6 flex flex-col items-center gap-4"
-                            >
-                                <Logo className="text-[#4E2A2A] text-3xl mb-2" />
-                                <p className="text-[#4E2A2A] text-4xl font-serif tracking-tight leading-[1.1]">
-                                    {t('intro')}
-                                </p>
-                            </div>
-                        )}
-
-                        {/* STATE 2: BUTTON */}
-                        {(currentState === 'INTRO_TEXT' || currentState === 'INTRO_READY' || currentState === 'INK_MORPH_REVEAL') && (
-                            <button
-                                onClick={handleEnter}
-                                onPointerDown={() => initAudio()}
-                                className={`intro-element intro-button-anim group relative mt-8 py-4 px-8 text-xs uppercase tracking-[0.3em] text-[#4E2A2A]/60 hover:text-[#4E2A2A] transition-colors duration-500 font-medium ${
-                                    currentState === 'INTRO_READY' ? 'opacity-100' : 'opacity-0'
-                                }`}
-                                style={{ pointerEvents: currentState === 'INTRO_READY' ? 'auto' : 'none' }}
-                            >
-                                {t('enter')}
-                                <span className="absolute bottom-0 left-0 w-full h-[1px] bg-[#4E2A2A] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out origin-center" />
-                            </button>
-                        )}
+                <div className="relative z-10 flex h-full min-h-[200px] w-full items-center justify-center px-8">
+                  {currentState === "LOADING_ASSETS" && (
+                    <div className="loader-wrapper flex flex-col items-center text-center">
+                      <Logo className="mb-7 text-3xl text-[#2A1C15] md:mb-9 md:text-4xl" />
+                      <p className="mb-2 font-serif text-2xl tracking-[-0.02em] text-[#2A1C15] md:text-4xl">
+                        Genesis Connect
+                      </p>
+                      <p className="mb-9 font-sans text-[10px] font-medium uppercase tracking-[0.34em] text-[#2A1C15]/55 md:mb-11 md:text-[11px]">
+                        {t("loading")}
+                      </p>
+                      <div className="mb-3 h-px w-36 overflow-hidden bg-[#2A1C15]/12 md:w-48">
+                        <div className="loader-progress h-full w-full origin-left scale-x-0 bg-[#2A1C15]" />
+                      </div>
+                      <p className="font-sans text-[10px] tracking-[0.22em] text-[#2A1C15]/50 tabular-nums">
+                        {Math.round(displayProgress)}%
+                      </p>
                     </div>
+                  )}
 
-                    {/* B. DESKTOP LAYOUT (Original Premium Layout) */}
-                    <div className="hidden md:flex w-full h-full flex-col items-center justify-center">
-                         {/* STATE 0: LOADER */}
-                        {currentState === 'LOADING_ASSETS' && (
-                            <div className="loader-wrapper absolute flex flex-col items-center">
-                                <p className="font-sans text-xs uppercase tracking-[0.4em] text-[#4E2A2A]/60 mb-8 font-medium">
-                                    {t('loading')}
-                                </p>
-                                <div className="w-32 h-[2px] bg-[#4E2A2A]/10 overflow-hidden">
-                                    <div className="loader-progress w-full h-full bg-[#4E2A2A] origin-left scale-x-0" />
-                                </div>
-                            </div>
-                        )}
+                  {(currentState === "INTRO_TEXT" ||
+                    currentState === "INTRO_READY" ||
+                    currentState === "INK_MORPH_REVEAL") && (
+                    <div className="flex flex-col items-center text-center">
+                      <div className="intro-element intro-logo-anim mb-6 md:mb-8">
+                        <Logo className="text-3xl text-[#2A1C15] md:text-4xl" />
+                      </div>
 
-                        {/* STATE 1-3: INTRO TEXT */}
-                        {(currentState === 'INTRO_TEXT' || currentState === 'INTRO_READY' || currentState === 'INK_MORPH_REVEAL') && (
-                            <div className="flex flex-col items-center gap-8">
-                                <div className="intro-element intro-logo-anim">
-                                    <Logo className="text-[#4E2A2A] text-5xl" />
-                                </div>
-                                <div className="intro-element intro-text-anim text-center px-4">
-                                    <p className="text-[#4E2A2A] text-7xl font-serif tracking-tight leading-tight">
-                                        {t('intro')}
-                                    </p>
-                                </div>
-                            </div>
-                        )}
+                      <div
+                        className="intro-element intro-rule-anim mb-7 h-px w-10 origin-center bg-[#2A1C15]/35 md:mb-9 md:w-14"
+                        aria-hidden
+                      />
 
-                        {/* STATE 2: BUTTON */}
-                        {(currentState === 'INTRO_TEXT' || currentState === 'INTRO_READY' || currentState === 'INK_MORPH_REVEAL') && (
-                            <button
-                                onClick={handleEnter}
-                                onPointerDown={() => initAudio()}
-                                className={`intro-element intro-button-anim group relative mt-16 py-6 px-12 text-sm uppercase tracking-[0.4em] text-[#4E2A2A]/60 hover:text-[#4E2A2A] transition-colors duration-500 ease-in-out font-medium cursor-none -translate-y-8 ${
-                                    currentState === 'INTRO_READY' ? 'opacity-100' : 'opacity-0'
-                                }`}
-                                style={{ pointerEvents: currentState === 'INTRO_READY' ? 'auto' : 'none' }}
-                            >
-                                {t('enter')}
-                                <span className="absolute bottom-0 left-0 w-full h-[1px] bg-[#4E2A2A] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out origin-center" />
-                            </button>
-                        )}
+                      <div className="intro-element intro-text-anim mb-10 max-w-[14rem] md:mb-12 md:max-w-lg">
+                        <p className="font-serif text-[1.85rem] font-normal leading-[1.15] tracking-[-0.02em] text-[#2A1C15] md:text-5xl lg:text-[3.4rem]">
+                          {t("intro")}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={handleEnter}
+                        onPointerDown={() => initAudio()}
+                        className="intro-element intro-button-anim group relative px-1 pb-2.5 pt-1 font-sans text-[10px] font-medium uppercase tracking-[0.38em] text-[#2A1C15]/70 transition-colors duration-500 hover:text-[#2A1C15] md:text-[11px] md:tracking-[0.42em]"
+                        style={{
+                          pointerEvents:
+                            currentState === "INTRO_READY" ? "auto" : "none",
+                        }}
+                      >
+                        {t("enter")}
+                        <span className="absolute bottom-0 left-1/2 h-px w-full origin-center -translate-x-1/2 scale-x-[0.45] bg-[#2A1C15]/40 transition-transform duration-500 ease-out group-hover:scale-x-100 group-hover:bg-[#2A1C15]" />
+                      </button>
                     </div>
+                  )}
                 </div>
             </InkReveal>
           </div>

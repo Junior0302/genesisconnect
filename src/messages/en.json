@@ -66,8 +66,38 @@
       "text2": "Our perspective is global. Our standards are uncompromising."
     },
     "SeoSection": {
-      "title": "IT and digital solutions for individuals and professionals",
-      "text": "Genesis Connect supports companies, founders, artisans, retailers, associations and organizations with premium digital experiences, web development, online visibility, IT infrastructure and digital optimization.\n\nWe combine design, technology, strategy and innovation to build elegant, performant and durable platforms."
+      "title": "IT, web and local SEO in Paris, Île-de-France and Alsace",
+      "text": "Genesis Connect supports companies, founders and associations with IT support, cybersecurity, cloud, website creation, web development, local SEO and AI Search Optimization.\n\nBased in Paris 8th, we serve Île-de-France and Alsace (Strasbourg, Colmar, Mulhouse, Haguenau…) plus remote teams."
+    },
+    "LocalSeo": {
+      "eyebrow": "Local SEO & service areas",
+      "title": "Paris, Île-de-France and Alsace",
+      "text": "Consistent NAP, local content and structured data to strengthen Google Maps, local SEO and AI search citations.",
+      "idfTitle": "Île-de-France",
+      "idfText": "Digital and IT support for Paris and the wider region: websites, local SEO, maintenance and cybersecurity.",
+      "alsaceTitle": "Alsace / Grand Est",
+      "alsaceText": "Support for Strasbourg and Alsace: website creation, local SEO, IT support and digital transformation.",
+      "faqTitle": "FAQ (SEO & local)",
+      "ctaServices": "View services",
+      "ctaContact": "Contact us",
+      "faqs": {
+        "0": {
+          "q": "Do you cover Alsace and Île-de-France?",
+          "a": "Yes. Our studio is in Paris (29 rue Tronchet, 75008). We cover Île-de-France and Alsace (Strasbourg, Schiltigheim, Illkirch, Colmar, Mulhouse, Haguenau…) with remote support when relevant."
+        },
+        "1": {
+          "q": "Do you offer local SEO for Paris and Strasbourg?",
+          "a": "Yes. We work on Google Business Profile, local content, internal linking, schema.org, GEO SEO and AI Search Optimization."
+        },
+        "2": {
+          "q": "Which IT services are available?",
+          "a": "Troubleshooting, maintenance, remote assistance, network/Wi-Fi setup, cybersecurity, backups, Microsoft 365 / Google Workspace, websites and web development."
+        },
+        "3": {
+          "q": "How do we start a project?",
+          "a": "Email or call us with your need, goals, area (Paris, Alsace…) and timeline. We then frame a clear engagement."
+        }
+      }
     },
     "Complementary": {
       "title": "Complementary craft",
@@ -107,7 +137,42 @@
       "description": "A clear first exchange helps define the context, goals, priorities and level of support required.",
       "button": "Contact us",
       "mailLabel": "Direct email",
-      "mailPreview": "contact@genesisconnectstudio.com"
+      "mailPreview": "contact@genesisconnectstudio.com",
+      "phoneLabel": "Phone"
+    },
+    "Form": {
+      "eyebrow": "Brief",
+      "title": "Tell us about your project",
+      "name": "Name",
+      "email": "Email",
+      "company": "Company",
+      "projectType": "Project type",
+      "budgetLabel": "Estimated budget",
+      "message": "Message",
+      "submit": "Send",
+      "sending": "Sending...",
+      "error": "Sending failed. Please try again or email us directly.",
+      "successLabel": "Message received",
+      "successTitle": "Thank you for reaching out.",
+      "successText": "We will get back to you shortly with a clear next step.",
+      "privacyNote": "By submitting this form, you agree to our",
+      "privacyNoteLink": "privacy policy",
+      "project": {
+        "placeholder": "Select a type",
+        "website": "Website",
+        "platform": "Web platform",
+        "exp3d": "3D experience",
+        "redesign": "Redesign",
+        "other": "Other"
+      },
+      "budget": {
+        "placeholder": "Select a range",
+        "range1": "€10–25k",
+        "range2": "€25–50k",
+        "range3": "€50–100k",
+        "range4": "€100k+",
+        "tbd": "To be defined"
+      }
     },
     "Conversation": {
       "title": "Optimized mailto",
@@ -345,7 +410,7 @@
     "copyright": "© 2026 Genesis Connect. All rights reserved."
   },
   "Transition": {
-    "loading": "Preparing the experience.",
+    "loading": "Loading",
     "intro": "From idea to impact.",
     "enter": "Enter",
     "narrative": {

@@ -2,402 +2,360 @@
 
 import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
-// import Scene from "@/components/three/Scene";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useSoundContext } from "@/context/SoundContext";
 import { createBlurPlaceholder } from "@/lib/imagePlaceholders";
 import { projectLinks } from "@/lib/projectLinks";
 import TransitionLink from "@/components/ui/TransitionLink";
+import LocalSeoSection from "@/components/seo/LocalSeoSection";
 import Image from "next/image";
+import { businessEmail } from "@/lib/seo";
 
-// Register ScrollTrigger
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
 export default function Home() {
-  const t = useTranslations('HomePage');
+  const t = useTranslations("HomePage");
   const containerRef = useRef<HTMLDivElement>(null);
   const { playSound } = useSoundContext();
   const galleryBlurPlaceholder = createBlurPlaceholder("#2A1C15", "#4B3428");
 
+  const projects = [
+    {
+      name: t("Gallery.projects.p1.name"),
+      type: t("Gallery.projects.p1.type"),
+      year: "2024",
+      color: "bg-[#3A2C25]",
+      imageSrc:
+        "/images/project/Capture d’écran_2-7-2026_14820_blessing-pearl.vercel.app.jpeg",
+      url: projectLinks.blessingPearl,
+    },
+    {
+      name: t("Gallery.projects.p2.name"),
+      type: t("Gallery.projects.p2.type"),
+      year: "2024",
+      color: "bg-[#2B2E36]",
+      imageSrc: "/images/tnsprojetimg.png",
+      url: projectLinks.tnsDrink,
+    },
+    {
+      name: t("Gallery.projects.p3.name"),
+      type: t("Gallery.projects.p3.type"),
+      year: "2024",
+      color: "bg-[#253A30]",
+      imageSrc:
+        "/images/project/Capture d’écran_2-7-2026_1493_floral-lemon.vercel.app.jpeg",
+      url: projectLinks.floralLemon,
+    },
+    {
+      name: t("Gallery.projects.p4.name"),
+      type: t("Gallery.projects.p4.type"),
+      year: "2024",
+      color: "bg-[#252A3A]",
+      imageSrc:
+        "/images/project/Capture d’écran_2-7-2026_14126_motorvalor-seven.vercel.app.jpeg",
+      url: projectLinks.motorvalor,
+    },
+  ];
+
   useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
     const ctx = gsap.context(() => {
-      if (reduceMotion) {
-        return;
-      }
+      if (reduceMotion) return;
 
-      // 1. HERO ANIMATION (Initial Load)
       const tl = gsap.timeline();
       tl.from(".hero-text-1", {
-        y: 100,
+        y: 48,
         opacity: 0,
-        duration: 1.5,
+        duration: 1,
         ease: "power3.out",
-        delay: 0.5,
-      })
-      .from(".hero-text-2", {
-        y: 50,
-        opacity: 0,
-        duration: 1.2,
-        ease: "power3.out",
-      }, "-=1.0");
+        delay: 0.25,
+      }).from(
+        ".hero-text-2",
+        {
+          y: 28,
+          opacity: 0,
+          duration: 0.85,
+          ease: "power3.out",
+        },
+        "-=0.65"
+      );
 
-      // 2. SCROLL ANIMATIONS (Fade Up)
       gsap.utils.toArray<HTMLElement>(".reveal-text").forEach((el) => {
-        gsap.fromTo(el, 
-          { y: 50, opacity: 0 },
+        gsap.fromTo(
+          el,
+          { y: 28, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 1.2,
+            duration: 0.8,
             ease: "power3.out",
             scrollTrigger: {
               trigger: el,
-              start: "top 85%", // Trigger when top of element hits 85% of viewport height
-              toggleActions: "play none none reverse",
-            }
+              start: "top 90%",
+              toggleActions: "play none none none",
+            },
           }
         );
       });
 
-      // 3. EXPERTISE LIST (Stagger)
-      gsap.fromTo(".expertise-item",
-        { x: -50, opacity: 0 },
+      if (window.innerWidth < 768) return;
+
+      const gallerySection = containerRef.current?.querySelector(
+        ".gallery-section"
+      ) as HTMLElement | null;
+      const galleryTrack = containerRef.current?.querySelector(
+        ".gallery-track"
+      ) as HTMLElement | null;
+
+      if (!gallerySection || !galleryTrack) return;
+
+      const getDistance = () =>
+        Math.max(galleryTrack.scrollWidth - gallerySection.clientWidth, 1);
+
+      gsap.fromTo(
+        galleryTrack,
+        { x: 0 },
         {
-          x: 0,
-          opacity: 1,
-          duration: 1,
-          stagger: 0.1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ".expertise-list",
-            start: "top 80%",
-          }
-        }
-      );
-
-      // 4. HORIZONTAL SCROLL GALLERY
-      // This pins the section and moves the track horizontally.
-      // Below 768px the cards stack in normal document flow.
-      if (window.innerWidth < 768) {
-        return;
-      }
-
-      const gallerySection = document.querySelector(".gallery-section");
-      const galleryTrack = document.querySelector(".gallery-track");
-      
-      if (gallerySection && galleryTrack) {
-        // Calculate the total scroll distance: width of track - width of viewport
-        const getScrollAmount = () => -(galleryTrack.scrollWidth - window.innerWidth);
-        
-        gsap.to(galleryTrack, {
-          x: getScrollAmount,
-          ease: "none", // Linear movement is essential for scroll-driven animation
+          x: () => -getDistance(),
+          ease: "none",
           scrollTrigger: {
             trigger: gallerySection,
-            start: "top top", // Start pinning when top of section hits top of viewport
-            end: () => `+=${galleryTrack.scrollWidth - window.innerWidth}`, // Scroll for the length of the track
-            pin: true, // Pin the section
-            scrub: 1, // Smooth scrubbing (1s delay) to make it feel heavy/premium
-            invalidateOnRefresh: true, // Recalculate on resize
-          }
-        });
-
-        // Add Skew Effect based on velocity
-        ScrollTrigger.create({
-          trigger: gallerySection,
-          start: "top top",
-          end: () => `+=${galleryTrack.scrollWidth - window.innerWidth}`,
-          onUpdate: (self) => {
-            const velocity = self.getVelocity();
-            // Subtle skew based on scroll speed (clamped to avoid distortion)
-            const skew = Math.max(Math.min(velocity / 500, 5), -5);
-            gsap.to(galleryTrack, { 
-              skewX: skew, 
-              overwrite: "auto", 
-              duration: 0.5, 
-              ease: "power3.out" 
-            });
-          }
-        });
-      }
-
-    // Use containerRef explicitly for scoping
+            start: "top top",
+            end: () => `+=${getDistance()}`,
+            pin: true,
+            pinSpacing: true,
+            scrub: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            fastScrollEnd: true,
+          },
+        }
+      );
     }, containerRef);
 
-    // Clean up ScrollTrigger instances specifically
+    const onResize = () => ScrollTrigger.refresh();
+    window.addEventListener("resize", onResize);
+    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 600);
+
     return () => {
-        ScrollTrigger.getAll().forEach(t => t.kill());
-        ctx.revert();
+      window.clearTimeout(refreshTimer);
+      window.removeEventListener("resize", onResize);
+      ctx.revert();
     };
   }, []);
 
   return (
-    <div ref={containerRef} className="relative w-full bg-transparent">
-      {/* 
-        LAYER 1: CANVAS (Home Only)
-        The Model lives in layout.tsx but is controlled by pathname.
-      */}
-      {/* <div className="fixed top-0 left-0 w-full h-screen z-10 pointer-events-none">
-        <Scene />
-      </div> */}
-
-      {/* 
-        LAYER 2: SCROLL CONTENT (z-index mixed) 
-        We use z-index on sections to decide if they are Front or Back relative to Canvas (z-10).
-      */}
-      <div className="relative w-full">
-        
-        {/* 1. HERO (FRONT -> z-20) */}
-        <section className="relative z-20 min-h-[100svh] flex flex-col justify-center items-center content-offset px-6 md:px-12 pt-28 pb-10 md:pb-0">
-          <div className="max-w-7xl w-full mx-auto flex flex-col justify-center h-full text-center md:text-left">
-            <div className="w-full md:max-w-4xl">
-              <p className="hero-text-1 mb-5 text-[11px] uppercase tracking-[0.24em] text-[#FAF9F6]/62 md:mb-7">
-                {t("Hero.kicker")}
-              </p>
-              <h1 className="hero-text-1 text-6xl sm:text-7xl md:text-7xl lg:text-[7rem] font-serif leading-[0.9] mb-8 text-[#FAF9F6] tracking-[-0.04em] whitespace-pre-line">
-               {t('Hero.title')}
-              </h1>
-             </div>
-             <div className="hero-text-2 w-full md:w-[46rem] mx-auto md:mx-0 rounded-[34px] border border-[#FAF9F6]/12 bg-[#241710]/78 shadow-[0_24px_80px_rgba(0,0,0,0.22)] backdrop-blur-2xl px-7 py-8 md:px-10 md:py-10">
-                 <p className="text-xl sm:text-2xl md:text-[2rem] font-serif text-[#FAF9F6] mb-5 leading-[1.12] tracking-[-0.02em]">
-                     {t('Hero.subtitle')}
-                 </p>
-                <div className="flex flex-col gap-8">
-                    <p className="text-lg sm:text-xl md:text-[1.26rem] font-light max-w-2xl mx-auto md:mx-0 text-[#FAF9F6]/92 leading-[1.85]">
-                        {t('Hero.description')}
-                    </p>
-                    {/* CTA Button */}
-                    <div className="mt-1 flex justify-center md:justify-start">
-                        <TransitionLink 
-                            href="/contact" 
-                            className="inline-flex items-center gap-3 text-[#FAF9F6] border border-[#FAF9F6]/30 px-9 py-4 rounded-full hover:bg-[#FAF9F6] hover:text-[#2A1C15] transition-all duration-500 group"
-                        >
-                            <span className="uppercase tracking-[0.2em] text-[11px] font-medium">{t('Hero.cta')}</span>
-                            <span className="w-2 h-2 rounded-full bg-[#D4AF37] group-hover:bg-[#2A1C15] transition-colors duration-500"></span>
-                        </TransitionLink>
-                    </div>
-                </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 2. PURPOSE / PHILOSOPHY (BEHIND -> z-0) */}
-        <section className="relative z-0 min-h-screen flex flex-col justify-center items-center text-center px-8 py-32 md:py-48">
-           <div className="reveal-text max-w-5xl [text-shadow:0_2px_28px_rgba(42,28,21,0.85),0_1px_2px_rgba(0,0,0,0.55)]">
-             <h2 className="text-[11px] uppercase tracking-[0.34em] mb-14 text-[#FAF9F6]/62">{t('Purpose.label')}</h2>
-             <p className="text-4xl md:text-6xl lg:text-[4.6rem] font-serif text-[#FAF9F6] leading-[1.02] mb-14 tracking-[-0.03em]">
-               {t('Purpose.title')}
-               <br />
-               <span className="italic opacity-72 mt-6 block">{t('Purpose.span1')}</span>
-               <span className="italic opacity-72 mt-4 block">{t('Purpose.span2')}</span>
-             </p>
-             <p className="text-lg md:text-xl font-light text-[#FAF9F6]/82 max-w-3xl mx-auto leading-[1.85]">
-                {t('Purpose.text')}
-             </p>
-           </div>
-        </section>
-
-        {/* 3. WHAT WE CRAFT (FRONT -> z-20) */}
-        <section className="relative z-20 min-h-screen flex flex-col justify-center items-center md:items-end content-offset px-6 md:px-32 pointer-events-none py-32 md:py-48">
-          <div className="reveal-text text-center md:text-right pointer-events-auto max-w-4xl">
-            <h2 className="text-5xl md:text-7xl lg:text-[5.8rem] font-serif text-[#FAF9F6] mb-14 tracking-[-0.04em] leading-[0.95]">
-              {t('WhatWeCraft.title')}
-            </h2>
-            <p className="font-sans text-xl md:text-2xl leading-[1.75] text-[#FAF9F6]/88 font-light mb-8">
-              {t('WhatWeCraft.text1')}
+    <div ref={containerRef} className="relative w-full max-w-full bg-transparent">
+      {/* HERO — priorité lisibilité mobile */}
+      <section className="relative z-20 flex min-h-[100svh] flex-col justify-center px-5 pb-12 pt-24 sm:px-6 md:px-10 md:pb-20 md:pt-28">
+        <div className="mx-auto w-full max-w-6xl text-center md:text-left">
+          <p className="hero-text-1 mb-4 text-[10px] uppercase tracking-[0.22em] text-[#FAF9F6]/62 sm:mb-5 sm:text-[11px] sm:tracking-[0.24em]">
+            {t("Hero.kicker")}
+          </p>
+          <h1 className="hero-text-1 mb-6 max-w-4xl whitespace-pre-line font-serif text-[2.6rem] leading-[0.95] tracking-[-0.04em] text-[#FAF9F6] sm:mb-8 sm:text-5xl md:text-7xl lg:text-[6.5rem]">
+            {t("Hero.title")}
+          </h1>
+          <div className="hero-text-2 mx-auto w-full max-w-xl md:mx-0">
+            <p className="mb-3 font-serif text-lg leading-[1.2] tracking-[-0.02em] text-[#FAF9F6] sm:mb-4 sm:text-xl md:text-2xl">
+              {t("Hero.subtitle")}
             </p>
-            <p className="font-sans text-lg md:text-xl leading-[1.8] text-[#FAF9F6]/72 font-light max-w-3xl ml-auto">
-              {t('WhatWeCraft.text2')}
+            <p className="mb-6 text-[0.95rem] font-light leading-[1.7] text-[#FAF9F6]/88 sm:mb-7 sm:text-base md:text-lg">
+              {t("Hero.description")}
             </p>
-          </div>
-        </section>
-
-        {/* 4. IMMERSION (BEHIND -> z-0) */}
-        <section className="relative z-0 min-h-screen flex flex-col justify-center items-center text-center px-8 py-32 md:py-48">
-          <div className="reveal-text max-w-5xl [text-shadow:0_2px_28px_rgba(42,28,21,0.85),0_1px_2px_rgba(0,0,0,0.55)]">
-            <h2 className="text-[11px] uppercase tracking-[0.3em] mb-14 text-[#FAF9F6]/60">
-              {t('Immersion.label')}
-            </h2>
-            <p className="text-4xl md:text-6xl lg:text-[4.6rem] font-serif text-[#FAF9F6] leading-[1.02] mb-14 tracking-[-0.03em]">
-              {t('Immersion.title')}<br/>
-              <span className="italic text-[#FAF9F6]/74 mt-6 block">{t('Immersion.span')}</span>
-            </p>
-            <p className="text-lg md:text-xl font-light text-[#FAF9F6]/80 max-w-3xl mx-auto leading-[1.85]">
-              {t('Immersion.text')}
-            </p>
-          </div>
-        </section>
-
-        {/* SPACER (Breathing room) */}
-        <section className="h-[30vh] w-full" />
-
-        {/* 6. SELECTED WORKS INTRO (BEHIND -> z-0) */}
-        <section className="relative z-0 min-h-screen flex flex-col justify-center items-center text-center px-8 md:px-16 lg:px-24 py-24">
-          <div className="reveal-text max-w-4xl [text-shadow:0_2px_28px_rgba(42,28,21,0.85),0_1px_2px_rgba(0,0,0,0.55)]">
-            <h2 className="text-[11px] uppercase tracking-[0.34em] mb-10 text-[#FAF9F6]/60">
-              {t('Gallery.section_title')}
-            </h2>
-            <p className="text-4xl md:text-5xl lg:text-[4.6rem] font-serif text-[#FAF9F6] leading-[1.02] mb-10 tracking-[-0.03em]">
-              {t('Gallery.main_title')}<br/>
-              <span className="italic text-[#FAF9F6]/74 mt-4 block">{t('Gallery.subtitle')}</span>
-            </p>
-            <p className="text-lg md:text-xl font-light text-[#FAF9F6]/80 max-w-2xl mx-auto leading-[1.85]">
-              {t('Gallery.description')}
-            </p>
-          </div>
-        </section>
-
-        {/* 7. IMMERSIVE HORIZONTAL GALLERY (FRONT -> z-20) */}
-        {/* Pinned section for horizontal scroll */}
-        {/* Update: Break out of content-offset to be full width */}
-        <section className="gallery-section relative z-20 h-screen w-[100vw] -ml-[var(--content-start)] overflow-hidden bg-[#2A1C15]">
-          <div className="gallery-track flex h-full items-center px-6 md:px-12 lg:px-24 w-max">
-            
-            {/* Gallery Intro / Spacer */}
-            <div className="w-[30vw] md:w-[25vw] lg:w-[20vw] shrink-0 mr-12 md:mr-16 lg:mr-24 flex flex-col justify-center opacity-72">
-               <span className="block w-12 h-[1px] bg-[#FAF9F6] mb-4"></span>
-               <p className="text-[11px] uppercase tracking-[0.2em] text-[#FAF9F6]/82 whitespace-pre-line">
-                 {t('Gallery.intro')}
-               </p>
-            </div>
-
-            {/* Project Cards */}
-            {[
-              {
-                name: t('Gallery.projects.p1.name'),
-                type: t('Gallery.projects.p1.type'),
-                year: "2024",
-                color: "bg-[#3A2C25]",
-                imageSrc: "/images/project/Capture d’écran_2-7-2026_14820_blessing-pearl.vercel.app.jpeg",
-                imageAlt: `${t('Gallery.projects.p1.name')} - ${t('Gallery.projects.p1.type')}`,
-                url: projectLinks.blessingPearl,
-              },
-              {
-                name: t('Gallery.projects.p2.name'),
-                type: t('Gallery.projects.p2.type'),
-                year: "2024",
-                color: "bg-[#2B2E36]",
-                imageSrc: "/images/tnsprojetimg.png",
-                imageAlt: `${t('Gallery.projects.p2.name')} - ${t('Gallery.projects.p2.type')}`,
-                url: projectLinks.tnsDrink,
-              },
-              {
-                name: t('Gallery.projects.p3.name'),
-                type: t('Gallery.projects.p3.type'),
-                year: "2024",
-                color: "bg-[#253A30]",
-                imageSrc: "/images/project/Capture d’écran_2-7-2026_1493_floral-lemon.vercel.app.jpeg",
-                imageAlt: `${t('Gallery.projects.p3.name')} - ${t('Gallery.projects.p3.type')}`,
-                url: projectLinks.floralLemon,
-              },
-              {
-                name: t('Gallery.projects.p4.name'),
-                type: t('Gallery.projects.p4.type'),
-                year: "2024",
-                color: "bg-[#252A3A]",
-                imageSrc: "/images/project/Capture d’écran_2-7-2026_14126_motorvalor-seven.vercel.app.jpeg",
-                imageAlt: `${t('Gallery.projects.p4.name')} - ${t('Gallery.projects.p4.type')}`,
-                url: projectLinks.motorvalor,
-              },
-            ].map((project, i) => (
-              <div 
-                key={i} 
-                className="gallery-item group relative w-[80vw] md:w-[60vw] lg:w-[45vw] h-[60vh] md:h-[60vh] lg:h-[70vh] mr-8 md:mr-12 lg:mr-16 shrink-0 flex flex-col justify-between p-8 md:p-10 lg:p-12 transition-transform duration-500 hover:scale-[1.02] overflow-hidden"
-                onMouseEnter={() => {
-                  // Focus Grain: Interaction Portfolio
-                  // Check for non-touch device (hover capability) to avoid mobile trigger
-                  if (window.matchMedia('(hover: hover)').matches) {
-                    playSound('focus_grain');
-                  }
-                }}
+            <div className="flex justify-center md:justify-start">
+              <TransitionLink
+                href="/contact"
+                className="group inline-flex items-center gap-3 border border-[#FAF9F6]/30 px-6 py-3 text-[#FAF9F6] transition-colors duration-500 hover:bg-[#FAF9F6] hover:text-[#2A1C15] sm:px-8 sm:py-3.5"
               >
-                {/* Background Placeholder (Image would go here) */}
-                <div className={`absolute inset-0 ${project.color} opacity-50 group-hover:opacity-65 transition-opacity duration-700 ease-out border border-[#FAF9F6]/10`}></div>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#140d0a]/72 via-[#140d0a]/24 to-transparent z-[1]" />
-
-                {project.imageSrc ? (
-                  <Image
-                    src={project.imageSrc}
-                    alt={project.imageAlt ?? `${project.name} - ${project.type}`}
-                    fill
-                    priority={i === 0}
-                    placeholder="blur"
-                    blurDataURL={galleryBlurPlaceholder}
-                    sizes="(min-width: 1024px) 45vw, (min-width: 768px) 60vw, 80vw"
-                    className="object-cover opacity-70 group-hover:opacity-90 transition-all duration-700 ease-out scale-100 group-hover:scale-105"
-                  />
-                ) : null}
-                
-                {/* Content */}
-                <div className="relative z-10 flex justify-between items-start">
-                  <span className="text-[11px] uppercase tracking-[0.2em] text-[#FAF9F6]/72">0{i+1}</span>
-                  <span className="text-[11px] uppercase tracking-[0.2em] text-[#FAF9F6]/72">{project.year}</span>
-                </div>
-
-                <div className="relative z-10 max-w-[28rem]">
-                  <h3 className="text-5xl md:text-5xl lg:text-7xl font-serif text-[#FAF9F6] mb-4 translate-y-4 opacity-92 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 tracking-[-0.03em] leading-[0.95]">
-                    {project.name}
-                  </h3>
-                  <p className="text-[12px] uppercase tracking-[0.22em] text-[#FAF9F6]/74 group-hover:text-[#FAF9F6] transition-colors duration-500">
-                    {project.type}
-                  </p>
-                  {project.url ? (
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-6 inline-flex items-center rounded-full border border-[#FAF9F6]/20 px-5 py-3 text-[11px] uppercase tracking-[0.22em] text-[#FAF9F6]/85 transition-colors hover:border-[#FAF9F6]/40 hover:text-[#FAF9F6]"
-                    >
-                      {t('Gallery.viewProject')}
-                    </a>
-                  ) : null}
-                </div>
-              </div>
-            ))}
-
-            {/* End Spacer */}
-            <div className="w-[20vw] shrink-0"></div>
-
+                <span className="text-[10px] font-medium uppercase tracking-[0.2em] sm:text-[11px]">
+                  {t("Hero.cta")}
+                </span>
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37] transition-colors duration-500 group-hover:bg-[#2A1C15]" />
+              </TransitionLink>
+            </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="relative z-0 min-h-[60vh] flex flex-col justify-center items-center text-center px-8 py-24 bg-[#251812]">
-          <div className="reveal-text max-w-5xl">
-            <h2 className="text-4xl md:text-6xl font-serif text-[#FAF9F6] leading-[1.04] mb-8 tracking-[-0.03em]">
-              {t("SeoSection.title")}
-            </h2>
-            <p className="text-lg md:text-xl font-light text-[#FAF9F6]/82 max-w-4xl mx-auto leading-[1.85] whitespace-pre-line">
-              {t("SeoSection.text")}
+      {/* PURPOSE */}
+      <section className="relative z-0 px-5 py-16 sm:px-6 md:px-10 md:py-28">
+        <div className="reveal-text mx-auto max-w-4xl text-center [text-shadow:0_2px_28px_rgba(42,28,21,0.85)]">
+          <h2 className="mb-6 text-[10px] uppercase tracking-[0.3em] text-[#FAF9F6]/62 sm:mb-8 sm:text-[11px]">
+            {t("Purpose.label")}
+          </h2>
+          <p className="mb-6 font-serif text-[1.65rem] leading-[1.12] tracking-[-0.03em] text-[#FAF9F6] sm:mb-8 sm:text-3xl md:text-5xl lg:text-[3.8rem]">
+            {t("Purpose.title")}
+            <span className="mt-3 block italic opacity-72 sm:mt-5">
+              {t("Purpose.span1")}
+            </span>
+            <span className="mt-2 block italic opacity-72 sm:mt-3">
+              {t("Purpose.span2")}
+            </span>
+          </p>
+          <p className="mx-auto max-w-2xl text-[0.95rem] font-light leading-[1.75] text-[#FAF9F6]/82 sm:text-base md:text-lg">
+            {t("Purpose.text")}
+          </p>
+        </div>
+      </section>
+
+      {/* WHAT WE CRAFT */}
+      <section className="relative z-20 px-5 py-16 sm:px-6 md:px-10 md:py-28 md:text-right">
+        <div className="reveal-text pointer-events-auto mx-auto w-full max-w-3xl text-center md:mr-0 md:text-right">
+          <h2 className="mb-6 font-serif text-[1.85rem] leading-[1.05] tracking-[-0.04em] text-[#FAF9F6] sm:mb-8 sm:text-4xl md:text-6xl lg:text-[4.8rem]">
+            {t("WhatWeCraft.title")}
+          </h2>
+          <p className="mb-4 text-base font-light leading-[1.65] text-[#FAF9F6]/88 sm:mb-6 sm:text-lg md:text-xl">
+            {t("WhatWeCraft.text1")}
+          </p>
+          <p className="ml-auto max-w-2xl text-[0.95rem] font-light leading-[1.7] text-[#FAF9F6]/72 sm:text-base md:text-lg">
+            {t("WhatWeCraft.text2")}
+          </p>
+        </div>
+      </section>
+
+      {/* IMMERSION */}
+      <section className="relative z-0 px-5 py-16 sm:px-6 md:px-10 md:py-28">
+        <div className="reveal-text mx-auto max-w-4xl text-center [text-shadow:0_2px_28px_rgba(42,28,21,0.85)]">
+          <h2 className="mb-6 text-[10px] uppercase tracking-[0.28em] text-[#FAF9F6]/60 sm:mb-8 sm:text-[11px]">
+            {t("Immersion.label")}
+          </h2>
+          <p className="mb-6 font-serif text-[1.65rem] leading-[1.12] tracking-[-0.03em] text-[#FAF9F6] sm:mb-8 sm:text-3xl md:text-5xl lg:text-[3.8rem]">
+            {t("Immersion.title")}
+            <span className="mt-3 block italic text-[#FAF9F6]/74 sm:mt-5">
+              {t("Immersion.span")}
+            </span>
+          </p>
+          <p className="mx-auto max-w-2xl text-[0.95rem] font-light leading-[1.75] text-[#FAF9F6]/80 sm:text-base md:text-lg">
+            {t("Immersion.text")}
+          </p>
+        </div>
+      </section>
+
+      {/* WORKS INTRO */}
+      <section className="relative z-0 px-5 py-14 sm:px-6 md:px-10 md:py-24">
+        <div className="reveal-text mx-auto max-w-3xl text-center [text-shadow:0_2px_28px_rgba(42,28,21,0.85)]">
+          <h2 className="mb-5 text-[10px] uppercase tracking-[0.3em] text-[#FAF9F6]/60 sm:mb-7 sm:text-[11px]">
+            {t("Gallery.section_title")}
+          </h2>
+          <p className="mb-5 font-serif text-[1.65rem] leading-[1.12] tracking-[-0.03em] text-[#FAF9F6] sm:mb-7 sm:text-3xl md:text-5xl lg:text-[3.8rem]">
+            {t("Gallery.main_title")}
+            <span className="mt-3 block italic text-[#FAF9F6]/74 sm:mt-4">
+              {t("Gallery.subtitle")}
+            </span>
+          </p>
+          <p className="mx-auto max-w-xl text-[0.95rem] font-light leading-[1.75] text-[#FAF9F6]/80 sm:text-base md:text-lg">
+            {t("Gallery.description")}
+          </p>
+        </div>
+      </section>
+
+      {/* GALLERY */}
+      <section className="gallery-section full-bleed relative z-20 overflow-hidden bg-[#2A1C15] md:h-[100svh]">
+        <div className="gallery-track flex w-full flex-col gap-4 px-5 py-6 md:h-full md:w-max md:flex-row md:items-center md:gap-10 md:px-12 md:py-0 lg:gap-12 lg:px-16">
+          <div className="hidden shrink-0 flex-col justify-center opacity-70 md:flex md:w-[min(22vw,14rem)]">
+            <span className="mb-4 block h-px w-10 bg-[#FAF9F6]" />
+            <p className="whitespace-pre-line text-[11px] uppercase tracking-[0.2em] text-[#FAF9F6]/82">
+              {t("Gallery.intro")}
             </p>
           </div>
-        </section>
 
-        {/* 8. CTA (FRONT -> z-20) */}
-        <section className="relative z-20 h-screen flex flex-col justify-center items-center text-center px-8">
-          <div className="reveal-text max-w-4xl">
-             <h2 className="text-5xl md:text-6xl lg:text-7xl font-serif text-[#FAF9F6] mb-8 tracking-[-0.03em] leading-[0.96]">
-               {t('CTA.title')}
-             </h2>
-             <p className="text-lg md:text-2xl font-light text-[#FAF9F6]/80 mb-14 max-w-3xl mx-auto whitespace-pre-line leading-[1.8]">
-               {t('CTA.text')}
-             </p>
-             <div className="group relative inline-block cursor-none">
-                <a href="mailto:contact@genesisconnectstudio.com" className="text-5xl md:text-7xl lg:text-8xl font-serif text-[#FAF9F6] hover:text-[#D4AF37] transition-colors duration-500 tracking-[-0.04em]">
-                  contact@genesisconnectstudio.com
+          {projects.map((project, i) => (
+            <article
+              key={project.name}
+              className="gallery-item group relative flex h-[58vh] w-full shrink-0 flex-col justify-between overflow-hidden p-6 sm:h-[62vh] md:h-[62vh] md:w-[min(52vw,36rem)] md:p-9 lg:h-[68vh] lg:w-[min(42vw,40rem)] lg:p-10"
+              onMouseEnter={() => {
+                if (window.matchMedia("(hover: hover)").matches) {
+                  playSound("focus_grain");
+                }
+              }}
+            >
+              <div
+                className={`absolute inset-0 ${project.color} border border-[#FAF9F6]/10 opacity-50 transition-opacity duration-700 group-hover:opacity-65`}
+              />
+              <div className="absolute inset-0 z-[1] bg-gradient-to-t from-[#140d0a]/75 via-[#140d0a]/25 to-transparent" />
+
+              <Image
+                src={project.imageSrc}
+                alt={`${project.name} - ${project.type} | Genesis Connect`}
+                fill
+                priority={i === 0}
+                placeholder="blur"
+                blurDataURL={galleryBlurPlaceholder}
+                sizes="(min-width: 1024px) 40vw, (min-width: 768px) 52vw, 100vw"
+                className="object-cover opacity-70 transition-all duration-700 group-hover:scale-[1.03] group-hover:opacity-90"
+              />
+
+              <div className="relative z-10 flex items-start justify-between">
+                <span className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/72 sm:text-[11px]">
+                  0{i + 1}
+                </span>
+                <span className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/72 sm:text-[11px]">
+                  {project.year}
+                </span>
+              </div>
+
+              <div className="relative z-10 max-w-[22rem]">
+                <h3 className="mb-2 font-serif text-3xl leading-[0.95] tracking-[-0.03em] text-[#FAF9F6] sm:mb-3 sm:text-4xl md:text-5xl lg:text-6xl">
+                  {project.name}
+                </h3>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/74 sm:text-[11px]">
+                  {project.type}
+                </p>
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 inline-flex items-center border border-[#FAF9F6]/20 px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/85 transition-colors hover:border-[#FAF9F6]/40 hover:text-[#FAF9F6] sm:mt-5 sm:px-5 sm:py-2.5 sm:text-[11px]"
+                >
+                  {t("Gallery.viewProject")}
                 </a>
-                <div className="absolute -bottom-4 left-0 w-full h-[1px] bg-[#FAF9F6]/20 scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
-             </div>
-          </div>
-        </section>
+              </div>
+            </article>
+          ))}
 
-        {/* SPACER FOR FOOTER */}
-        <section className="h-[20vh] w-full" />
-      </div>
+          <div className="hidden w-[12vw] shrink-0 md:block md:w-[18vw]" />
+        </div>
+      </section>
+
+      {/* SEO */}
+      <section className="relative z-0 bg-[#251812] px-5 py-14 sm:px-6 md:px-10 md:py-20" data-speakable>
+        <div className="reveal-text mx-auto max-w-3xl text-center">
+          <h2 className="mb-4 font-serif text-[1.65rem] leading-[1.12] tracking-[-0.03em] text-[#FAF9F6] sm:mb-6 sm:text-3xl md:text-5xl">
+            {t("SeoSection.title")}
+          </h2>
+          <p className="mx-auto max-w-2xl whitespace-pre-line text-[0.95rem] font-light leading-[1.75] text-[#FAF9F6]/82 sm:text-base md:text-lg">
+            {t("SeoSection.text")}
+          </p>
+        </div>
+      </section>
+
+      <LocalSeoSection />
+
+      {/* CTA */}
+      <section className="relative z-20 px-5 py-16 text-center sm:px-6 md:px-10 md:py-28">
+        <div className="reveal-text mx-auto max-w-3xl">
+          <h2 className="mb-4 font-serif text-[1.85rem] leading-[1.08] tracking-[-0.03em] text-[#FAF9F6] sm:mb-6 sm:text-4xl md:text-6xl">
+            {t("CTA.title")}
+          </h2>
+          <p className="mx-auto mb-8 max-w-xl whitespace-pre-line text-[0.95rem] font-light leading-[1.7] text-[#FAF9F6]/80 sm:mb-10 sm:text-base md:text-xl">
+            {t("CTA.text")}
+          </p>
+          <a
+            href={`mailto:${businessEmail}`}
+            className="inline-block break-all font-serif text-xl tracking-[-0.03em] text-[#FAF9F6] transition-colors duration-500 hover:text-[#D4AF37] sm:text-3xl md:text-5xl"
+          >
+            {businessEmail}
+          </a>
+        </div>
+      </section>
+
+      <div className="h-10 w-full md:h-16" aria-hidden />
     </div>
   );
 }

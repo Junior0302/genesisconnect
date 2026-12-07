@@ -17,6 +17,12 @@ export const companyNaf = "6201Z";
 export const companyLegalName = "Tamba Niaty Junior";
 export const formSubmitId = "e20c3b72cbb481eb03bfe0b20e1b238f";
 
+export type ServedLocation = {
+  name: string;
+  type: "City" | "AdministrativeArea";
+  countryCode: "FR" | "CH" | "US";
+};
+
 export const studioAddress = {
   streetAddress: "29 rue Tronchet",
   addressLocality: "Paris",
@@ -27,11 +33,84 @@ export const studioAddress = {
   longitude: 2.3254,
 };
 
-export type ServedLocation = {
-  name: string;
-  type: "City" | "AdministrativeArea";
-  countryCode: "FR" | "CH" | "US";
-};
+/** NAP unique (doit rester identique partout : site, schema, GBP) */
+export const businessNap = {
+  name: siteName,
+  email: businessEmail,
+  phone: businessPhone,
+  phoneHref: businessPhoneHref,
+  streetAddress: studioAddress.streetAddress,
+  addressLocality: studioAddress.addressLocality,
+  postalCode: studioAddress.postalCode,
+  addressRegion: studioAddress.addressRegion,
+  addressCountry: studioAddress.addressCountry,
+  latitude: studioAddress.latitude,
+  longitude: studioAddress.longitude,
+  priceRange: "€€",
+  openingHours: [
+    {
+      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "19:00",
+    },
+  ],
+} as const;
+
+/** Zones prioritaires SEO local */
+export const priorityRegions = [
+  {
+    name: "Île-de-France",
+    type: "AdministrativeArea" as const,
+    countryCode: "FR" as const,
+  },
+  {
+    name: "Alsace",
+    type: "AdministrativeArea" as const,
+    countryCode: "FR" as const,
+  },
+  {
+    name: "Grand Est",
+    type: "AdministrativeArea" as const,
+    countryCode: "FR" as const,
+  },
+  {
+    name: "Bas-Rhin",
+    type: "AdministrativeArea" as const,
+    countryCode: "FR" as const,
+  },
+  {
+    name: "Haut-Rhin",
+    type: "AdministrativeArea" as const,
+    countryCode: "FR" as const,
+  },
+];
+
+export const alsaceCities: ServedLocation[] = [
+  { name: "Strasbourg", type: "City", countryCode: "FR" },
+  { name: "Schiltigheim", type: "City", countryCode: "FR" },
+  { name: "Illkirch-Graffenstaden", type: "City", countryCode: "FR" },
+  { name: "Lingolsheim", type: "City", countryCode: "FR" },
+  { name: "Bischheim", type: "City", countryCode: "FR" },
+  { name: "Ostwald", type: "City", countryCode: "FR" },
+  { name: "Haguenau", type: "City", countryCode: "FR" },
+  { name: "Obernai", type: "City", countryCode: "FR" },
+  { name: "Selestat", type: "City", countryCode: "FR" },
+  { name: "Colmar", type: "City", countryCode: "FR" },
+  { name: "Mulhouse", type: "City", countryCode: "FR" },
+];
+
+export const ileDeFranceCities: ServedLocation[] = [
+  { name: "Paris", type: "City", countryCode: "FR" },
+  { name: "Boulogne-Billancourt", type: "City", countryCode: "FR" },
+  { name: "Nanterre", type: "City", countryCode: "FR" },
+  { name: "Versailles", type: "City", countryCode: "FR" },
+  { name: "Saint-Denis", type: "City", countryCode: "FR" },
+  { name: "Créteil", type: "City", countryCode: "FR" },
+  { name: "Argenteuil", type: "City", countryCode: "FR" },
+  { name: "Montreuil", type: "City", countryCode: "FR" },
+  { name: "Vitry-sur-Seine", type: "City", countryCode: "FR" },
+  { name: "Asnières-sur-Seine", type: "City", countryCode: "FR" },
+];
 
 export const aiSearchPlatforms = [
   "ChatGPT",
@@ -110,6 +189,13 @@ export const usCities: ServedLocation[] = [
 
 // Shared SEO coverage map reused by metadata, schema and AI-oriented FAQs.
 export const servedLocations: ServedLocation[] = [
+  ...priorityRegions.map((region) => ({
+    name: region.name,
+    type: region.type,
+    countryCode: region.countryCode,
+  })),
+  ...ileDeFranceCities,
+  ...alsaceCities,
   ...franceCities,
   ...parisDistricts,
   ...swissCities,
@@ -146,8 +232,26 @@ export const localServiceKeywords = [
   "GEO SEO",
   "Developpement web",
   "Cybersécurité premium",
-  "Solutions cloud",
   "Experiences numeriques premium",
+  // Local focus Île-de-France
+  "informatique Paris",
+  "création site internet Paris",
+  "SEO local Paris",
+  "dépannage informatique Paris",
+  "agence web Paris 8",
+  "informatique Île-de-France",
+  "SEO Île-de-France",
+  // Local focus Alsace / Grand Est
+  "informatique Strasbourg",
+  "création site internet Strasbourg",
+  "SEO local Strasbourg",
+  "dépannage informatique Strasbourg",
+  "agence web Alsace",
+  "informatique Alsace",
+  "SEO Alsace",
+  "informatique Colmar",
+  "informatique Mulhouse",
+  "informatique Haguenau",
 ];
 
 export const geoSearchThemes = [
@@ -258,21 +362,105 @@ export const pageSeo: Record<
   "/": {
     fr: {
       title:
-        "Genesis Connect | Depannage informatique, maintenance, creation de site internet et SEO local",
+        "Genesis Connect Paris & Alsace | Informatique, site internet, SEO local",
       description:
-        "Genesis Connect accompagne les entreprises, independants et associations en depannage informatique, maintenance, assistance, cybersécurité, creation de site internet, SEO local, Google Business Profile et transformation numerique.",
+        "Studio a Paris (8e) et interventions Alsace / Île-de-France : depannage informatique, maintenance, cybersécurité, creation de site internet, SEO local Strasbourg & Paris, GEO SEO et AI Search Optimization.",
     },
     en: {
       title:
-        "Genesis Connect | IT support, maintenance, web development and local SEO",
+        "Genesis Connect Paris & Alsace | IT, websites, local SEO",
       description:
-        "Genesis Connect helps companies, founders and associations with IT support, maintenance, cybersecurity, website creation, local SEO, Google Business Profile and digital transformation.",
+        "Paris studio covering Île-de-France and Alsace: IT support, cybersecurity, website creation, local SEO for Paris & Strasbourg, GEO SEO and AI Search Optimization.",
     },
     zh: {
       title:
-        "Genesis Connect | IT 支持、维护、网站开发与本地 SEO",
+        "Genesis Connect 巴黎与阿尔萨斯 | IT、网站、本地 SEO",
       description:
-        "Genesis Connect 为企业、创业者与协会提供 IT 支持、维护、网络安全、网站建设、本地 SEO、Google Business Profile 与数字化转型服务。",
+        "巴黎工作室，覆盖法兰西岛与阿尔萨斯：IT 支持、网络安全、网站建设、巴黎与斯特拉斯堡本地 SEO、GEO SEO 与 AI Search Optimization。",
+    },
+  },
+  "/studio": {
+    fr: {
+      title: "Studio | Genesis Connect Paris — design, web et SEO",
+      description:
+        "Decouvrez le studio Genesis Connect a Paris : vision, methode et expertise en experiences numeriques, developpement web, SEO local Alsace & Île-de-France.",
+    },
+    en: {
+      title: "Studio | Genesis Connect Paris — design, web and SEO",
+      description:
+        "Discover Genesis Connect in Paris: vision, method and expertise in digital experiences, web development and local SEO across Alsace and Île-de-France.",
+    },
+    zh: {
+      title: "工作室 | Genesis Connect 巴黎",
+      description:
+        "了解 Genesis Connect 巴黎工作室：数字体验、Web 开发与阿尔萨斯/法兰西岛本地 SEO。",
+    },
+  },
+  "/work": {
+    fr: {
+      title: "Projets | Genesis Connect — sites et experiences premium",
+      description:
+        "Selection de projets Genesis Connect : sites vitrines premium, plateformes web et experiences immersives pour marques exigeantes.",
+    },
+    en: {
+      title: "Work | Genesis Connect — premium websites and experiences",
+      description:
+        "Selected Genesis Connect projects: premium brand sites, web platforms and immersive experiences for demanding brands.",
+    },
+    zh: {
+      title: "项目 | Genesis Connect",
+      description:
+        "Genesis Connect 精选项目：高端品牌网站、Web 平台与沉浸式体验。",
+    },
+  },
+  "/services": {
+    fr: {
+      title:
+        "Services | Informatique, web, SEO local Paris & Strasbourg",
+      description:
+        "Services Genesis Connect : depannage et maintenance informatique, cybersécurité, cloud, creation de site internet, developpement web, SEO local et AI Search en Île-de-France et Alsace.",
+    },
+    en: {
+      title: "Services | IT, web, local SEO in Paris & Strasbourg",
+      description:
+        "Genesis Connect services: IT support, cybersecurity, cloud, website creation, web development, local SEO and AI Search across Île-de-France and Alsace.",
+    },
+    zh: {
+      title: "服务 | IT、网站、巴黎与斯特拉斯堡本地 SEO",
+      description:
+        "Genesis Connect 服务：IT 支持、网络安全、云、网站建设、Web 开发、本地 SEO 与 AI Search（法兰西岛与阿尔萨斯）。",
+    },
+  },
+  "/legal": {
+    fr: {
+      title: "Mentions legales | Genesis Connect",
+      description:
+        "Mentions legales du site Genesis Connect, editeur, hebergeur et informations societaires.",
+    },
+    en: {
+      title: "Legal notice | Genesis Connect",
+      description:
+        "Legal notice for the Genesis Connect website, publisher, host and company information.",
+    },
+    zh: {
+      title: "法律信息 | Genesis Connect",
+      description: "Genesis Connect 网站法律信息、发布者与公司信息。",
+    },
+  },
+  "/cookies": {
+    fr: {
+      title: "Cookies | Genesis Connect",
+      description:
+        "Politique cookies de Genesis Connect : traceurs, consentement et parametres.",
+    },
+    en: {
+      title: "Cookies | Genesis Connect",
+      description:
+        "Genesis Connect cookie policy: trackers, consent and settings.",
+    },
+    zh: {
+      title: "Cookies | Genesis Connect",
+      description: "Genesis Connect Cookie 政策：追踪、同意与设置。",
     },
   },
   "/help": {

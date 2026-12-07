@@ -15,6 +15,8 @@ type MenuItem = {
   href: string;
 };
 
+const LOCALES = ["fr", "en", "zh"] as const;
+
 export default function Navbar() {
   const router = useRouter();
   const pathname = usePathname();
@@ -35,7 +37,6 @@ export default function Navbar() {
 
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const navRef = useRef<HTMLElement>(null);
   const menuTimelineRef = useRef<gsap.core.Timeline | null>(null);
   const previousPathnameRef = useRef(pathname);
   const isOpenRef = useRef(isOpen);
@@ -52,42 +53,30 @@ export default function Navbar() {
   useEffect(() => {
     if (previousPathnameRef.current === pathname) return;
     previousPathnameRef.current = pathname;
-    if (!isOpenRef.current) return;
-    if (isNavigating) return;
+    if (!isOpenRef.current || isNavigating) return;
     const id = window.requestAnimationFrame(() => setIsOpen(false));
     return () => window.cancelAnimationFrame(id);
   }, [isNavigating, pathname]);
 
-  const handleMobileNavigate = (href: string) => {
-    if (href === pathname) {
-      setIsOpen(false);
-      return;
-    }
-    setIsOpen(false);
-  };
-
   useEffect(() => {
-    const r = router as unknown as { prefetch?: (href: string) => void | Promise<void> };
+    const r = router as unknown as {
+      prefetch?: (href: string) => void | Promise<void>;
+    };
     if (typeof r.prefetch !== "function") return;
-
-    for (const item of navItems) {
-      void r.prefetch(item.href);
-    }
+    for (const item of navItems) void r.prefetch(item.href);
   }, [navItems, router]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useGSAP(() => {
     gsap.set(".mobile-menu", { opacity: 0, pointerEvents: "none" });
     gsap.set(".mobile-menu-bg", { scaleY: 0, transformOrigin: "top" });
-    gsap.set(".mobile-link", { y: 40, opacity: 0 });
+    gsap.set(".mobile-link", { y: 24, opacity: 0 });
 
     const tl = gsap.timeline({
       paused: true,
@@ -98,25 +87,22 @@ export default function Navbar() {
 
     tl.to(".mobile-menu", {
       opacity: 1,
-      duration: 0.35,
+      duration: 0.28,
       ease: "power2.out",
-      onStart: () => {
-        gsap.set(".mobile-menu", { pointerEvents: "auto" });
-      },
+      onStart: () => gsap.set(".mobile-menu", { pointerEvents: "auto" }),
     })
       .to(
         ".mobile-menu-bg",
-        { scaleY: 1, duration: 0.55, ease: "circ.out" },
-        "-=0.25"
+        { scaleY: 1, duration: 0.45, ease: "power3.out" },
+        "-=0.18"
       )
       .to(
         ".mobile-link",
-        { y: 0, opacity: 1, stagger: 0.08, duration: 0.7, ease: "power3.out" },
-        "-=0.25"
+        { y: 0, opacity: 1, stagger: 0.05, duration: 0.45, ease: "power3.out" },
+        "-=0.2"
       );
 
     menuTimelineRef.current = tl;
-
     return () => {
       tl.kill();
       menuTimelineRef.current = null;
@@ -126,11 +112,8 @@ export default function Navbar() {
   useEffect(() => {
     const tl = menuTimelineRef.current;
     if (!tl) return;
-    if (isOpen) {
-      tl.play(0);
-    } else {
-      tl.reverse();
-    }
+    if (isOpen) tl.play(0);
+    else tl.reverse();
   }, [isOpen, locale, pathname]);
 
   useEffect(() => {
@@ -140,79 +123,67 @@ export default function Navbar() {
     };
   }, [isOpen]);
 
-  const handleMenuToggle = () => {
-    setIsOpen((prev) => !prev);
-  };
-
   return (
     <>
       <header
-        ref={navRef}
-        className={`fixed top-0 left-0 w-full z-[80] transition-all duration-700 cubic-bezier(0.16, 1, 0.3, 1) border-b content-offset ${
+        className={`content-offset fixed left-0 top-0 z-[80] flex w-full items-center justify-between border-b transition-[padding,background-color,border-color] duration-500 pointer-events-none ${
           isScrolled
-            ? "py-5 px-6 md:px-12 bg-[#2A1C15]/78 backdrop-blur-2xl backdrop-saturate-150 border-[#FAF9F6]/8 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)]"
-            : "py-7 px-6 md:py-9 md:px-12 bg-[#2A1C15]/28 backdrop-blur-xl border-[#FAF9F6]/[0.04]"
-        } flex justify-between items-center pointer-events-none`}
+            ? "border-[#FAF9F6]/10 bg-[#2A1C15]/88 py-3.5 backdrop-blur-xl md:py-4"
+            : "border-[#FAF9F6]/[0.04] bg-[#2A1C15]/25 py-4 backdrop-blur-md md:py-6"
+        }`}
       >
-        {isScrolled && (
-          <div
-            className="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-overlay z-[-1]"
-            style={{
-              backgroundImage:
-                'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.65\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E")',
-            }}
-          />
-        )}
-
         <TransitionLink
           href="/"
-          className={`md:hidden nav-logo pointer-events-auto transition-all duration-300 relative z-[60] block ${
-            isOpen ? "text-[#FAF9F6] opacity-100" : "text-[#FAF9F6] opacity-100"
-          }`}
+          className="nav-logo pointer-events-auto relative z-[60] text-[#FAF9F6] transition-opacity hover:opacity-80"
           aria-label="Genesis Connect Home"
           transitionPreset="fast"
-          onClick={() => handleMobileNavigate("/")}
+          onClick={() => {
+            if (pathname === "/") setIsOpen(false);
+          }}
         >
-          <Logo className="transition-all duration-500 text-2xl" />
+          <Logo
+            className={`transition-all duration-500 ${
+              isScrolled ? "text-xl md:text-2xl" : "text-2xl md:text-3xl"
+            }`}
+          />
         </TransitionLink>
 
-        <TransitionLink
-          href="/"
-          className="hidden md:block nav-logo pointer-events-auto text-[#FAF9F6] hover:opacity-80 transition-opacity relative z-[60] opacity-100"
-          aria-label="Genesis Connect Home"
+        <nav
+          className="pointer-events-auto hidden items-center gap-7 lg:flex lg:gap-10"
+          aria-label="Primary"
         >
-          <Logo className={`transition-all duration-500 ${isScrolled ? "text-2xl" : "text-3xl"}`} />
-        </TransitionLink>
-
-        <nav className="hidden md:flex flex-row items-center gap-12 pointer-events-auto">
-          {navItems.map((item) => (
-            <TransitionLink
-              key={item.href}
-              href={item.href}
-              className={`group relative text-[#FAF9F6] text-[0.98rem] tracking-[0.18em] uppercase transition-all duration-300 ease-out ${
-                pathname === item.href ? "opacity-100 font-medium" : "opacity-82 hover:opacity-100"
-              }`}
-              aria-current={pathname === item.href ? "page" : undefined}
-            >
-              {item.name}
-              <span
-                className={`absolute -bottom-2 left-0 w-full h-[1px] bg-[#FAF9F6] origin-left transform transition-transform duration-300 ease-out ${
-                  pathname === item.href ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+          {navItems.map((item) => {
+            const active = pathname === item.href;
+            return (
+              <TransitionLink
+                key={item.href}
+                href={item.href}
+                className={`group relative text-[0.72rem] uppercase tracking-[0.2em] text-[#FAF9F6] transition-opacity lg:text-[0.8rem] ${
+                  active ? "opacity-100" : "opacity-75 hover:opacity-100"
                 }`}
-              />
-              <span className="absolute inset-0 bg-white/20 blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-full -z-10 scale-150" />
-            </TransitionLink>
-          ))}
+                aria-current={active ? "page" : undefined}
+              >
+                {item.name}
+                <span
+                  className={`absolute -bottom-1.5 left-0 h-px w-full origin-left bg-[#FAF9F6] transition-transform duration-300 ${
+                    active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                />
+              </TransitionLink>
+            );
+          })}
 
-          <div className="flex gap-4 border-l border-[#FAF9F6]/20 pl-7 ml-2">
-            {["fr", "en", "zh"].map((l) => (
+          <div className="ml-1 flex gap-3 border-l border-[#FAF9F6]/20 pl-5">
+            {LOCALES.map((l) => (
               <button
                 key={l}
                 type="button"
                 onClick={() => switchLocale(l)}
                 aria-pressed={locale === l}
-                className={`text-[0.9rem] uppercase tracking-[0.18em] transition-colors ${
-                  locale === l ? "text-[#FAF9F6] font-bold" : "text-[#FAF9F6]/85 hover:text-[#FAF9F6]"
+                className={`text-[0.7rem] uppercase tracking-[0.16em] transition-colors ${
+                  locale === l
+                    ? "font-semibold text-[#FAF9F6]"
+                    : "text-[#FAF9F6]/70 hover:text-[#FAF9F6]"
                 }`}
               >
                 {l === "zh" ? "中文" : l}
@@ -223,88 +194,70 @@ export default function Navbar() {
 
         <button
           type="button"
-          className={`md:hidden pointer-events-auto transition-all duration-300 z-50 relative group p-2 -mr-2 ${
-            isOpen ? "text-[#FAF9F6]" : "text-[#FAF9F6]"
-          }`}
-          onClick={handleMenuToggle}
+          className="pointer-events-auto relative z-50 -mr-1 p-2 text-[#FAF9F6] lg:hidden"
+          onClick={() => setIsOpen((v) => !v)}
           aria-label="Toggle menu"
           aria-expanded={isOpen}
           aria-controls="mobile-navigation"
         >
-          <div className="relative w-9 h-9 flex items-center justify-center">
-            <span
-              className={`absolute transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                isOpen ? "opacity-0 rotate-90 scale-50" : "opacity-100 rotate-0 scale-100"
-              }`}
-            >
-              <MenuIcon size={28} strokeWidth={1} />
-            </span>
-            <span
-              className={`absolute transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                isOpen ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-50"
-              }`}
-            >
-              <X size={28} strokeWidth={1} />
-            </span>
-          </div>
+          <span className="relative flex h-8 w-8 items-center justify-center">
+            {isOpen ? (
+              <X size={24} strokeWidth={1.25} />
+            ) : (
+              <MenuIcon size={24} strokeWidth={1.25} />
+            )}
+          </span>
         </button>
       </header>
 
       <div
-        className={`mobile-menu fixed inset-0 z-[70] transition-opacity duration-300 ${
-          isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        className={`mobile-menu fixed inset-0 z-[70] lg:hidden ${
+          isOpen ? "pointer-events-auto" : "pointer-events-none"
         }`}
         aria-hidden={!isOpen}
       >
-        <div className="mobile-menu-bg absolute inset-0 bg-[#2A1C15] w-full h-full">
-          <div
-            className="absolute inset-0 opacity-[0.05] pointer-events-none mix-blend-overlay"
-            style={{
-              backgroundImage:
-                'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.65\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E")',
-            }}
-          />
-        </div>
+        <div className="mobile-menu-bg absolute inset-0 bg-[#2A1C15]" />
 
-        <div className="relative z-10 flex h-full w-full flex-col px-6 pt-28 pb-10">
-          <nav id="mobile-navigation" className="flex flex-1 flex-col items-center justify-center gap-10 overflow-y-auto">
-            {navItems.map((item) => (
-              <TransitionLink
-                key={item.href}
-                href={item.href}
-                transitionPreset="fast"
-                className="mobile-link group relative text-[#FAF9F6] text-4xl md:text-5xl font-serif tracking-tight opacity-0 hover:text-[#FAF9F6]/80 transition-colors"
-                onClick={() => handleMobileNavigate(item.href)}
-                aria-current={pathname === item.href ? "page" : undefined}
-              >
-                <span className="relative z-10">{item.name}</span>
-                <span className="absolute left-0 top-1/2 w-full h-[1px] bg-[#FAF9F6]/30 -translate-y-1/2 scale-x-0 group-hover:scale-x-110 transition-transform duration-500 ease-expo" />
-              </TransitionLink>
-            ))}
+        <div className="relative z-10 flex h-full flex-col px-6 pb-8 pt-24">
+          <nav
+            id="mobile-navigation"
+            className="flex flex-1 flex-col items-stretch justify-center gap-1"
+          >
+            {navItems.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <TransitionLink
+                  key={item.href}
+                  href={item.href}
+                  transitionPreset="fast"
+                  className={`mobile-link border-b border-[#FAF9F6]/10 py-4 font-serif text-[2rem] leading-none tracking-[-0.02em] text-[#FAF9F6] opacity-0 transition-opacity ${
+                    active ? "opacity-100" : "hover:opacity-80"
+                  }`}
+                  onClick={() => setIsOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {item.name}
+                </TransitionLink>
+              );
+            })}
           </nav>
 
-          <div className="mobile-link mt-10 flex items-center justify-center gap-6 opacity-0">
-            {["fr", "en", "zh"].map((l) => (
+          <div className="mobile-link mt-8 flex items-center justify-center gap-5 opacity-0">
+            {LOCALES.map((l) => (
               <button
                 key={l}
                 type="button"
                 onClick={() => switchLocale(l)}
                 aria-pressed={locale === l}
-                className={`text-sm uppercase tracking-widest transition-colors ${
+                className={`text-xs uppercase tracking-[0.22em] ${
                   locale === l
-                    ? "text-[#FAF9F6] font-bold border-b border-[#FAF9F6]"
-                    : "text-[#FAF9F6]/80 hover:text-[#FAF9F6]"
+                    ? "border-b border-[#FAF9F6] font-semibold text-[#FAF9F6]"
+                    : "text-[#FAF9F6]/65"
                 }`}
               >
                 {l === "zh" ? "中文" : l}
               </button>
             ))}
-          </div>
-
-          <div className="mobile-link mt-8 flex flex-col items-center gap-2 text-[#FAF9F6]/75 text-[10px] tracking-[0.3em] uppercase opacity-0 font-medium">
-            <span>Genesis Connect</span>
-            <span className="w-8 h-[1px] bg-[#FAF9F6]/20" />
-            <span>© 2026</span>
           </div>
         </div>
       </div>

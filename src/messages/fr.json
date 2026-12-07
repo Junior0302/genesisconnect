@@ -66,8 +66,38 @@
       "text2": "Notre perspective est mondiale. Nos standards sont sans compromis."
     },
     "SeoSection": {
-      "title": "Solutions informatiques et digitales pour particuliers et professionnels",
-      "text": "Genesis Connect accompagne les entreprises, entrepreneurs, artisans, commerçants, associations et organisations dans la création d'expériences numériques premium, le développement web, la visibilité en ligne, l'infrastructure informatique et l'optimisation digitale.\n\nNous combinons design, technologie, stratégie et innovation afin de créer des plateformes élégantes, performantes et durables."
+      "title": "Informatique, web et SEO local à Paris, en Île-de-France et en Alsace",
+      "text": "Genesis Connect accompagne entreprises, entrepreneurs, artisans, commerçants et associations : dépannage informatique, maintenance, cybersécurité, cloud, création de site internet, développement web, SEO local et AI Search Optimization.\n\nBasés à Paris 8e, nous intervenons en Île-de-France et en Alsace (Strasbourg, Colmar, Mulhouse, Haguenau…) ainsi qu'à distance."
+    },
+    "LocalSeo": {
+      "eyebrow": "SEO local & zones d'intervention",
+      "title": "Paris, Île-de-France et Alsace",
+      "text": "NAP cohérent, contenu local et données structurées pour renforcer votre visibilité Google Maps, SEO local et citations dans les moteurs IA.",
+      "idfTitle": "Île-de-France",
+      "idfText": "Accompagnement digital et informatique pour Paris et la petite/grande couronne : sites, SEO local, maintenance et cybersécurité.",
+      "alsaceTitle": "Alsace / Grand Est",
+      "alsaceText": "Intervention et suivi pour Strasbourg et l'Alsace : création de site, référencement local, support IT et transformation numérique.",
+      "faqTitle": "Questions fréquentes (SEO & local)",
+      "ctaServices": "Voir les services",
+      "ctaContact": "Nous contacter",
+      "faqs": {
+        "0": {
+          "q": "Intervenez-vous en Alsace et en Île-de-France ?",
+          "a": "Oui. Notre studio est à Paris (29 rue Tronchet, 75008). Nous couvrons l'Île-de-France et l'Alsace (Strasbourg, Schiltigheim, Illkirch, Colmar, Mulhouse, Haguenau…) avec un suivi à distance quand c'est pertinent."
+        },
+        "1": {
+          "q": "Proposez-vous du SEO local Paris et Strasbourg ?",
+          "a": "Oui. Nous travaillons Google Business Profile, contenu local, maillage, données schema.org, GEO SEO et AI Search Optimization pour améliorer la visibilité locale et les citations IA."
+        },
+        "2": {
+          "q": "Quels services informatiques sont disponibles ?",
+          "a": "Dépannage, maintenance, assistance à distance, installation réseau / Wi-Fi, cybersécurité, sauvegardes, Microsoft 365 / Google Workspace, création de site et développement web."
+        },
+        "3": {
+          "q": "Comment démarrer un projet ?",
+          "a": "Contactez-nous par e-mail ou téléphone avec votre besoin, vos objectifs, votre zone (Paris, Alsace…) et votre délai. Nous cadrons ensuite un accompagnement clair."
+        }
+      }
     },
     "Complementary": {
       "title": "Savoir-faire complémentaire",
@@ -107,7 +137,42 @@
       "description": "Un échange clair permet d'identifier rapidement le contexte, les objectifs, les priorités et le niveau d'accompagnement attendu.",
       "button": "Contactez-nous",
       "mailLabel": "Adresse directe",
-      "mailPreview": "contact@genesisconnectstudio.com"
+      "mailPreview": "contact@genesisconnectstudio.com",
+      "phoneLabel": "Téléphone"
+    },
+    "Form": {
+      "eyebrow": "Brief",
+      "title": "Décrivez votre projet",
+      "name": "Nom",
+      "email": "Email",
+      "company": "Entreprise",
+      "projectType": "Type de projet",
+      "budgetLabel": "Budget estimé",
+      "message": "Message",
+      "submit": "Envoyer",
+      "sending": "Envoi...",
+      "error": "L'envoi a échoué. Réessayez ou écrivez-nous directement.",
+      "successLabel": "Message reçu",
+      "successTitle": "Merci pour votre message.",
+      "successText": "Nous revenons vers vous rapidement avec une suite claire.",
+      "privacyNote": "En envoyant ce formulaire, vous acceptez notre",
+      "privacyNoteLink": "politique de confidentialité",
+      "project": {
+        "placeholder": "Choisir un type",
+        "website": "Site internet",
+        "platform": "Plateforme web",
+        "exp3d": "Expérience 3D",
+        "redesign": "Refonte",
+        "other": "Autre"
+      },
+      "budget": {
+        "placeholder": "Choisir une fourchette",
+        "range1": "10–25k €",
+        "range2": "25–50k €",
+        "range3": "50–100k €",
+        "range4": "100k € +",
+        "tbd": "À définir"
+      }
     },
     "Conversation": {
       "title": "Mailto optimisé",
@@ -345,7 +410,7 @@
     "copyright": "© 2026 Genesis Connect. Tous droits réservés."
   },
   "Transition": {
-    "loading": "Préparation de l'expérience.",
+    "loading": "Chargement",
     "intro": "De l'idée à l'impact.",
     "enter": "Entrer",
     "narrative": {

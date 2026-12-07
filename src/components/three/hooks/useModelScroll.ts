@@ -3,8 +3,7 @@ import * as THREE from "three";
 import { useRef } from "react";
 
 /**
- * Scroll choreography from genesis-final.
- * Moves / rotates the outer group; framing scale+Y stay on the inner primitive.
+ * Gentle scroll-linked motion — kept subtle so it never fights page scroll / pin.
  */
 export function useModelScroll(groupRef: React.RefObject<THREE.Group | null>) {
   const smoothedProgress = useRef(0);
@@ -13,33 +12,28 @@ export function useModelScroll(groupRef: React.RefObject<THREE.Group | null>) {
     if (!groupRef.current) return;
 
     const scrollY = window.scrollY;
-    const maxScroll =
-      document.documentElement.scrollHeight - window.innerHeight;
-    const targetProgress = Math.min(scrollY / (maxScroll || 1), 1);
+    const maxScroll = Math.max(
+      document.documentElement.scrollHeight - window.innerHeight,
+      1
+    );
+    const targetProgress = Math.min(scrollY / maxScroll, 1);
 
-    smoothedProgress.current = THREE.MathUtils.lerp(
+    smoothedProgress.current = THREE.MathUtils.damp(
       smoothedProgress.current,
       targetProgress,
-      delta * 1.8
+      2.2,
+      delta
     );
 
     const progress = smoothedProgress.current;
 
-    // Lateral
     groupRef.current.position.x =
-      -Math.sin(progress * Math.PI * 3.5) * 3.5 +
-      Math.sin(progress * Math.PI * 5.0) * 1.2;
-
-    // Vertical float around rest pose (keep bust in frame)
+      Math.sin(progress * Math.PI * 2.2) * 1.1;
     groupRef.current.position.y =
-      Math.sin(progress * Math.PI * 5.0) * 1.0;
-
-    // Yaw
-    groupRef.current.rotation.y =
-      Math.sin(progress * Math.PI * 4.0) * 1.6;
-
-    // Depth — stay closer to camera so the model reads clearly
+      Math.sin(progress * Math.PI * 2.8) * 0.35;
     groupRef.current.position.z =
-      2 + Math.cos(progress * Math.PI * 4.0) * 2.5;
+      2.2 + Math.cos(progress * Math.PI * 2.2) * 0.9;
+    groupRef.current.rotation.y =
+      Math.sin(progress * Math.PI * 2.0) * 0.45;
   });
 }
