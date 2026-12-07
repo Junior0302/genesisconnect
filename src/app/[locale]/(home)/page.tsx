@@ -155,14 +155,14 @@ export default function Home() {
       {/* HERO — priorité lisibilité mobile */}
       {/* z-20 = texte devant le canvas (z-10) ; z-0 = texte derrière le buste */}
       <section className="relative z-20 flex min-h-[100svh] flex-col justify-center px-5 pb-12 pt-24 sm:px-6 md:px-10 md:pb-20 md:pt-28">
-        <div className="mx-auto w-full max-w-6xl text-center md:text-left">
-          <p className="hero-text-1 mb-4 text-[10px] uppercase tracking-[0.22em] text-[#FAF9F6]/62 sm:mb-5 sm:text-[11px] sm:tracking-[0.24em]">
+        <div className="relative z-20 mx-auto w-full max-w-6xl text-center md:text-left md:pr-[38%]">
+          <p className="hero-text-1 mb-4 text-[10px] uppercase tracking-[0.22em] text-[#FAF9F6]/62 [text-shadow:0_2px_24px_rgba(42,28,21,0.9)] sm:mb-5 sm:text-[11px] sm:tracking-[0.24em]">
             {t("Hero.kicker")}
           </p>
-          <h1 className="hero-text-1 mb-6 max-w-4xl whitespace-pre-line font-serif text-[2.6rem] leading-[0.95] tracking-[-0.04em] text-[#FAF9F6] sm:mb-8 sm:text-5xl md:text-7xl lg:text-[6.5rem]">
+          <h1 className="hero-text-1 mb-6 max-w-4xl whitespace-pre-line font-serif text-[2.6rem] leading-[0.95] tracking-[-0.04em] text-[#FAF9F6] [text-shadow:0_2px_28px_rgba(42,28,21,0.95)] sm:mb-8 sm:text-5xl md:text-7xl lg:text-[6.5rem]">
             {t("Hero.title")}
           </h1>
-          <div className="hero-text-2 mx-auto w-full max-w-xl md:mx-0">
+          <div className="hero-text-2 mx-auto w-full max-w-xl md:mx-0 [text-shadow:0_2px_22px_rgba(42,28,21,0.9)]">
             <p className="mb-3 font-serif text-lg leading-[1.2] tracking-[-0.02em] text-[#FAF9F6] sm:mb-4 sm:text-xl md:text-2xl">
               {t("Hero.subtitle")}
             </p>

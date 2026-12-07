@@ -44,16 +44,8 @@ html[data-intro="ready"] main,
 html[data-intro="ready"] footer,
 html[data-intro="ready"] header {
   visibility: visible;
-  animation: intro-chrome-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes intro-chrome-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  /* Never set opacity on main/header/footer — it traps section z-index
+     and the fixed WebGL canvas (z-10) would cover every text layer. */
 }
 
 

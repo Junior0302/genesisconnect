@@ -101,8 +101,9 @@ export default function SceneWrapper() {
       />
       {showScene ? (
         <div
-          className="pointer-events-none fixed inset-0 z-10 transition-opacity duration-700"
-          style={{ opacity: sceneVisible ? 1 : 0 }}
+          className={`pointer-events-none fixed inset-0 z-[10] transition-opacity duration-700 ${
+            sceneVisible ? "opacity-100" : "opacity-0"
+          }`}
           aria-hidden
         >
           <Scene />
