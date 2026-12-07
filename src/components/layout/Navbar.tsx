@@ -89,7 +89,9 @@ export default function Navbar() {
       opacity: 1,
       duration: 0.28,
       ease: "power2.out",
-      onStart: () => gsap.set(".mobile-menu", { pointerEvents: "auto" }),
+      onStart: () => {
+        gsap.set(".mobile-menu", { pointerEvents: "auto" });
+      },
     })
       .to(
         ".mobile-menu-bg",
