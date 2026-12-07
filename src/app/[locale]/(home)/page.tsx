@@ -324,8 +324,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SEO */}
-      <section className="relative z-0 bg-[#251812] px-5 py-14 sm:px-6 md:px-10 md:py-20" data-speakable>
+      {/* SEO — above bust so copy stays readable */}
+      <section className="relative z-20 bg-[#251812] px-5 py-14 sm:px-6 md:px-10 md:py-20" data-speakable>
         <div className="reveal-text mx-auto max-w-3xl text-center">
           <h2 className="mb-4 font-serif text-[1.65rem] leading-[1.12] tracking-[-0.03em] text-[#FAF9F6] sm:mb-6 sm:text-3xl md:text-5xl">
             {t("SeoSection.title")}

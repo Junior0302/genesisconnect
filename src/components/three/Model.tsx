@@ -63,9 +63,9 @@ function prepareMaterials(root: THREE.Object3D) {
       if (!mat || !("color" in mat)) continue;
       const std = mat as THREE.MeshStandardMaterial;
 
-      std.metalness = 0.03;
-      std.roughness = 0.74;
-      std.envMapIntensity = 0.35;
+      std.metalness = 0.02;
+      std.roughness = 0.82;
+      std.envMapIntensity = 0.22;
       std.side = THREE.FrontSide;
       forceBrownBody(std);
 

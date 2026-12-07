@@ -24,7 +24,7 @@ export default function LocalSeoSection() {
 
   return (
     <section
-      className="relative z-0 bg-[#22160f] px-5 py-14 sm:px-6 md:px-10 md:py-20"
+      className="relative z-20 bg-[#22160f] px-5 py-14 sm:px-6 md:px-10 md:py-20"
       aria-labelledby="local-seo-heading"
       data-speakable
     >
