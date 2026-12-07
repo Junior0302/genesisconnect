@@ -28,6 +28,12 @@ export default function SmoothScroll() {
       autoRaf: false,
     });
 
+    (
+      window as Window & {
+        __lenis?: { scroll: number; limit: number };
+      }
+    ).__lenis = lenis;
+
     lenis.on("scroll", ScrollTrigger.update);
 
     const onTick = (time: number) => {
@@ -37,11 +43,14 @@ export default function SmoothScroll() {
     gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
-    // Keep pin calculations stable after fonts / late layout
     requestAnimationFrame(() => ScrollTrigger.refresh());
 
     return () => {
       gsap.ticker.remove(onTick);
+      const w = window as Window & {
+        __lenis?: { scroll: number; limit: number };
+      };
+      if (w.__lenis === lenis) delete w.__lenis;
       lenis.destroy();
     };
   }, []);

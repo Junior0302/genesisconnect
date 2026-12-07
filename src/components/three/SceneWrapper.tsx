@@ -17,12 +17,10 @@ export default function SceneWrapper() {
   const { setAssetsLoaded, setLoadProgress, currentState } = useTransition();
 
   const isHome = pathname === "/" || /^\/(fr|en|zh)\/?$/.test(pathname);
-  // Mount WebGL only once the user is in (or past) the experience — keeps intro snappy
-  const showScene =
-    isHome &&
-    enabled &&
-    (currentState === "EXPERIENCE_RUNNING" ||
-      currentState === "INK_MORPH_REVEAL");
+
+  // Mount Canvas during intro (hidden) so GLB + lights compile before the curtain opens
+  const showScene = isHome && enabled;
+  const sceneVisible = currentState === "EXPERIENCE_RUNNING";
 
   useEffect(() => {
     if (!isHome) {
@@ -47,28 +45,25 @@ export default function SceneWrapper() {
       return;
     }
 
-    // Fast intro: do NOT wait for the 70MB+ GLB. Finish loader in ~1s.
-    setLoadProgress(35);
+    // Fast intro — never block Entrer on the GLB
+    setLoadProgress(40);
     const t1 = window.setTimeout(() => {
-      if (cancelled) return;
-      setLoadProgress(70);
-    }, 280);
+      if (!cancelled) setLoadProgress(75);
+    }, 220);
     const t2 = window.setTimeout(() => {
       if (cancelled) return;
       setLoadProgress(100);
       setAssetsLoaded(true);
-    }, 900);
+    }, 750);
 
-    // Warm the GLB in the background so it's ready (or nearly) after Entrer
     void preloadModelWithProgress(() => {
-      /* silent background progress */
+      /* warm THREE.Cache in background */
     }).catch(() => {
-      /* Scene/useGLTF will retry on mount */
+      /* Scene/useGLTF retries */
     });
 
     const onMotionChange = () => {
-      const ok = applyMotion();
-      if (!ok) {
+      if (!applyMotion()) {
         setLoadProgress(100);
         setAssetsLoaded(true);
       }
@@ -99,7 +94,16 @@ export default function SceneWrapper() {
         className="pointer-events-none fixed inset-0 z-0 bg-[#2A1C15]"
         aria-hidden
       />
-      {showScene ? <Scene /> : null}
+      {showScene ? (
+        <div
+          className={`pointer-events-none fixed inset-0 z-[10] transition-opacity duration-700 ease-out ${
+            sceneVisible ? "opacity-100" : "opacity-0"
+          }`}
+          aria-hidden
+        >
+          <Scene />
+        </div>
+      ) : null}
     </>
   );
 }
