@@ -184,7 +184,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PURPOSE */}
+      {/* PURPOSE — only soft behind-pass for aesthetic weave */}
       <section className="relative z-0 px-5 py-16 sm:px-6 md:px-10 md:py-28">
         <div className="reveal-text mx-auto max-w-4xl text-center [text-shadow:0_2px_28px_rgba(42,28,21,0.85)]">
           <h2 className="mb-6 text-[10px] uppercase tracking-[0.3em] text-[#FAF9F6]/62 sm:mb-8 sm:text-[11px]">
@@ -205,7 +205,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHAT WE CRAFT */}
+      {/* WHAT WE CRAFT — always above the bust */}
       <section className="relative z-20 px-5 py-16 sm:px-6 md:px-10 md:py-28 md:text-right">
         <div className="reveal-text pointer-events-auto mx-auto w-full max-w-3xl text-center md:mr-0 md:text-right">
           <h2 className="mb-6 font-serif text-[1.85rem] leading-[1.05] tracking-[-0.04em] text-[#FAF9F6] sm:mb-8 sm:text-4xl md:text-6xl lg:text-[4.8rem]">
@@ -220,8 +220,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* IMMERSION */}
-      <section className="relative z-0 px-5 py-16 sm:px-6 md:px-10 md:py-28">
+      {/* IMMERSION — content stays readable above the bust */}
+      <section className="relative z-20 px-5 py-16 sm:px-6 md:px-10 md:py-28">
         <div className="reveal-text mx-auto max-w-4xl text-center [text-shadow:0_2px_28px_rgba(42,28,21,0.85)]">
           <h2 className="mb-6 text-[10px] uppercase tracking-[0.28em] text-[#FAF9F6]/60 sm:mb-8 sm:text-[11px]">
             {t("Immersion.label")}
@@ -238,8 +238,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WORKS INTRO */}
-      <section className="relative z-0 px-5 py-14 sm:px-6 md:px-10 md:py-24">
+      {/* WORKS INTRO — above the bust */}
+      <section className="relative z-20 px-5 py-14 sm:px-6 md:px-10 md:py-24">
         <div className="reveal-text mx-auto max-w-3xl text-center [text-shadow:0_2px_28px_rgba(42,28,21,0.85)]">
           <h2 className="mb-5 text-[10px] uppercase tracking-[0.3em] text-[#FAF9F6]/60 sm:mb-7 sm:text-[11px]">
             {t("Gallery.section_title")}

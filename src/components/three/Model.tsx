@@ -10,19 +10,22 @@ import { useModelIdle } from "./hooks/useModelIdle";
 import { useModelScroll } from "./hooks/useModelScroll";
 import { MODEL_URL } from "./preloadModel";
 
-/** Marron for chemise + peau (single Meshy material). */
-const BODY_BROWN = new THREE.Color("#6A3F28");
+/** Chemise marron sombre / quasi noir + peau marron (même material Meshy). */
+const SHIRT_DARK = new THREE.Color("#14100D");
+const SKIN_BROWN = new THREE.Color("#5A3A28");
 
 function forceBrownBody(mat: THREE.MeshStandardMaterial) {
-  mat.color.copy(BODY_BROWN);
+  mat.color.copy(SHIRT_DARK);
   mat.onBeforeCompile = (shader) => {
-    shader.uniforms.uBodyBrown = { value: BODY_BROWN };
+    shader.uniforms.uShirtDark = { value: SHIRT_DARK };
+    shader.uniforms.uSkinBrown = { value: SKIN_BROWN };
     shader.fragmentShader = shader.fragmentShader
       .replace(
         "#include <common>",
         /* glsl */ `
         #include <common>
-        uniform vec3 uBodyBrown;
+        uniform vec3 uShirtDark;
+        uniform vec3 uSkinBrown;
         `
       )
       .replace(
@@ -30,15 +33,21 @@ function forceBrownBody(mat: THREE.MeshStandardMaterial) {
         /* glsl */ `
         #include <map_fragment>
         {
-          // Keep fabric folds, force marron on shirt + skin
           float lum = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-          vec3 brown = uBodyBrown * (0.55 + lum * 0.75);
-          diffuseColor.rgb = mix(diffuseColor.rgb, brown, 0.9);
+          // Bright fabric → chemise sombre ; darker head → peau marron
+          float shirtMask = smoothstep(0.28, 0.55, lum);
+          float skinMask = 1.0 - smoothstep(0.12, 0.48, lum);
+
+          vec3 shirt = uShirtDark * (0.7 + lum * 0.45);
+          vec3 skin = uSkinBrown * (0.55 + lum * 0.95);
+
+          diffuseColor.rgb = mix(diffuseColor.rgb, skin, skinMask * 0.92);
+          diffuseColor.rgb = mix(diffuseColor.rgb, shirt, shirtMask * 0.97);
         }
         `
       );
   };
-  mat.customProgramCacheKey = () => "body-brown-force-v2";
+  mat.customProgramCacheKey = () => "shirt-dark-skin-brown-v3";
 }
 
 function prepareMaterials(root: THREE.Object3D) {

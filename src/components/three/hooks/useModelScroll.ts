@@ -4,8 +4,8 @@ import { useRef } from "react";
 import { getScrollSnapshot } from "../scrollBus";
 
 /**
- * Clear scroll choreography — tracks Lenis progress with light lag,
- * keeps the bust readable while weaving left/right through the page.
+ * Strong left/right weave on scroll — the main readable motion.
+ * Rest pose stays identity so hero framing (right side) is preserved.
  */
 export function useModelScroll(groupRef: React.RefObject<THREE.Group | null>) {
   const smoothed = useRef(0);
@@ -16,26 +16,22 @@ export function useModelScroll(groupRef: React.RefObject<THREE.Group | null>) {
     const { progress } = getScrollSnapshot();
     const target = Math.min(Math.max(progress, 0), 1);
 
-    // Snappy enough to feel tied to the wheel, soft enough to stay elegant
     smoothed.current = THREE.MathUtils.damp(
       smoothed.current,
       target,
-      7.5,
+      8.5,
       delta
     );
 
     const p = smoothed.current;
-    const wave = Math.sin(p * Math.PI * 2);
-    const wave2 = Math.sin(p * Math.PI * 3.2);
+    // Two clear left↔right sweeps across the page
+    const lateral = Math.sin(p * Math.PI * 2.0);
+    const accent = Math.sin(p * Math.PI * 4.0);
 
-    // Lateral weave across the viewport (identity at p=0)
-    groupRef.current.position.x = wave * 2.15 + wave2 * 0.35;
-    // Soft vertical drift with the page
-    groupRef.current.position.y = -p * 1.05 + Math.sin(p * Math.PI * 2.6) * 0.42;
-    // Depth pulse so text can pass in front / behind
-    groupRef.current.position.z = Math.sin(p * Math.PI * 2.1) * 1.15;
-    // Turn toward / away while scrolling
-    groupRef.current.rotation.y = wave * 0.78 + wave2 * 0.12;
-    groupRef.current.rotation.x = Math.sin(p * Math.PI * 1.5) * 0.08;
+    groupRef.current.position.x = lateral * 3.6 + accent * 0.55;
+    groupRef.current.position.y = Math.sin(p * Math.PI * 2.0) * 0.35;
+    groupRef.current.position.z = Math.sin(p * Math.PI * 2.0) * 0.85;
+    groupRef.current.rotation.y = lateral * 1.05 + accent * 0.15;
+    groupRef.current.rotation.x = Math.sin(p * Math.PI * 1.4) * 0.06;
   });
 }
