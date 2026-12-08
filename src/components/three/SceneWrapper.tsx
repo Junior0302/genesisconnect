@@ -14,13 +14,12 @@ const Scene = dynamic(() => import("./Scene"), {
 export default function SceneWrapper() {
   const [enabled, setEnabled] = useState(false);
   const pathname = usePathname();
-  const { setAssetsLoaded, setLoadProgress, currentState } = useTransition();
+  const { setAssetsLoaded, setLoadProgress } = useTransition();
 
   const isHome = pathname === "/" || /^\/(fr|en|zh)\/?$/.test(pathname);
 
-  // Warm Canvas during intro (hidden), reveal after Entrer
+  // Mount + show Canvas under the intro overlay so the bust is ready when Entrer opens
   const showScene = isHome && enabled;
-  const sceneVisible = currentState === "EXPERIENCE_RUNNING";
 
   useEffect(() => {
     if (!isHome) {
@@ -54,20 +53,19 @@ export default function SceneWrapper() {
 
     setLoadProgress(12);
 
+    // Warm GLB first — Entrer waits so the bust is already on screen behind the curtain
     void preloadModelWithProgress((pct) => {
       if (cancelled || finished) return;
-      // Map GLB bytes into the visible loader range
       setLoadProgress(Math.max(12, Math.min(96, Math.round(pct * 0.9 + 8))));
       if (pct >= 100) finish();
     })
       .then(() => finish())
       .catch(() => {
-        // Scene/useGLTF retries on mount — don't trap the intro
         finish();
       });
 
-    // Soft ceiling so Entrer always appears even on slow networks
-    const safety = window.setTimeout(finish, 4500);
+    // Soft ceiling if the network is very slow
+    const safety = window.setTimeout(finish, 8000);
 
     const onMotionChange = () => {
       if (!applyMotion()) finish();
@@ -98,9 +96,7 @@ export default function SceneWrapper() {
       />
       {showScene ? (
         <div
-          className={`pointer-events-none fixed inset-0 z-[10] transition-opacity duration-700 ease-out ${
-            sceneVisible ? "opacity-100" : "opacity-0"
-          }`}
+          className="pointer-events-none fixed inset-0 z-[10] opacity-100"
           aria-hidden
         >
           <Scene />
