@@ -38,29 +38,64 @@ function bakeShirtBlackMap(map: THREE.Texture): THREE.Texture {
   const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
   const data = imageData.data;
 
-  for (let i = 0; i < data.length; i += 4) {
+  // Soft shirt mask — hard skin/shirt cuts caused jagged collar artifacts
+  const shirtMask = new Float32Array(canvas.width * canvas.height);
+  for (let y = 0, p = 0; y < canvas.height; y++) {
+    for (let x = 0; x < canvas.width; x++, p++) {
+      const i = p * 4;
+      const r = data[i] / 255;
+      const g = data[i + 1] / 255;
+      const b = data[i + 2] / 255;
+      const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      const redBias = r - Math.max(g, b);
+
+      // 0 = peau, 1 = chemise (smooth)
+      let shirt = (lum - 0.18) / 0.38;
+      if (shirt < 0) shirt = 0;
+      else if (shirt > 1) shirt = 1;
+      // Redder / darker head stays skin even if mid-luma (collar zone)
+      if (redBias > 0.04 && lum < 0.4) shirt *= 0.15;
+      else if (redBias > 0.02 && lum < 0.32) shirt *= 0.4;
+      shirtMask[p] = shirt;
+    }
+  }
+
+  // Blur mask 1px to erase collar stair-steps
+  const blurred = new Float32Array(shirtMask.length);
+  const w = canvas.width;
+  const h = canvas.height;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let sum = 0;
+      let count = 0;
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          const nx = x + dx;
+          const ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+          sum += shirtMask[ny * w + nx];
+          count++;
+        }
+      }
+      blurred[y * w + x] = sum / count;
+    }
+  }
+
+  for (let p = 0; p < blurred.length; p++) {
+    const i = p * 4;
     const r = data[i] / 255;
     const g = data[i + 1] / 255;
     const b = data[i + 2] / 255;
     const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-    const redBias = r - Math.max(g, b);
-
-    // Head is darker / redder; fabric is brighter → chemise noire
-    const isSkin =
-      lum < 0.48 && (redBias > 0.008 || (r >= g && r >= b * 0.92 && lum < 0.42));
-
-    if (isSkin) {
-      const shade = 0.55 + lum * 1.15;
-      data[i] = Math.min(255, Math.round(SKIN_R * shade));
-      data[i + 1] = Math.min(255, Math.round(SKIN_G * shade));
-      data[i + 2] = Math.min(255, Math.round(SKIN_B * shade));
-    } else {
-      // Near-black with a whisper of fold detail
-      const fold = Math.min(20, Math.round(lum * 24));
-      data[i] = fold;
-      data[i + 1] = fold;
-      data[i + 2] = fold;
-    }
+    const shirt = blurred[p];
+    const skinShade = 0.55 + lum * 1.15;
+    const skinR = Math.min(255, SKIN_R * skinShade);
+    const skinG = Math.min(255, SKIN_G * skinShade);
+    const skinB = Math.min(255, SKIN_B * skinShade);
+    const fold = Math.min(18, lum * 22);
+    data[i] = Math.round(skinR * (1 - shirt) + fold * shirt);
+    data[i + 1] = Math.round(skinG * (1 - shirt) + fold * shirt);
+    data[i + 2] = Math.round(skinB * (1 - shirt) + fold * shirt);
   }
 
   ctx.putImageData(imageData, 0, 0);
