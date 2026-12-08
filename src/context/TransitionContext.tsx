@@ -86,6 +86,17 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     } catch {
       /* private mode */
     }
+    // Always start at the top — never restore a mid-page scroll
+    try {
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+      }
+    } catch {
+      /* ignore */
+    }
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
     setEntryResolved(true);
   }, []);
 
@@ -250,6 +261,17 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
             gsap.set(introOverlayRef.current, { display: "none" });
         }
         sessionStorage.setItem("hasEntered", "true");
+
+        // Land at the very top of the page after Entrer
+        const lenis = (
+          window as Window & {
+            __lenis?: { scrollTo: (v: number, opts?: { immediate?: boolean }) => void };
+          }
+        ).__lenis;
+        if (lenis?.scrollTo) lenis.scrollTo(0, { immediate: true });
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
     }
 
   }, [currentState, isTouchDevice]);
@@ -279,6 +301,13 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   };
 
   const onCurtainComplete = useCallback(() => {
+    const lenis = (
+      window as Window & {
+        __lenis?: { scrollTo: (v: number, opts?: { immediate?: boolean }) => void };
+      }
+    ).__lenis;
+    if (lenis?.scrollTo) lenis.scrollTo(0, { immediate: true });
+    window.scrollTo(0, 0);
     setCurrentState("EXPERIENCE_RUNNING");
   }, []);
 

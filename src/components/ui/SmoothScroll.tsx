@@ -18,6 +18,14 @@ export default function SmoothScroll() {
       return;
     }
 
+    try {
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+      }
+    } catch {
+      /* ignore */
+    }
+
     const lenis = new Lenis({
       duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -35,6 +43,10 @@ export default function SmoothScroll() {
       }
     ).__lenis = lenis;
 
+    // Boot at the top — never mid-page after load / intro
+    lenis.scrollTo(0, { immediate: true });
+    window.scrollTo(0, 0);
+
     const publishScroll = () => {
       const limit = Math.max(lenis.limit || 1, 1);
       setScrollSnapshot({
@@ -48,10 +60,30 @@ export default function SmoothScroll() {
     lenis.on("scroll", publishScroll);
     publishScroll();
 
+    let wasPending =
+      document.documentElement.dataset.intro !== "ready";
+
     const syncIntroLock = () => {
       const pending = document.documentElement.dataset.intro === "pending";
-      if (pending) lenis.stop();
-      else lenis.start();
+      if (pending) {
+        wasPending = true;
+        lenis.stop();
+        lenis.scrollTo(0, { immediate: true });
+        window.scrollTo(0, 0);
+        return;
+      }
+
+      // Only snap to top when leaving the intro — not on later attribute noise
+      if (wasPending) {
+        wasPending = false;
+        lenis.scrollTo(0, { immediate: true });
+        window.scrollTo(0, 0);
+        lenis.start();
+        requestAnimationFrame(() => ScrollTrigger.refresh());
+        return;
+      }
+
+      lenis.start();
     };
 
     syncIntroLock();
