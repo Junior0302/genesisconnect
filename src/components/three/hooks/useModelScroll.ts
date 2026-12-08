@@ -4,8 +4,8 @@ import { useRef } from "react";
 import { getScrollSnapshot } from "../scrollBus";
 
 /**
- * Strong left/right weave on scroll — the main readable motion.
- * Rest pose stays identity so hero framing (right side) is preserved.
+ * Subtle left/right weave — enough to slip in front of a few z-0 text blocks
+ * without covering the whole page.
  */
 export function useModelScroll(groupRef: React.RefObject<THREE.Group | null>) {
   const smoothed = useRef(0);
@@ -19,19 +19,20 @@ export function useModelScroll(groupRef: React.RefObject<THREE.Group | null>) {
     smoothed.current = THREE.MathUtils.damp(
       smoothed.current,
       target,
-      8.5,
+      7.2,
       delta
     );
 
     const p = smoothed.current;
-    // Two clear left↔right sweeps across the page
     const lateral = Math.sin(p * Math.PI * 2.0);
-    const accent = Math.sin(p * Math.PI * 4.0);
+    const accent = Math.sin(p * Math.PI * 3.4);
 
-    groupRef.current.position.x = lateral * 3.6 + accent * 0.55;
-    groupRef.current.position.y = Math.sin(p * Math.PI * 2.0) * 0.35;
-    groupRef.current.position.z = Math.sin(p * Math.PI * 2.0) * 0.85;
-    groupRef.current.rotation.y = lateral * 1.05 + accent * 0.15;
-    groupRef.current.rotation.x = Math.sin(p * Math.PI * 1.4) * 0.06;
+    // Moderate lateral — centered hero, light weave
+    groupRef.current.position.x = lateral * 2.4 + accent * 0.4;
+    groupRef.current.position.y = Math.sin(p * Math.PI * 2.0) * 0.28;
+    // Depth pulse supports the CSS z-layering (devant / derrière)
+    groupRef.current.position.z = Math.sin(p * Math.PI * 2.0) * 1.05;
+    groupRef.current.rotation.y = lateral * 0.72 + accent * 0.1;
+    groupRef.current.rotation.x = Math.sin(p * Math.PI * 1.4) * 0.05;
   });
 }

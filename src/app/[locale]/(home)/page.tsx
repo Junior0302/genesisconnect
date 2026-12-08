@@ -220,8 +220,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* IMMERSION — content stays readable above the bust */}
-      <section className="relative z-20 px-5 py-16 sm:px-6 md:px-10 md:py-28">
+      {/* IMMERSION — soft behind-pass: bust slips in front briefly */}
+      <section className="relative z-0 px-5 py-16 sm:px-6 md:px-10 md:py-28">
         <div className="reveal-text mx-auto max-w-4xl text-center [text-shadow:0_2px_28px_rgba(42,28,21,0.85)]">
           <h2 className="mb-6 text-[10px] uppercase tracking-[0.28em] text-[#FAF9F6]/60 sm:mb-8 sm:text-[11px]">
             {t("Immersion.label")}
