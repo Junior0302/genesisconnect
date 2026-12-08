@@ -12,78 +12,78 @@ export default function HelpPage() {
 
   const content = {
     fr: {
-      eyebrow: "Help",
+      eyebrow: "Aide",
       title: "Soutenir les projets qui méritent d'exister.",
       description:
-        "Genesis Connect souhaite aider les nouveaux entrepreneurs, petites entreprises, associations et structures a faible budget avec un accompagnement numerique clair, humain et realiste.",
+        "Genesis Connect souhaite aider les nouveaux entrepreneurs, petites entreprises, associations et structures à faible budget avec un accompagnement numérique clair, humain et réaliste.",
       whyTitle: "Pourquoi Genesis Connect aide certains projets",
       whyText:
-        "Chez Genesis Connect, nous savons que certaines idees ont du potentiel mais peu de moyens. Le programme Help est ne de cette conviction : rendre la technologie accessible, utile et durable pour les petites structures.",
+        "Chez Genesis Connect, nous savons que certaines idées ont du potentiel mais peu de moyens. Le programme Aide est né de cette conviction : rendre la technologie accessible, utile et durable pour les petites structures.",
       engagementTitle: "Notre engagement",
       engagementText:
-        "Nous cherchons a proposer un accompagnement proportionne au contexte du projet : diagnostic, priorisation, cadre simple, solutions pragmatiques, et niveau d'exigence professionnel.",
+        "Nous cherchons à proposer un accompagnement proportionné au contexte du projet : diagnostic, priorisation, cadre simple, solutions pragmatiques, et niveau d'exigence professionnel.",
       eligibilityTitle: "Qui peut candidater",
       eligibility: [
         "Nouveaux entrepreneurs en phase de lancement",
-        "Petites entreprises avec besoin de structuration numerique",
-        "Associations et structures d'interet local",
-        "Projets utiles avec budget limite mais ambition serieuse",
+        "Petites entreprises avec besoin de structuration numérique",
+        "Associations et structures d'intérêt local",
+        "Projets utiles avec budget limité mais ambition sérieuse",
       ],
       supportTitle: "Projets que nous souhaitons soutenir",
       supportProjects: [
-        "Mise en place d'une presence web professionnelle",
-        "Creation d'un site vitrine clair et credible",
-        "Refonte digitale d'une presence existante",
-        "Accompagnement a la conception d'une experience web premium",
+        "Mise en place d'une présence web professionnelle",
+        "Création d'un site vitrine clair et crédible",
+        "Refonte digitale d'une présence existante",
+        "Accompagnement à la conception d'une expérience web premium",
       ],
       applyTitle: "Comment candidater",
       applySteps: [
-        "Prepare un email structure avec les informations ci-dessous.",
-        "Explique ton besoin principal et ton contexte (budget / delais / contraintes).",
+        "Prépare un email structuré avec les informations ci-dessous.",
+        "Explique ton besoin principal et ton contexte (budget / délais / contraintes).",
         "Envoie ta demande via le bouton email ci-dessous.",
       ],
       criteriaTitle: "Critères de sélection",
       conditions: [
-        "Le besoin doit etre reel, concret et explicable.",
-        "Le projet doit avoir une utilite claire ou un potentiel de structuration durable.",
-        "Le budget n'a pas besoin d'etre eleve, mais il doit etre annonce honnêtement.",
-        "Les delais, les contraintes et les attentes doivent etre precises.",
+        "Le besoin doit être réel, concret et explicable.",
+        "Le projet doit avoir une utilité claire ou un potentiel de structuration durable.",
+        "Le budget n'a pas besoin d'être élevé, mais il doit être annoncé honnêtement.",
+        "Les délais, les contraintes et les attentes doivent être précisés.",
       ],
-      formTitle: "Informations a fournir",
+      formTitle: "Informations à fournir",
       formLead:
-        "Pour etudier une demande d'accompagnement, nous avons besoin d'un minimum de contexte afin de te repondre utilement.",
+        "Pour étudier une demande d'accompagnement, nous avons besoin d'un minimum de contexte afin de te répondre utilement.",
       formItems: [
         "Nom",
-        "Prenom",
+        "Prénom",
         "Entreprise",
-        "Secteur d'activite",
-        "Presentation du projet",
+        "Secteur d'activité",
+        "Présentation du projet",
         "Histoire du projet",
         "Besoins",
         "Objectifs",
         "Budget disponible",
-        "Delais souhaites",
+        "Délais souhaités",
       ],
-      faqTitle: "Questions frequentes",
+      faqTitle: "Questions fréquentes",
       faq: [
         {
-          question: "Le programme est-il reserve aux structures avec un gros budget ?",
+          question: "Le programme est-il réservé aux structures avec un gros budget ?",
           answer:
-            "Non. Cette page existe justement pour les structures qui ont un besoin reel mais un budget encadre. L'important est la clarte du besoin, la coherence du projet et la faisabilite.",
+            "Non. Cette page existe justement pour les structures qui ont un besoin réel mais un budget encadré. L'important est la clarté du besoin, la cohérence du projet et la faisabilité.",
         },
         {
-          question: "Quels types de besoins peuvent etre traites ?",
+          question: "Quels types de besoins peuvent être traités ?",
           answer:
-            "Creation de site internet, refonte digitale, plateforme web sur mesure et cadrage d'une presence premium.",
+            "Création de site internet, refonte digitale, plateforme web sur mesure et cadrage d'une présence premium.",
         },
         {
           question: "Comment faire une demande ?",
           answer:
-            "Le plus simple est d'envoyer un email structure avec les informations demandees. Cela nous permet d'analyser rapidement la situation et de repondre proprement.",
+            "Le plus simple est d'envoyer un email structuré avec les informations demandées. Cela nous permet d'analyser rapidement la situation et de répondre proprement.",
         },
       ],
       ctaTitle: "Prêt à clarifier la suite ?",
-      ctaText: "Parle-nous de ta situation. On te repond avec une proposition claire, un niveau de priorite et les prochaines etapes.",
+      ctaText: "Parle-nous de ta situation. On te répond avec une proposition claire, un niveau de priorité et les prochaines étapes.",
       ctaButton: "Demander de l'aide",
     },
     en: {
@@ -250,8 +250,8 @@ export default function HelpPage() {
   const mailtoHref = `mailto:${helpEmail}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
 
   return (
-    <div className="min-h-screen bg-[#2A1C15] px-6 pb-20 pt-36 text-[#FAF9F6] md:px-12">
-      <div className="mx-auto max-w-6xl">
+    <div className="relative z-10 min-h-screen bg-[#2A1C15] px-6 pb-20 pt-36 text-[#FAF9F6] md:px-12">
+      <div className="relative z-10 mx-auto max-w-6xl">
         <div className="max-w-3xl">
           <p className="text-xs uppercase tracking-[0.3em] text-[#FAF9F6]/45">{page.eyebrow}</p>
           <h1 className="mt-6 font-serif text-4xl leading-tight md:text-6xl">{page.title}</h1>

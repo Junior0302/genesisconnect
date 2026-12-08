@@ -466,9 +466,9 @@ export const pageSeo: Record<
   "/help": {
     fr: {
       title:
-        "Help | Accompagnement numerique pour entrepreneurs, petites entreprises et associations",
+        "Aide | Accompagnement numérique pour entrepreneurs, petites entreprises et associations",
       description:
-        "Genesis Connect aide les nouveaux entrepreneurs, petites entreprises et associations avec un accompagnement accessible, humain et structure sur les besoins informatiques, web, SEO et transformation numerique.",
+        "Genesis Connect aide les nouveaux entrepreneurs, petites entreprises et associations avec un accompagnement accessible, humain et structuré sur les besoins informatiques, web, SEO et transformation numérique.",
     },
     en: {
       title:

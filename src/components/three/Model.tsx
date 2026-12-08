@@ -10,9 +10,9 @@ import { useModelIdle } from "./hooks/useModelIdle";
 import { useModelScroll } from "./hooks/useModelScroll";
 import { MODEL_URL } from "./preloadModel";
 
-const SKIN_R = 74;
-const SKIN_G = 50;
-const SKIN_B = 36;
+const SKIN_R = 138;
+const SKIN_G = 92;
+const SKIN_B = 64;
 
 /**
  * Bake shirt→black / head→brown into the albedo so lighting can't wash it out.
@@ -45,17 +45,18 @@ function bakeShirtBlackMap(map: THREE.Texture): THREE.Texture {
     const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
     const redBias = r - Math.max(g, b);
 
-    // Dark + reddish → peau ; everything brighter → chemise noire
-    const isSkin = lum < 0.38 && redBias > 0.015;
+    // Head is darker / redder; fabric is brighter → chemise noire
+    const isSkin =
+      lum < 0.48 && (redBias > 0.008 || (r >= g && r >= b * 0.92 && lum < 0.42));
 
     if (isSkin) {
-      const shade = 0.45 + lum * 1.1;
+      const shade = 0.55 + lum * 1.15;
       data[i] = Math.min(255, Math.round(SKIN_R * shade));
       data[i + 1] = Math.min(255, Math.round(SKIN_G * shade));
       data[i + 2] = Math.min(255, Math.round(SKIN_B * shade));
     } else {
-      // Near-black with a whisper of fold detail (never leaves black family)
-      const fold = Math.min(22, Math.round(lum * 28));
+      // Near-black with a whisper of fold detail
+      const fold = Math.min(20, Math.round(lum * 24));
       data[i] = fold;
       data[i + 1] = fold;
       data[i + 2] = fold;
@@ -88,10 +89,11 @@ function prepareMaterials(root: THREE.Object3D) {
       if (!mat || !("color" in mat)) return mat;
       const std = (mat as THREE.MeshStandardMaterial).clone();
 
-      std.color.set("#000000");
+      // Keep white multiply so baked brown skin stays visible (black would crush it)
+      std.color.set("#ffffff");
       std.metalness = 0;
-      std.roughness = 0.92;
-      std.envMapIntensity = 0.08;
+      std.roughness = 0.86;
+      std.envMapIntensity = 0.12;
       std.side = THREE.FrontSide;
 
       // Kill any leftover custom shaders from earlier attempts
@@ -142,12 +144,17 @@ export default function Model(props: ThreeElements["group"]) {
 
   useEffect(() => {
     const handleResize = () => {
-      const isMobile = window.innerWidth < 768;
-      setScale(isMobile ? MODEL_CONFIG.scaleMobile : MODEL_CONFIG.scale);
-      const nextPosition = isMobile
-        ? MODEL_CONFIG.positionMobile
-        : MODEL_CONFIG.position;
-      setPosition([...nextPosition] as [number, number, number]);
+      const w = window.innerWidth;
+      if (w < 768) {
+        setScale(MODEL_CONFIG.scaleMobile);
+        setPosition([...MODEL_CONFIG.positionMobile] as [number, number, number]);
+      } else if (w < 1024) {
+        setScale(MODEL_CONFIG.scaleTablet);
+        setPosition([...MODEL_CONFIG.positionTablet] as [number, number, number]);
+      } else {
+        setScale(MODEL_CONFIG.scale);
+        setPosition([...MODEL_CONFIG.position] as [number, number, number]);
+      }
       setRotation([...MODEL_CONFIG.rotation] as [number, number, number]);
     };
 

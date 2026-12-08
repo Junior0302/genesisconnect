@@ -90,10 +90,13 @@ export default function SceneWrapper() {
 
   return (
     <>
-      <div
-        className="pointer-events-none fixed inset-0 z-0 bg-[#2A1C15]"
-        aria-hidden
-      />
+      {/* Home only — on other pages this fixed layer hid the content (Aide, etc.) */}
+      {isHome ? (
+        <div
+          className="pointer-events-none fixed inset-0 z-0 bg-[#2A1C15]"
+          aria-hidden
+        />
+      ) : null}
       {showScene ? (
         <div
           className="pointer-events-none fixed inset-0 z-[10] opacity-100"

@@ -119,35 +119,35 @@ const content: Record<ServicesLocale, ServicesSiteContent> = {
     },
     home: {
       eyebrow: "Genesis Services",
-      title: "L'expertise numerique claire, structuree et actionnable.",
-      subtitle: "Un site dedie aux services.",
+      title: "L'expertise numérique claire, structurée et actionnable.",
+      subtitle: "Un site dédié aux services.",
       description:
-        "Genesis Services concentre l'ensemble de l'offre expertise : site internet, developpement, support IT, SEO local, cloud, cybersecurite, reseaux et experiences digitales avancees.",
+        "Genesis Services concentre l'ensemble de l'offre expertise : site internet, développement, support IT, SEO local, cloud, cybersécurité, réseaux et expériences digitales avancées.",
       primaryCta: "Demander un diagnostic",
       secondaryCta: "Voir les domaines",
       needsTitle: "Besoins couverts",
       needs: [
         {
-          title: "Visibilite et image",
-          text: "Creation de sites internet, refonte, SEO local et mise en valeur de l'offre.",
+          title: "Visibilité et image",
+          text: "Création de sites internet, refonte, SEO local et mise en valeur de l'offre.",
         },
         {
           title: "Outils et plateforme",
-          text: "Developpement web, outils metier, automatisation et experiences sur mesure.",
+          text: "Développement web, outils métier, automatisation et expériences sur mesure.",
         },
         {
           title: "IT et organisation",
-          text: "Depannage, maintenance, cloud, reseaux et structuration technique du quotidien.",
+          text: "Dépannage, maintenance, cloud, réseaux et structuration technique du quotidien.",
         },
         {
-          title: "Protection et fiabilite",
-          text: "Cybersecurite, sauvegarde, hygiene numerique et reduction des risques.",
+          title: "Protection et fiabilité",
+          text: "Cybersécurité, sauvegarde, hygiène numérique et réduction des risques.",
         },
       ],
       servicesTitle: "Domaines d'intervention",
       servicesLead:
-        "Chaque domaine dispose d'une page dediee, d'un langage plus direct et d'un parcours de contact plus simple.",
-      methodTitle: "Notre methode",
+        "Chaque domaine dispose d'une page dédiée, d'un langage plus direct et d'un parcours de contact plus simple.",
+      methodTitle: "Notre méthode",
       method: [
         {
           title: "Diagnostic",
@@ -254,7 +254,7 @@ const content: Record<ServicesLocale, ServicesSiteContent> = {
       cta: "Voir le domaine",
     },
     common: {
-      discover: "Decouvrir",
+      discover: "Découvrir",
       deliverables: "Livrables",
       audience: "Pour qui",
       process: "Processus",
