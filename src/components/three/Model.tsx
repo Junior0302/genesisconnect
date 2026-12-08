@@ -14,8 +14,39 @@ const SKIN_R = 138;
 const SKIN_G = 92;
 const SKIN_B = 64;
 
+function blurMask(
+  src: Float32Array,
+  w: number,
+  h: number,
+  passes: number
+): Float32Array {
+  let cur = src;
+  for (let pass = 0; pass < passes; pass++) {
+    const next = new Float32Array(cur.length);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        let sum = 0;
+        let count = 0;
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            const nx = x + dx;
+            const ny = y + dy;
+            if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+            sum += cur[ny * w + nx];
+            count++;
+          }
+        }
+        next[y * w + x] = sum / count;
+      }
+    }
+    cur = next;
+  }
+  return cur;
+}
+
 /**
- * Bake shirt→black / head→brown into the albedo so lighting can't wash it out.
+ * Bake chemise noire + peau marron.
+ * Soft mask + extra blur kills jagged collar artifacts.
  */
 function bakeShirtBlackMap(map: THREE.Texture): THREE.Texture {
   const img = map.image as
@@ -37,49 +68,37 @@ function bakeShirtBlackMap(map: THREE.Texture): THREE.Texture {
   ctx.drawImage(img as CanvasImageSource, 0, 0);
   const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
   const data = imageData.data;
-
-  // Soft shirt mask — hard skin/shirt cuts caused jagged collar artifacts
-  const shirtMask = new Float32Array(canvas.width * canvas.height);
-  for (let y = 0, p = 0; y < canvas.height; y++) {
-    for (let x = 0; x < canvas.width; x++, p++) {
-      const i = p * 4;
-      const r = data[i] / 255;
-      const g = data[i + 1] / 255;
-      const b = data[i + 2] / 255;
-      const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-      const redBias = r - Math.max(g, b);
-
-      // 0 = peau, 1 = chemise (smooth)
-      let shirt = (lum - 0.18) / 0.38;
-      if (shirt < 0) shirt = 0;
-      else if (shirt > 1) shirt = 1;
-      // Redder / darker head stays skin even if mid-luma (collar zone)
-      if (redBias > 0.04 && lum < 0.4) shirt *= 0.15;
-      else if (redBias > 0.02 && lum < 0.32) shirt *= 0.4;
-      shirtMask[p] = shirt;
-    }
-  }
-
-  // Blur mask 1px to erase collar stair-steps
-  const blurred = new Float32Array(shirtMask.length);
   const w = canvas.width;
   const h = canvas.height;
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      let sum = 0;
-      let count = 0;
-      for (let dy = -1; dy <= 1; dy++) {
-        for (let dx = -1; dx <= 1; dx++) {
-          const nx = x + dx;
-          const ny = y + dy;
-          if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
-          sum += shirtMask[ny * w + nx];
-          count++;
-        }
-      }
-      blurred[y * w + x] = sum / count;
+
+  const shirtMask = new Float32Array(w * h);
+  for (let p = 0; p < shirtMask.length; p++) {
+    const i = p * 4;
+    const r = data[i] / 255;
+    const g = data[i + 1] / 255;
+    const b = data[i + 2] / 255;
+    const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    const redBias = r - Math.max(g, b);
+    const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+
+    // Default: brighter = chemise
+    let shirt = (lum - 0.16) / 0.4;
+    if (shirt < 0) shirt = 0;
+    else if (shirt > 1) shirt = 1;
+
+    // Grey / low-chroma fabric (collar, buttons area) → force shirt black
+    if (chroma < 0.14 && lum > 0.12 && lum < 0.62) {
+      shirt = Math.max(shirt, 0.92);
     }
+
+    // Head / neck skin: redder, keep brown
+    if (redBias > 0.05 && lum < 0.36) shirt *= 0.08;
+    else if (redBias > 0.025 && lum < 0.28) shirt *= 0.25;
+
+    shirtMask[p] = shirt;
   }
+
+  const blurred = blurMask(shirtMask, w, h, 3);
 
   for (let p = 0; p < blurred.length; p++) {
     const i = p * 4;
@@ -92,7 +111,8 @@ function bakeShirtBlackMap(map: THREE.Texture): THREE.Texture {
     const skinR = Math.min(255, SKIN_R * skinShade);
     const skinG = Math.min(255, SKIN_G * skinShade);
     const skinB = Math.min(255, SKIN_B * skinShade);
-    const fold = Math.min(18, lum * 22);
+    // Collar must stay deep black — almost no fold lift
+    const fold = Math.min(12, lum * 14);
     data[i] = Math.round(skinR * (1 - shirt) + fold * shirt);
     data[i + 1] = Math.round(skinG * (1 - shirt) + fold * shirt);
     data[i + 2] = Math.round(skinB * (1 - shirt) + fold * shirt);
@@ -118,20 +138,24 @@ function prepareMaterials(root: THREE.Object3D) {
     mesh.castShadow = false;
     mesh.receiveShadow = false;
     mesh.frustumCulled = false;
+    // Reduce neck/collar z-fight sparkle
+    mesh.renderOrder = 1;
 
     const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
     const nextMats = mats.map((mat) => {
       if (!mat || !("color" in mat)) return mat;
       const std = (mat as THREE.MeshStandardMaterial).clone();
 
-      // Keep white multiply so baked brown skin stays visible (black would crush it)
       std.color.set("#ffffff");
       std.metalness = 0;
-      std.roughness = 0.86;
-      std.envMapIntensity = 0.12;
+      std.roughness = 0.88;
+      std.envMapIntensity = 0.1;
       std.side = THREE.FrontSide;
+      std.polygonOffset = true;
+      std.polygonOffsetFactor = 1;
+      std.polygonOffsetUnits = 1;
+      std.depthWrite = true;
 
-      // Kill any leftover custom shaders from earlier attempts
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       delete (std as any).onBeforeCompile;
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -179,11 +203,11 @@ export default function Model(props: ThreeElements["group"]) {
 
   useEffect(() => {
     const handleResize = () => {
-      const w = window.innerWidth;
-      if (w < 768) {
+      const width = window.innerWidth;
+      if (width < 768) {
         setScale(MODEL_CONFIG.scaleMobile);
         setPosition([...MODEL_CONFIG.positionMobile] as [number, number, number]);
-      } else if (w < 1024) {
+      } else if (width < 1024) {
         setScale(MODEL_CONFIG.scaleTablet);
         setPosition([...MODEL_CONFIG.positionTablet] as [number, number, number]);
       } else {
