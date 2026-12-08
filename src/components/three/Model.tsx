@@ -10,21 +10,21 @@ import { useModelIdle } from "./hooks/useModelIdle";
 import { useModelScroll } from "./hooks/useModelScroll";
 import { MODEL_URL } from "./preloadModel";
 
-/** Chemise quasi noire + peau marron (même material Meshy). */
-const SHIRT_DARK = new THREE.Color("#0C0A09");
+/** Chemise noire + peau marron (même material Meshy). */
+const SHIRT_BLACK = new THREE.Color("#000000");
 const SKIN_BROWN = new THREE.Color("#4A3224");
 
 function forceBrownBody(mat: THREE.MeshStandardMaterial) {
-  mat.color.copy(SHIRT_DARK);
+  mat.color.copy(SHIRT_BLACK);
   mat.onBeforeCompile = (shader) => {
-    shader.uniforms.uShirtDark = { value: SHIRT_DARK };
+    shader.uniforms.uShirtBlack = { value: SHIRT_BLACK };
     shader.uniforms.uSkinBrown = { value: SKIN_BROWN };
     shader.fragmentShader = shader.fragmentShader
       .replace(
         "#include <common>",
         /* glsl */ `
         #include <common>
-        uniform vec3 uShirtDark;
+        uniform vec3 uShirtBlack;
         uniform vec3 uSkinBrown;
         `
       )
@@ -34,20 +34,21 @@ function forceBrownBody(mat: THREE.MeshStandardMaterial) {
         #include <map_fragment>
         {
           float lum = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-          // Fabric is bright → force near-black shirt; head stays marron
-          float shirtMask = smoothstep(0.22, 0.48, lum);
-          float skinMask = 1.0 - smoothstep(0.1, 0.42, lum);
+          // Bright fabric → pure black shirt; darker head → peau marron
+          float shirtMask = smoothstep(0.18, 0.42, lum);
+          float skinMask = 1.0 - smoothstep(0.08, 0.38, lum);
 
-          vec3 shirt = uShirtDark * (0.85 + lum * 0.2);
           vec3 skin = uSkinBrown * (0.5 + lum * 0.9);
 
           diffuseColor.rgb = mix(diffuseColor.rgb, skin, skinMask * 0.94);
-          diffuseColor.rgb = mix(diffuseColor.rgb, shirt, shirtMask * 0.99);
+          // Hard black — keep only a tiny fabric fold hint
+          diffuseColor.rgb = mix(diffuseColor.rgb, uShirtBlack, shirtMask);
+          diffuseColor.rgb = mix(diffuseColor.rgb, uShirtBlack * (0.08 + lum * 0.12), shirtMask * 0.35);
         }
         `
       );
   };
-  mat.customProgramCacheKey = () => "shirt-near-black-skin-v4";
+  mat.customProgramCacheKey = () => "shirt-pure-black-skin-v5";
 }
 
 function prepareMaterials(root: THREE.Object3D) {
@@ -63,9 +64,9 @@ function prepareMaterials(root: THREE.Object3D) {
       if (!mat || !("color" in mat)) continue;
       const std = mat as THREE.MeshStandardMaterial;
 
-      std.metalness = 0.02;
-      std.roughness = 0.82;
-      std.envMapIntensity = 0.22;
+      std.metalness = 0.01;
+      std.roughness = 0.88;
+      std.envMapIntensity = 0.15;
       std.side = THREE.FrontSide;
       forceBrownBody(std);
 
