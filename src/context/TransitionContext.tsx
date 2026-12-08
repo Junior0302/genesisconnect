@@ -108,14 +108,14 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     }
   }, [isHome, assetsLoaded]);
 
-  // Soft safety net — intro no longer waits on the heavy GLB
+  // Soft safety — wait for SceneWrapper GLB warm-up (bust ready under curtain)
   useEffect(() => {
     if (!entryResolved || currentState !== "LOADING_ASSETS") return;
     if (!isHome) return;
     const timer = window.setTimeout(() => {
       setLoadProgressState(100);
       setAssetsLoaded(true);
-    }, 2500);
+    }, 9000);
     return () => window.clearTimeout(timer);
   }, [entryResolved, currentState, isHome]);
 
