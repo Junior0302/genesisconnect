@@ -155,7 +155,7 @@ export default function Home() {
       {/* HERO — priorité lisibilité mobile */}
       {/* z-20 above canvas (z-10); z-0 sections stay behind the bust */}
       <section className="relative z-20 flex min-h-[100svh] flex-col justify-center px-5 pb-12 pt-24 sm:px-6 md:px-10 md:pb-20 md:pt-28">
-        <div className="relative z-20 mx-auto w-full max-w-6xl text-center md:text-left md:pr-[42%] lg:pr-0">
+        <div className="relative z-20 mx-auto w-full max-w-6xl text-center md:text-left md:pr-[36%]">
           <p className="hero-text-1 mb-4 text-[10px] uppercase tracking-[0.22em] text-[#FAF9F6]/62 [text-shadow:0_2px_22px_rgba(42,28,21,0.9)] sm:mb-5 sm:text-[11px] sm:tracking-[0.24em]">
             {t("Hero.kicker")}
           </p>

@@ -76,10 +76,22 @@ export default function SmoothScroll() {
       // Only snap to top when leaving the intro — not on later attribute noise
       if (wasPending) {
         wasPending = false;
-        lenis.scrollTo(0, { immediate: true });
-        window.scrollTo(0, 0);
         lenis.start();
-        requestAnimationFrame(() => ScrollTrigger.refresh());
+        const pinToTop = () => {
+          lenis.scrollTo(0, { immediate: true });
+          window.scrollTo(0, 0);
+          document.documentElement.scrollTop = 0;
+          document.body.scrollTop = 0;
+        };
+        pinToTop();
+        // ScrollTrigger.refresh can shove the page to a pin/footer — re-pin after
+        requestAnimationFrame(() => {
+          ScrollTrigger.refresh();
+          pinToTop();
+          requestAnimationFrame(pinToTop);
+          window.setTimeout(pinToTop, 50);
+          window.setTimeout(pinToTop, 200);
+        });
         return;
       }
 

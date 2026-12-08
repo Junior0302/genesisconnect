@@ -4,8 +4,7 @@ import { useRef } from "react";
 import { getScrollSnapshot } from "../scrollBus";
 
 /**
- * Weave through the page, then clearly return to the standing opening pose
- * before the bottom of the page (same rest as p=0).
+ * Gentle Lenis weave — returns to the standing opening pose near page end.
  */
 export function useModelScroll(groupRef: React.RefObject<THREE.Group | null>) {
   const smoothed = useRef(0);
@@ -19,32 +18,23 @@ export function useModelScroll(groupRef: React.RefObject<THREE.Group | null>) {
     smoothed.current = THREE.MathUtils.damp(
       smoothed.current,
       target,
-      8,
+      2.6,
       delta
     );
 
     const p = smoothed.current;
-
-    // Full weave in the first ~80%, then hard rest (standing like the start)
-    const weaveSpan = 0.8;
+    // Weave for most of the page, rest (opening pose) for the last stretch
+    const weaveSpan = 0.82;
     const local = Math.min(p / weaveSpan, 1);
     const envelope = p >= weaveSpan ? 0 : Math.sin(local * Math.PI);
 
-    const lateral = Math.sin(local * Math.PI * 2);
-    const accent = Math.sin(local * Math.PI * 4);
-
     groupRef.current.position.x =
-      envelope * (lateral * 2.4 + accent * 0.35);
-    groupRef.current.position.y = envelope * Math.sin(local * Math.PI * 2) * 0.28;
-    groupRef.current.position.z = envelope * Math.sin(local * Math.PI * 2) * 1.0;
+      envelope * Math.sin(local * Math.PI * 2) * 1.35;
+    groupRef.current.position.y =
+      envelope * Math.sin(local * Math.PI * 2.4) * 0.35;
+    groupRef.current.position.z =
+      envelope * Math.sin(local * Math.PI * 1.8) * 0.65;
     groupRef.current.rotation.y =
-      envelope * (lateral * 0.72 + accent * 0.08);
-    groupRef.current.rotation.x =
-      envelope * Math.sin(local * Math.PI * 2) * 0.05;
-
-    // Expose rest factor for idle damping (1 = standing still like opening)
-    (
-      groupRef.current as THREE.Group & { userData: { scrollRest?: number } }
-    ).userData.scrollRest = 1 - envelope;
+      envelope * Math.sin(local * Math.PI * 2) * 0.5;
   });
 }
