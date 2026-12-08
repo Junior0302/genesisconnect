@@ -10,45 +10,69 @@ import { useModelIdle } from "./hooks/useModelIdle";
 import { useModelScroll } from "./hooks/useModelScroll";
 import { MODEL_URL } from "./preloadModel";
 
-/** Chemise noire + peau marron (même material Meshy). */
-const SHIRT_BLACK = new THREE.Color("#000000");
-const SKIN_BROWN = new THREE.Color("#4A3224");
+const SKIN_R = 74;
+const SKIN_G = 50;
+const SKIN_B = 36;
 
-function forceBrownBody(mat: THREE.MeshStandardMaterial) {
-  mat.color.copy(SHIRT_BLACK);
-  mat.onBeforeCompile = (shader) => {
-    shader.uniforms.uShirtBlack = { value: SHIRT_BLACK };
-    shader.uniforms.uSkinBrown = { value: SKIN_BROWN };
-    shader.fragmentShader = shader.fragmentShader
-      .replace(
-        "#include <common>",
-        /* glsl */ `
-        #include <common>
-        uniform vec3 uShirtBlack;
-        uniform vec3 uSkinBrown;
-        `
-      )
-      .replace(
-        "#include <map_fragment>",
-        /* glsl */ `
-        #include <map_fragment>
-        {
-          float lum = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-          // Bright fabric → pure black shirt; darker head → peau marron
-          float shirtMask = smoothstep(0.18, 0.42, lum);
-          float skinMask = 1.0 - smoothstep(0.08, 0.38, lum);
+/**
+ * Bake shirt→black / head→brown into the albedo so lighting can't wash it out.
+ */
+function bakeShirtBlackMap(map: THREE.Texture): THREE.Texture {
+  const img = map.image as
+    | HTMLImageElement
+    | HTMLCanvasElement
+    | ImageBitmap
+    | undefined;
 
-          vec3 skin = uSkinBrown * (0.5 + lum * 0.9);
+  if (!img || !("width" in img) || !img.width || !img.height) {
+    return map;
+  }
 
-          diffuseColor.rgb = mix(diffuseColor.rgb, skin, skinMask * 0.94);
-          // Hard black — keep only a tiny fabric fold hint
-          diffuseColor.rgb = mix(diffuseColor.rgb, uShirtBlack, shirtMask);
-          diffuseColor.rgb = mix(diffuseColor.rgb, uShirtBlack * (0.08 + lum * 0.12), shirtMask * 0.35);
-        }
-        `
-      );
-  };
-  mat.customProgramCacheKey = () => "shirt-pure-black-skin-v5";
+  const canvas = document.createElement("canvas");
+  canvas.width = img.width;
+  canvas.height = img.height;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) return map;
+
+  ctx.drawImage(img as CanvasImageSource, 0, 0);
+  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const data = imageData.data;
+
+  for (let i = 0; i < data.length; i += 4) {
+    const r = data[i] / 255;
+    const g = data[i + 1] / 255;
+    const b = data[i + 2] / 255;
+    const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    const redBias = r - Math.max(g, b);
+
+    // Dark + reddish → peau ; everything brighter → chemise noire
+    const isSkin = lum < 0.38 && redBias > 0.015;
+
+    if (isSkin) {
+      const shade = 0.45 + lum * 1.1;
+      data[i] = Math.min(255, Math.round(SKIN_R * shade));
+      data[i + 1] = Math.min(255, Math.round(SKIN_G * shade));
+      data[i + 2] = Math.min(255, Math.round(SKIN_B * shade));
+    } else {
+      // Near-black with a whisper of fold detail (never leaves black family)
+      const fold = Math.min(22, Math.round(lum * 28));
+      data[i] = fold;
+      data[i + 1] = fold;
+      data[i + 2] = fold;
+    }
+  }
+
+  ctx.putImageData(imageData, 0, 0);
+
+  const baked = new THREE.CanvasTexture(canvas);
+  baked.colorSpace = THREE.SRGBColorSpace;
+  baked.flipY = map.flipY;
+  baked.wrapS = map.wrapS;
+  baked.wrapT = map.wrapT;
+  baked.magFilter = map.magFilter;
+  baked.minFilter = map.minFilter;
+  baked.needsUpdate = true;
+  return baked;
 }
 
 function prepareMaterials(root: THREE.Object3D) {
@@ -60,22 +84,31 @@ function prepareMaterials(root: THREE.Object3D) {
     mesh.frustumCulled = false;
 
     const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-    for (const mat of mats) {
-      if (!mat || !("color" in mat)) continue;
-      const std = mat as THREE.MeshStandardMaterial;
+    const nextMats = mats.map((mat) => {
+      if (!mat || !("color" in mat)) return mat;
+      const std = (mat as THREE.MeshStandardMaterial).clone();
 
-      std.metalness = 0.01;
-      std.roughness = 0.88;
-      std.envMapIntensity = 0.15;
+      std.color.set("#000000");
+      std.metalness = 0;
+      std.roughness = 0.92;
+      std.envMapIntensity = 0.08;
       std.side = THREE.FrontSide;
-      forceBrownBody(std);
+
+      // Kill any leftover custom shaders from earlier attempts
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      delete (std as any).onBeforeCompile;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      delete (std as any).customProgramCacheKey;
 
       if (std.map) {
-        std.map.colorSpace = THREE.SRGBColorSpace;
-        std.map.needsUpdate = true;
+        std.map = bakeShirtBlackMap(std.map);
       }
+
       std.needsUpdate = true;
-    }
+      return std;
+    });
+
+    mesh.material = Array.isArray(mesh.material) ? nextMats : nextMats[0];
   });
 }
 
