@@ -23,6 +23,8 @@ export default function Scene() {
         alpha: true,
         powerPreference: "high-performance",
         failIfMajorPerformanceCaveat: false,
+        // Helps Meshy neck/collar depth fighting
+        logarithmicDepthBuffer: true,
       }}
       style={{
         position: "fixed",

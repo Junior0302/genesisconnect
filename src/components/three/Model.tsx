@@ -4,6 +4,7 @@ import { useGLTF } from "@react-three/drei";
 import { useRef, useEffect, useState, useLayoutEffect } from "react";
 import { useFrame, type ThreeElements } from "@react-three/fiber";
 import * as THREE from "three";
+import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { MODEL_CONFIG } from "./config/modelSettings";
 import { useModelAnimation } from "./hooks/useModelAnimation";
 import { useModelIdle } from "./hooks/useModelIdle";
@@ -52,7 +53,21 @@ function tintBodyAndShirt(mat: THREE.MeshStandardMaterial) {
         `
       );
   };
-  mat.customProgramCacheKey = () => "body-burgundy-shirt-black-v1";
+  mat.customProgramCacheKey = () => "body-burgundy-shirt-black-v2";
+}
+
+function hardenCollarGeometry(mesh: THREE.Mesh) {
+  const geom = mesh.geometry;
+  if (!geom?.attributes?.position) return;
+
+  try {
+    // Weld micro-gaps at the Meshy neck/collar seam
+    const merged = mergeVertices(geom, 1e-4);
+    merged.computeVertexNormals();
+    mesh.geometry = merged;
+  } catch {
+    /* keep original geometry if merge fails */
+  }
 }
 
 function prepareMaterials(root: THREE.Object3D) {
@@ -62,21 +77,22 @@ function prepareMaterials(root: THREE.Object3D) {
     mesh.castShadow = false;
     mesh.receiveShadow = false;
     mesh.frustumCulled = false;
-    mesh.renderOrder = 1;
+
+    hardenCollarGeometry(mesh);
 
     const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
     for (const mat of mats) {
       if (!mat || !("color" in mat)) continue;
       const std = mat as THREE.MeshStandardMaterial;
 
-      std.metalness = Math.min(std.metalness ?? 1, 0.1);
-      std.roughness = Math.max(std.roughness ?? 1, 0.58);
-      std.envMapIntensity = 0.65;
-      // FrontSide + polygonOffset → réduit le z-fight col / cou
-      std.side = THREE.FrontSide;
+      std.metalness = Math.min(std.metalness ?? 1, 0.08);
+      std.roughness = Math.max(std.roughness ?? 1, 0.6);
+      std.envMapIntensity = 0.55;
+      // DoubleSide fills the Meshy collar hole that FrontSide left open
+      std.side = THREE.DoubleSide;
       std.polygonOffset = true;
-      std.polygonOffsetFactor = 2;
-      std.polygonOffsetUnits = 2;
+      std.polygonOffsetFactor = -1;
+      std.polygonOffsetUnits = -1;
       std.depthWrite = true;
 
       tintBodyAndShirt(std);
