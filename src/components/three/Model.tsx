@@ -10,18 +10,21 @@ import { useModelIdle } from "./hooks/useModelIdle";
 import { useModelScroll } from "./hooks/useModelScroll";
 import { MODEL_URL } from "./preloadModel";
 
-/** Chemise noire — only bright fabric, leave head/skin alone. */
+/** Chemise noire inchangée + corps rouge bordeaux marron. */
 const SHIRT_BLACK = new THREE.Color("#0A0908");
+const BODY_BURGUNDY = new THREE.Color("#5C1E2A");
 
-function tintShirtBlack(mat: THREE.MeshStandardMaterial) {
+function tintBodyAndShirt(mat: THREE.MeshStandardMaterial) {
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uShirtBlack = { value: SHIRT_BLACK };
+    shader.uniforms.uBodyBurgundy = { value: BODY_BURGUNDY };
     shader.fragmentShader = shader.fragmentShader
       .replace(
         "#include <common>",
         /* glsl */ `
         #include <common>
         uniform vec3 uShirtBlack;
+        uniform vec3 uBodyBurgundy;
         `
       )
       .replace(
@@ -29,14 +32,27 @@ function tintShirtBlack(mat: THREE.MeshStandardMaterial) {
         /* glsl */ `
         #include <map_fragment>
         {
-          float fabricLum = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-          float shirtMask = smoothstep(0.4, 0.7, fabricLum);
-          diffuseColor.rgb = mix(diffuseColor.rgb, uShirtBlack, shirtMask * 0.95);
+          float lum = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+          float chroma = max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b))
+            - min(diffuseColor.r, min(diffuseColor.g, diffuseColor.b));
+
+          // Chemise : tissu clair OU col gris (basse chroma) — soft pour éviter le jagged
+          float shirtMask = smoothstep(0.36, 0.64, lum);
+          float collarFabric = (1.0 - smoothstep(0.06, 0.2, chroma))
+            * smoothstep(0.14, 0.52, lum);
+          shirtMask = clamp(max(shirtMask, collarFabric * 0.95), 0.0, 1.0);
+
+          // Corps / tête : tout le reste → rouge bordeaux marron
+          float bodyMask = 1.0 - shirtMask;
+          vec3 body = uBodyBurgundy * (0.5 + lum * 0.95);
+
+          diffuseColor.rgb = mix(diffuseColor.rgb, body, bodyMask * 0.94);
+          diffuseColor.rgb = mix(diffuseColor.rgb, uShirtBlack, shirtMask * 0.97);
         }
         `
       );
   };
-  mat.customProgramCacheKey = () => "shirt-black-stable-v1";
+  mat.customProgramCacheKey = () => "body-burgundy-shirt-black-v1";
 }
 
 function prepareMaterials(root: THREE.Object3D) {
@@ -46,21 +62,24 @@ function prepareMaterials(root: THREE.Object3D) {
     mesh.castShadow = false;
     mesh.receiveShadow = false;
     mesh.frustumCulled = false;
+    mesh.renderOrder = 1;
 
     const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
     for (const mat of mats) {
       if (!mat || !("color" in mat)) continue;
       const std = mat as THREE.MeshStandardMaterial;
 
-      std.metalness = Math.min(std.metalness ?? 1, 0.12);
-      std.roughness = Math.max(std.roughness ?? 1, 0.55);
-      std.envMapIntensity = 0.7;
+      std.metalness = Math.min(std.metalness ?? 1, 0.1);
+      std.roughness = Math.max(std.roughness ?? 1, 0.58);
+      std.envMapIntensity = 0.65;
+      // FrontSide + polygonOffset → réduit le z-fight col / cou
       std.side = THREE.FrontSide;
       std.polygonOffset = true;
-      std.polygonOffsetFactor = 1;
-      std.polygonOffsetUnits = 1;
+      std.polygonOffsetFactor = 2;
+      std.polygonOffsetUnits = 2;
+      std.depthWrite = true;
 
-      tintShirtBlack(std);
+      tintBodyAndShirt(std);
 
       if (std.map) {
         std.map.colorSpace = THREE.SRGBColorSpace;
