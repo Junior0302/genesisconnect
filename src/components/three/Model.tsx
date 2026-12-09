@@ -1,7 +1,7 @@
 "use client";
 
 import { useGLTF } from "@react-three/drei";
-import { useRef, useEffect, useState, useLayoutEffect } from "react";
+import { useRef, useEffect, useState, useLayoutEffect, useMemo } from "react";
 import { useFrame, type ThreeElements } from "@react-three/fiber";
 import * as THREE from "three";
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -37,13 +37,11 @@ function tintBodyAndShirt(mat: THREE.MeshStandardMaterial) {
           float chroma = max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b))
             - min(diffuseColor.r, min(diffuseColor.g, diffuseColor.b));
 
-          // Chemise : tissu clair OU col gris (basse chroma) — soft pour éviter le jagged
           float shirtMask = smoothstep(0.36, 0.64, lum);
           float collarFabric = (1.0 - smoothstep(0.06, 0.2, chroma))
             * smoothstep(0.14, 0.52, lum);
           shirtMask = clamp(max(shirtMask, collarFabric * 0.95), 0.0, 1.0);
 
-          // Corps / tête : tout le reste → rouge bordeaux marron
           float bodyMask = 1.0 - shirtMask;
           vec3 body = uBodyBurgundy * (0.5 + lum * 0.95);
 
@@ -53,21 +51,54 @@ function tintBodyAndShirt(mat: THREE.MeshStandardMaterial) {
         `
       );
   };
-  mat.customProgramCacheKey = () => "body-burgundy-shirt-black-v2";
+  mat.customProgramCacheKey = () => "body-burgundy-shirt-black-v3";
 }
 
-function hardenCollarGeometry(mesh: THREE.Mesh) {
-  const geom = mesh.geometry;
+/** Seal the Meshy neck/collar crack in geometry. */
+function sealCollarSeam(mesh: THREE.Mesh) {
+  let geom = mesh.geometry;
   if (!geom?.attributes?.position) return;
 
   try {
-    // Weld micro-gaps at the Meshy neck/collar seam
-    const merged = mergeVertices(geom, 1e-4);
-    merged.computeVertexNormals();
-    mesh.geometry = merged;
+    geom = mergeVertices(geom, 8e-4);
   } catch {
-    /* keep original geometry if merge fails */
+    /* keep */
   }
+
+  if (!geom.attributes.normal) geom.computeVertexNormals();
+  geom.computeBoundingBox();
+  const bb = geom.boundingBox;
+  if (!bb) {
+    mesh.geometry = geom;
+    return;
+  }
+
+  const yMin = bb.min.y;
+  const yMax = bb.max.y;
+  const yRange = Math.max(yMax - yMin, 1e-5);
+  // Band around the collar on a bust
+  const yLo = yMin + yRange * 0.48;
+  const yHi = yMin + yRange * 0.72;
+
+  const pos = geom.attributes.position as THREE.BufferAttribute;
+  const nrm = geom.attributes.normal as THREE.BufferAttribute;
+
+  for (let i = 0; i < pos.count; i++) {
+    const y = pos.getY(i);
+    if (y < yLo || y > yHi) continue;
+    // Push collar-band verts outward to close the visible crack
+    const push = 0.006;
+    pos.setXYZ(
+      i,
+      pos.getX(i) + nrm.getX(i) * push,
+      pos.getY(i) + nrm.getY(i) * push,
+      pos.getZ(i) + nrm.getZ(i) * push
+    );
+  }
+
+  pos.needsUpdate = true;
+  geom.computeVertexNormals();
+  mesh.geometry = geom;
 }
 
 function prepareMaterials(root: THREE.Object3D) {
@@ -78,7 +109,7 @@ function prepareMaterials(root: THREE.Object3D) {
     mesh.receiveShadow = false;
     mesh.frustumCulled = false;
 
-    hardenCollarGeometry(mesh);
+    sealCollarSeam(mesh);
 
     const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
     for (const mat of mats) {
@@ -86,9 +117,8 @@ function prepareMaterials(root: THREE.Object3D) {
       const std = mat as THREE.MeshStandardMaterial;
 
       std.metalness = Math.min(std.metalness ?? 1, 0.08);
-      std.roughness = Math.max(std.roughness ?? 1, 0.6);
-      std.envMapIntensity = 0.55;
-      // DoubleSide fills the Meshy collar hole that FrontSide left open
+      std.roughness = Math.max(std.roughness ?? 1, 0.62);
+      std.envMapIntensity = 0.5;
       std.side = THREE.DoubleSide;
       std.polygonOffset = true;
       std.polygonOffsetFactor = -1;
@@ -104,6 +134,36 @@ function prepareMaterials(root: THREE.Object3D) {
       std.needsUpdate = true;
     }
   });
+}
+
+/** Local neck ring to hide remaining Meshy seam (matches body color). */
+function NeckSeal({ root }: { root: THREE.Object3D }) {
+  const props = useMemo(() => {
+    const box = new THREE.Box3().setFromObject(root);
+    const size = new THREE.Vector3();
+    const center = new THREE.Vector3();
+    box.getSize(size);
+    box.getCenter(center);
+    // Collar height on bust
+    const y = box.min.y + size.y * 0.62;
+    const radius = Math.max(size.x, size.z) * 0.13;
+    const tube = Math.max(size.y * 0.018, 0.012);
+    return { position: [center.x, y, center.z] as [number, number, number], radius, tube };
+  }, [root]);
+
+  return (
+    <mesh position={props.position} rotation={[Math.PI / 2, 0, 0]} renderOrder={2}>
+      <torusGeometry args={[props.radius, props.tube, 16, 48]} />
+      <meshStandardMaterial
+        color={BODY_BURGUNDY}
+        roughness={0.7}
+        metalness={0.05}
+        envMapIntensity={0.35}
+        side={THREE.DoubleSide}
+        depthWrite
+      />
+    </mesh>
+  );
 }
 
 export default function Model(props: ThreeElements["group"]) {
@@ -157,12 +217,10 @@ export default function Model(props: ThreeElements["group"]) {
   return (
     <group ref={scrollRef} {...props} dispose={null} visible={ready}>
       <group ref={idleRef}>
-        <primitive
-          object={scene}
-          scale={scale}
-          position={position}
-          rotation={rotation}
-        />
+        <group scale={scale} position={position} rotation={rotation}>
+          <primitive object={scene} />
+          <NeckSeal root={scene} />
+        </group>
       </group>
     </group>
   );
