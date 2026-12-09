@@ -1,10 +1,11 @@
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
+import type { Group } from "three";
 
 /**
  * Soft idle — calm breathe / look, does not fight framing.
  */
-export function useModelIdle(idleRef: React.RefObject<THREE.Group | null>) {
+export function useModelIdle(idleRef: React.RefObject<Group | null>) {
   const t = useRef(0);
 
   useFrame((_state, delta) => {
