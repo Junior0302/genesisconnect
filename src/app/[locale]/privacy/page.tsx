@@ -1,33 +1,43 @@
 import type { Metadata } from "next";
 import Reveal from "@/components/ui/Reveal";
+import { Link } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/pageMetadata";
 import {
   businessEmail,
   companyLegalForm,
   companyLegalName,
+  companyNaf,
   companySiret,
   companySiren,
   companyTradeName,
+  helpEmail,
   siteName,
   studioAddress,
 } from "@/lib/seo";
 
 type Locale = "fr" | "en" | "zh";
 
+type PrivacySection = {
+  title: string;
+  text: string;
+  href?: string;
+  linkLabel?: string;
+};
+
 const privacySeo: Record<Locale, { title: string; description: string }> = {
   fr: {
     title: "Politique de confidentialité",
     description:
-      "Genesis Connect respecte la confidentialité. Cette page décrit les principes généraux sur la collecte, l’utilisation et la protection des informations.",
+      "Genesis Connect décrit ici le responsable du traitement, les données collectées, les finalités, les destinataires, la conservation et vos droits.",
   },
   en: {
     title: "Privacy policy",
     description:
-      "Genesis Connect respects privacy. This page outlines the general principles about data collection, use and protection.",
+      "Genesis Connect explains the data controller, collected data, purposes, recipients, retention and your rights.",
   },
   zh: {
     title: "隐私政策",
-    description: "Genesis Connect 尊重隐私。本页说明关于数据收集、使用与保护的基本原则。",
+    description: "Genesis Connect 说明数据处理负责人、收集的数据、用途、接收方、保存期限与您的权利。",
   },
 };
 
@@ -53,32 +63,52 @@ export default async function PrivacyPage({
   const { locale } = await params;
   const safeLocale: Locale = ["fr", "en", "zh"].includes(locale as Locale) ? (locale as Locale) : "fr";
 
-  const page = {
+  const page: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    sections: PrivacySection[];
+    contact: string;
+  } = {
     fr: {
       eyebrow: "Confidentialité",
       title: "Politique de confidentialité",
       intro:
-        "Genesis Connect respecte la confidentialité. Cette page décrit les principes généraux sur la collecte, l’utilisation et la protection des informations.",
+        "Cette page décrit quelles informations Genesis Connect peut traiter lorsque vous utilisez le site, pour quelles raisons, et quels sont vos droits.",
       sections: [
         {
           title: "Responsable du traitement",
-          text: `${companyLegalName}, ${companyLegalForm.toLowerCase()}, nom commercial ${companyTradeName}, SIREN ${companySiren}, SIRET ${companySiret}, ${studioAddress.streetAddress}, ${studioAddress.postalCode} ${studioAddress.addressLocality}. Contact : ${businessEmail}.`,
+          text: `${companyLegalName}, ${companyLegalForm.toLowerCase()}, nom commercial ${companyTradeName}, SIREN ${companySiren}, SIRET ${companySiret}, APE ${companyNaf}, ${studioAddress.streetAddress}, ${studioAddress.postalCode} ${studioAddress.addressLocality}. Contact : ${businessEmail}.`,
         },
         {
           title: "Données collectées",
-          text: "Nous pouvons collecter des informations transmises volontairement (email de contact) et des données techniques nécessaires au fonctionnement et à la mesure d’audience (selon consentement).",
+          text: `Formulaire de contact : nom, email, entreprise, type de projet, budget et message. Programme Aide : les informations que vous envoyez par email à ${helpEmail}. Demandes adressées à ${businessEmail}. Journaux techniques liés à l’hébergement, tels que l’adresse IP, la date, la page consultée et le type de navigateur, pour le fonctionnement et la sécurité du site. Mesure d’audience Google Analytics (identifiant G-01QV0Z58V8) uniquement si vous l’acceptez.`,
         },
         {
           title: "Finalités",
-          text: "Répondre aux demandes, améliorer l’expérience, analyser les performances et sécuriser le site.",
+          text: "Répondre à vos demandes de contact et d’aide, étudier un projet, assurer le fonctionnement et la sécurité du site, et, si vous l’acceptez, mesurer l’audience pour comprendre l’usage du site.",
+        },
+        {
+          title: "Bases légales",
+          text: "Pour une demande de contact ou d’aide : votre demande, et notre intérêt à y répondre. Pour la mesure d’audience : votre consentement, que vous pouvez refuser.",
+        },
+        {
+          title: "Destinataires",
+          text: "Les données sont destinées à Genesis Connect. L’hébergement du site est assuré par Vercel Inc. Google Analytics n’est chargé que si vous acceptez la mesure d’audience.",
         },
         {
           title: "Conservation",
-          text: "Les données sont conservées uniquement le temps nécessaire aux finalités décrites, puis supprimées ou anonymisées.",
+          text: "Les données liées à une demande sont conservées le temps nécessaire au traitement de la demande, puis archivage limité si une obligation légale l’exige. Votre choix concernant la mesure d’audience est mémorisé dans votre navigateur jusqu’à ce que vous le modifiiez ou l’effaciez.",
         },
         {
           title: "Vos droits",
-          text: "Vous pouvez demander l’accès, la rectification ou la suppression de vos données en nous contactant par email.",
+          text: `Vous pouvez demander l’accès, la rectification, l’effacement, l’opposition, la limitation du traitement et la portabilité de vos données en écrivant à ${businessEmail}. Vous pouvez également introduire une réclamation auprès de la CNIL (www.cnil.fr).`,
+        },
+        {
+          title: "Cookies",
+          text: "Le détail des cookies nécessaires, de la mesure d’audience et de vos choix figure dans la politique cookies.",
+          href: "/cookies",
+          linkLabel: "Consulter la politique cookies",
         },
       ],
       contact: "Contacter Genesis Connect",
@@ -87,27 +117,41 @@ export default async function PrivacyPage({
       eyebrow: "Privacy",
       title: "Privacy policy",
       intro:
-        "Genesis Connect respects privacy. This page outlines the general principles about data collection, use and protection.",
+        "This page explains which information Genesis Connect may process when you use the website, why, and what your rights are.",
       sections: [
         {
           title: "Data controller",
-          text: `${companyLegalName}, sole proprietor, trade name ${companyTradeName}, SIREN ${companySiren}, SIRET ${companySiret}, ${studioAddress.streetAddress}, ${studioAddress.postalCode} ${studioAddress.addressLocality}, France. Contact: ${businessEmail}.`,
+          text: `${companyLegalName}, sole proprietor, trade name ${companyTradeName}, SIREN ${companySiren}, SIRET ${companySiret}, APE ${companyNaf}, ${studioAddress.streetAddress}, ${studioAddress.postalCode} ${studioAddress.addressLocality}, France. Contact: ${businessEmail}.`,
         },
         {
           title: "Collected data",
-          text: "We may collect information you voluntarily provide (contact email) and technical data required for operation and analytics (depending on consent).",
+          text: `Contact form: name, email, company, project type, budget and message. Help program: the information you send by email to ${helpEmail}. Requests sent to ${businessEmail}. Technical hosting logs such as IP address, date, page viewed and browser type, used for operation and security. Google Analytics audience measurement (ID G-01QV0Z58V8) only if you accept it.`,
         },
         {
           title: "Purposes",
-          text: "Respond to requests, improve the experience, analyze performance and secure the website.",
+          text: "Respond to contact and help requests, review a project, keep the website running and secure, and, if you accept it, measure audience to understand how the site is used.",
+        },
+        {
+          title: "Legal bases",
+          text: "For a contact or help request: your request, and our interest in answering it. For audience measurement: your consent, which you may refuse.",
+        },
+        {
+          title: "Recipients",
+          text: "Data is intended for Genesis Connect. The website is hosted by Vercel Inc. Google Analytics is loaded only if you accept audience measurement.",
         },
         {
           title: "Retention",
-          text: "Data is kept only for as long as needed for the purposes described, then deleted or anonymized.",
+          text: "Data linked to a request is kept for as long as needed to handle that request, then archived only in a limited way if a legal obligation requires it. Your audience-measurement choice is stored in your browser until you change or delete it.",
         },
         {
           title: "Your rights",
-          text: "You can request access, correction or deletion of your data by contacting us via email.",
+          text: `You may request access, rectification, erasure, objection, restriction of processing and portability of your data by writing to ${businessEmail}. You may also lodge a complaint with the CNIL (www.cnil.fr).`,
+        },
+        {
+          title: "Cookies",
+          text: "Details on necessary cookies, audience measurement and your choices are set out in the cookie policy.",
+          href: "/cookies",
+          linkLabel: "Read the cookie policy",
         },
       ],
       contact: "Contact Genesis Connect",
@@ -115,28 +159,41 @@ export default async function PrivacyPage({
     zh: {
       eyebrow: "隐私",
       title: "隐私政策",
-      intro:
-        "Genesis Connect 尊重隐私。本页说明关于数据收集、使用与保护的基本原则。",
+      intro: "本页说明您使用本网站时，Genesis Connect 可能处理哪些信息、处理原因，以及您享有的权利。",
       sections: [
         {
           title: "数据处理负责人",
-          text: `${companyLegalName}，个体经营者，商号 ${companyTradeName}，SIREN ${companySiren}，SIRET ${companySiret}，${studioAddress.streetAddress}, ${studioAddress.postalCode} ${studioAddress.addressLocality}, France。联系方式：${businessEmail}。`,
+          text: `${companyLegalName}，个体经营者，商号 ${companyTradeName}，SIREN ${companySiren}，SIRET ${companySiret}，APE ${companyNaf}，${studioAddress.streetAddress}, ${studioAddress.postalCode} ${studioAddress.addressLocality}, France。联系方式：${businessEmail}。`,
         },
         {
           title: "收集的数据",
-          text: "我们可能收集你主动提供的信息（联系邮箱）以及网站运行与统计所需的技术数据（取决于同意）。",
+          text: `联系表单：姓名、邮箱、公司、项目类型、预算与留言。Help 计划：您发送至 ${helpEmail} 的邮件信息。发送至 ${businessEmail} 的咨询。与托管相关的技术日志，例如 IP 地址、日期、访问页面与浏览器类型，用于网站运行与安全。仅在您同意后启用 Google Analytics 访问统计（标识 G-01QV0Z58V8）。`,
         },
         {
           title: "用途",
-          text: "用于回复咨询、优化体验、分析性能并保障网站安全。",
+          text: "回复联系与帮助请求、评估项目、保障网站运行与安全；若您同意，则统计访问情况以了解网站使用方式。",
+        },
+        {
+          title: "法律依据",
+          text: "联系或帮助请求：基于您的请求，以及我们予以回复的正当利益。访问统计：基于您的同意，您可以拒绝。",
+        },
+        {
+          title: "接收方",
+          text: "数据用于 Genesis Connect。网站由 Vercel Inc. 托管。仅在您接受访问统计后才会加载 Google Analytics。",
         },
         {
           title: "保存期限",
-          text: "数据仅在实现目的所需期限内保存，随后删除或匿名化。",
+          text: "与请求相关的数据在处理该请求所需期间保存；如有法定义务，再作有限归档。您对访问统计的选择会保存在浏览器中，直至您更改或删除。",
         },
         {
-          title: "你的权利",
-          text: "你可以通过邮件联系我们，申请访问、更正或删除相关数据。",
+          title: "您的权利",
+          text: `您可以通过 ${businessEmail} 申请访问、更正、删除、反对、限制处理及数据可携带。您也可以向法国国家信息与自由委员会 CNIL（www.cnil.fr）提出投诉。`,
+        },
+        {
+          title: "Cookies",
+          text: "必要 cookies、访问统计与您的选择详见 Cookie 政策。",
+          href: "/cookies",
+          linkLabel: "查看 Cookie 政策",
         },
       ],
       contact: "联系 Genesis Connect",
@@ -161,6 +218,14 @@ export default async function PrivacyPage({
             >
               <h2 className="break-words font-serif text-2xl">{section.title}</h2>
               <p className="mt-5 break-words text-sm leading-7 text-[#FAF9F6]/72 md:text-base">{section.text}</p>
+              {section.href && section.linkLabel ? (
+                <Link
+                  href={section.href}
+                  className="mt-5 inline-flex max-w-full items-center text-sm text-[#FAF9F6]/85 underline decoration-[#FAF9F6]/30 underline-offset-4 transition-colors hover:text-[#FAF9F6]"
+                >
+                  {section.linkLabel}
+                </Link>
+              ) : null}
             </Reveal>
           ))}
         </div>

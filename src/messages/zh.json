@@ -66,12 +66,12 @@
       "text2": "我们的视野是全球性的。我们的标准毫不妥协。"
     },
     "SeoSection": {
-      "title": "巴黎、法兰西岛与阿尔萨斯的 IT、网站与本地 SEO",
+      "title": "欧贝维利耶、法兰西岛与阿尔萨斯的 IT、网站与本地 SEO",
       "text": "Genesis Connect 为企业与协会提供 IT 支持、网络安全、云、网站建设、Web 开发、本地 SEO 与 AI Search Optimization。\n\n位于欧贝维利耶（Aubervilliers），服务法兰西岛与阿尔萨斯（斯特拉斯堡、科尔马、米卢斯、阿格诺等），并支持远程协作。"
     },
     "LocalSeo": {
       "eyebrow": "本地 SEO 与服务区域",
-      "title": "巴黎、法兰西岛与阿尔萨斯",
+      "title": "欧贝维利耶、法兰西岛与阿尔萨斯",
       "text": "统一 NAP、本地内容与结构化数据，强化 Google Maps、本地 SEO 与 AI 搜索引用。",
       "idfTitle": "法兰西岛",
       "idfText": "为巴黎及周边提供数字与 IT 支持：网站、本地 SEO、维护与网络安全。",
@@ -120,7 +120,7 @@
         "p2": { "name": "TNS Drink", "type": "饮品品牌网站" },
         "p3": { "name": "Floral Lemon", "type": "沉浸式编辑网站" },
         "p4": { "name": "Motorvalor", "type": "高端汽车品牌平台" },
-        "p5": { "name": "TNS 网站", "type": "企业官网" }
+        "p5": { "name": "Aurore", "type": "护肤品牌网站" }
       }
     },
     "CTA": {
@@ -306,7 +306,7 @@
     "Hero": {
       "title": "精选\n作品",
       "subtitle": "一系列以精确、情感和克制打造的沉浸式数字体验。",
-      "description": "从高端电子商务到建筑作品集，我们与品牌合作，创造经得起时间考验的数字遗产。"
+      "description": "从品牌网站到沉浸式平台，我们与品牌合作，创造经得起时间考验的数字遗产。"
     },
     "Projects": {
       "Project1": {
@@ -334,10 +334,10 @@
         "desc": "一个更有张力的数字展示空间，突出视觉冲击、信息清晰度以及更高级的品牌感知。"
       },
       "Project5": {
-        "title": "TNS 网站",
-        "category": "企业官网",
-        "industry": "商业 / 服务",
-        "desc": "一个现代化网站，用于展示业务、增强可信度，并通过流畅快速的体验提升转化。"
+        "title": "Aurore",
+        "category": "护肤品牌网站",
+        "industry": "美容与护理",
+        "desc": "为 Aurore 打造的品牌网站，用于呈现护肤流程，并建立柔和、清晰且高级的形象。"
       },
       "viewProject": "查看项目",
       "year": "年份：2024",
@@ -361,7 +361,7 @@
         "title": "01. 网站发布者",
         "text1": "<strong>Genesis Connect</strong> 网站发布者为：",
         "text2": "<strong>Tamba Niaty Junior</strong><br></br>个体经营者（entrepreneur individuel）<br></br>商号：Genesis Connect Studio<br></br>注册地址：12 rue Henri Murger, 93300 Aubervilliers, France<br></br>SIREN：132 459 421<br></br>SIRET：132 459 421 00013<br></br>于 2026 年 11 月 12 日登记于法国国家企业登记册（RNE）<br></br>APE 代码：6201Z — 计算机编程<br></br>主营业务：信息技术咨询",
-        "text3": "<strong>出版总监：</strong> Tamba Niaty Junior<br></br><strong>联系方式：</strong> hello@genesisconnectstudio.com"
+        "text3": "<strong>出版总监：</strong> Tamba Niaty Junior<br></br><strong>联系方式：</strong> contact@genesisconnectstudio.com"
       },
       "Hosting": {
         "title": "02. 托管",
@@ -376,7 +376,7 @@
       "PersonalData": {
         "title": "04. 个人数据",
         "text1": "根据 1978 年 1 月 6 日修订的《数据保护法》和《通用数据保护条例》(GDPR)，您有权访问、更正、删除和反对有关您的个人数据。",
-        "text2": "要行使此权利，您可以通过电子邮件联系我们：<link>hello@genesisconnectstudio.com</link>",
+        "text2": "要行使此权利，您可以通过电子邮件联系我们：<link>contact@genesisconnectstudio.com</link>",
         "text3": "网站用户的任何个人信息均不会在用户不知情的情况下发布、交换、转让、让与或出售给第三方。"
       },
       "Cookies": {

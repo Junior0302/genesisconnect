@@ -42,6 +42,14 @@ export default function Home() {
 
   const projects = [
     {
+      name: t("Gallery.projects.p5.name"),
+      type: t("Gallery.projects.p5.type"),
+      year: "2024",
+      color: "bg-[#E8E0D4]",
+      imageSrc: "/images/project/aurore.png",
+      url: projectLinks.aurore,
+    },
+    {
       name: t("Gallery.projects.p1.name"),
       type: t("Gallery.projects.p1.type"),
       year: "2024",

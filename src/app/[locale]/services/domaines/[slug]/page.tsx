@@ -48,7 +48,7 @@ export default async function ServicesDomainDetailPage({
       <div className="page-shell py-12 sm:py-16 md:py-20">
         <Reveal className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710]/70 p-5 sm:rounded-[40px] sm:p-8 md:p-12">
           <p className="text-[11px] uppercase tracking-[0.28em] text-[#D7B07A]">
-            Genesis Services
+            Genesis Connect
           </p>
           <h1 className="mt-6 max-w-5xl break-words font-serif text-4xl leading-[1.05] tracking-[-0.03em] sm:text-5xl sm:leading-[0.98] sm:tracking-[-0.04em] md:text-7xl">
             {service.title}

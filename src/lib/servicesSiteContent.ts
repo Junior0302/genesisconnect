@@ -112,17 +112,17 @@ const content: Record<ServicesLocale, ServicesSiteContent> = {
     nav: {
       home: "Accueil",
       domaines: "Domaines",
-      about: "A propos",
+      about: "À propos",
       faq: "FAQ",
       contact: "Contact",
-      mainSite: "Retour site principal",
+      mainSite: "Retour à l'accueil",
     },
     home: {
-      eyebrow: "Genesis Services",
+      eyebrow: "Genesis Connect",
       title: "L'expertise numérique claire, structurée et actionnable.",
-      subtitle: "Un site dédié aux services.",
+      subtitle: "Sites, développement, support IT et accompagnement technique.",
       description:
-        "Genesis Services concentre l'ensemble de l'offre expertise : site internet, développement, support IT, SEO local, cloud, cybersécurité, réseaux et expériences digitales avancées.",
+        "Genesis Connect accompagne les entreprises, entrepreneurs et organisations sur le site internet, le développement, le support IT, le SEO local, le cloud, la cybersécurité, les réseaux et les expériences numériques avancées.",
       primaryCta: "Demander un diagnostic",
       secondaryCta: "Voir les domaines",
       needsTitle: "Besoins couverts",
@@ -146,86 +146,86 @@ const content: Record<ServicesLocale, ServicesSiteContent> = {
       ],
       servicesTitle: "Domaines d'intervention",
       servicesLead:
-        "Chaque domaine dispose d'une page dédiée, d'un langage plus direct et d'un parcours de contact plus simple.",
+        "Chaque domaine a sa page : le problème, les livrables, le public concerné et la méthode.",
       methodTitle: "Notre méthode",
       method: [
         {
           title: "Diagnostic",
-          text: "Nous cadrons le besoin, le contexte, les contraintes et le niveau de priorite.",
+          text: "Nous cadrons le besoin, le contexte, les contraintes et le niveau de priorité.",
         },
         {
           title: "Priorisation",
-          text: "Nous definissons un plan realiste, lisible et adapte aux ressources disponibles.",
+          text: "Nous définissons un plan réaliste, lisible et adapté aux ressources disponibles.",
         },
         {
-          title: "Execution",
-          text: "Nous concevons, configurons, corrigeons ou deployons avec un niveau d'exigence professionnel.",
+          title: "Exécution",
+          text: "Nous concevons, configurons, corrigeons ou déployons avec un niveau d'exigence professionnel.",
         },
         {
           title: "Suivi",
-          text: "Nous assurons la lisibilite des prochaines etapes, la stabilite et la continute du projet.",
+          text: "Nous assurons la lisibilité des prochaines étapes, la stabilité et la continuité du projet.",
         },
       ],
-      faqTitle: "Questions frequentes",
+      faqTitle: "Questions fréquentes",
       faq: [
         {
-          question: "Ce site est-il different du site principal Genesis Connect ?",
+          question: "Comment démarrer une demande ?",
           answer:
-            "Oui. Ici, tout est organise pour la partie expertise et services, avec un discours plus clair, plus direct et plus operationnel.",
+            "Décrivez votre besoin, le contexte et le niveau d'urgence. Nous vous répondons avec un cadrage clair et les prochaines étapes.",
         },
         {
-          question: "Peut-on melanger site internet, cloud et maintenance dans une meme demande ?",
+          question: "Peut-on combiner site internet, cloud et maintenance dans une même demande ?",
           answer:
-            "Oui. Le but de ce site est justement de rassembler les besoins techniques, web et organisationnels dans une seule logique.",
+            "Oui. Vous pouvez rassembler les besoins web, techniques et organisationnels dans une seule demande. Nous les cadrons ensuite dans un plan lisible.",
         },
         {
-          question: "Est-ce adapte aux petites entreprises et entrepreneurs ?",
+          question: "Est-ce adapté aux petites entreprises et entrepreneurs ?",
           answer:
-            "Oui. L'offre est pensee pour etre lisible et applicable autant pour des TPE, independants, associations que pour des structures plus etabliies.",
+            "Oui. L'offre est pensée pour être lisible et applicable autant pour des TPE, indépendants et associations que pour des structures plus établies.",
         },
       ],
-      finalTitle: "Un interlocuteur clair pour des besoins reels.",
+      finalTitle: "Un interlocuteur clair pour des besoins réels.",
       finalText:
-        "Le nouveau site expertise sert a cadrer les demandes, clarifier les offres et transformer les besoins en plan d'action concret.",
+        "Décrivez votre besoin. Nous cadrons la demande, clarifions l'offre adaptée et proposons un plan d'action concret.",
     },
     about: {
-      eyebrow: "A propos",
-      title: "Une base plus lisible pour la partie expertise.",
+      eyebrow: "À propos",
+      title: "Une lecture claire de l'offre Genesis Connect.",
       description:
-        "Le but de Genesis Services est de separer l'univers studio et projets du discours service, support et accompagnement. On gagne en clarte, en conversion et en lisibilite.",
-      valuesTitle: "Ce qui guide ce site",
+        "Genesis Connect présente ici ses services web, informatiques et d'accompagnement. L'objectif est de rendre chaque offre lisible, afin que vous puissiez juger rapidement si elle correspond à votre besoin.",
+      valuesTitle: "Ce qui guide cette offre",
       values: [
         {
-          title: "Clarte",
-          text: "Chaque page doit permettre de comprendre rapidement si le service repond au besoin.",
+          title: "Clarté",
+          text: "Chaque page doit permettre de comprendre rapidement si le service répond au besoin.",
         },
         {
-          title: "Utilite",
-          text: "Le contenu doit aider a decider, pas seulement impressionner.",
+          title: "Utilité",
+          text: "Le contenu doit aider à décider, pas seulement impressionner.",
         },
         {
-          title: "Execution",
-          text: "Le positionnement reste premium, mais la priorite devient l'action et le resultat.",
+          title: "Exécution",
+          text: "Le positionnement reste premium, mais la priorité devient l'action et le résultat.",
         },
       ],
       approachTitle: "Approche",
       approach: [
-        "Un langage plus direct que le site principal.",
-        "Des pages structurees par probleme, livrables, audience et methode.",
-        "Une conversion plus simple avec contact, email structure et demande de diagnostic.",
+        "Un langage clair, précis et orienté vers l'action.",
+        "Des pages structurées par problème, livrables, audience et méthode.",
+        "Un contact simple, par email structuré et demande de diagnostic.",
       ],
     },
     faqPage: {
       eyebrow: "FAQ",
-      title: "Les reponses essentielles avant de prendre contact.",
+      title: "Les réponses essentielles avant de prendre contact.",
       description:
-        "Cette FAQ rassemble les questions les plus utiles pour comprendre le positionnement, les services et la maniere de travailler.",
+        "Cette FAQ rassemble les questions les plus utiles pour comprendre les services et la manière de travailler.",
     },
     contact: {
       eyebrow: "Contact",
       title: "Parlons de votre besoin technique, web ou organisationnel.",
       description:
-        "Le site expertise doit convertir plus vite. Cette page est pensee pour recueillir une demande claire, qualifier le besoin et accelerer la reponse.",
+        "Décrivez votre demande avec le contexte utile. Nous qualifions le besoin et vous répondons avec un cadrage clair.",
       cards: [
         {
           title: "Pour qui",
@@ -233,24 +233,24 @@ const content: Record<ServicesLocale, ServicesSiteContent> = {
         },
         {
           title: "Pour quoi",
-          text: "Site internet, support IT, cloud, securite, SEO local, automatisation ou besoin transverse.",
+          text: "Site internet, support IT, cloud, sécurité, SEO local, automatisation ou besoin transverse.",
         },
         {
           title: "Comment",
-          text: "Par email structure, priorisation du besoin et proposition d'un plan de travail lisible.",
+          text: "Par email structuré, priorisation du besoin et proposition d'un plan de travail lisible.",
         },
       ],
       emailCta: "Envoyer une demande",
-      backToMain: "Retour au site principal",
-      mailSubject: "Demande - Genesis Services",
+      backToMain: "Retour à l'accueil",
+      mailSubject: "Demande - Genesis Connect",
       mailBody:
-        "Nom :\nEntreprise :\nSecteur :\nBesoin principal :\nContexte :\nObjectifs :\nBudget :\nDelais :\nInformations complementaires :",
+        "Nom :\nEntreprise :\nSecteur :\nBesoin principal :\nContexte :\nObjectifs :\nBudget :\nDélais :\nInformations complémentaires :",
     },
     domains: {
       eyebrow: "Domaines",
       title: "Une page par domaine pour clarifier l'offre.",
       description:
-        "Le nouveau site expertise se structure autour de pages detaillees, simples a parcourir et orientees vers l'action.",
+        "Chaque domaine dispose d'une page détaillée, simple à parcourir et orientée vers l'action.",
       cta: "Voir le domaine",
     },
     common: {
@@ -264,101 +264,101 @@ const content: Record<ServicesLocale, ServicesSiteContent> = {
     services: [
       {
         slug: "creation-sites-internet",
-        title: "Creation de sites internet",
+        title: "Création de sites internet",
         summary: "Sites vitrines, sites professionnels, refonte, maintenance et base SEO solide.",
         problem:
-          "Quand une presence en ligne ne reflete pas le niveau reel de l'activite, il faut une base plus claire, plus credible et plus performante.",
-        deliverables: ["Site vitrine ou corporate", "Refonte UX/UI", "Base SEO technique", "Maintenance et hebergement"],
-        audience: ["TPE / PME", "Independants", "Associations", "Marques locales"],
+          "Quand une présence en ligne ne reflète pas le niveau réel de l'activité, il faut une base plus claire, plus crédible et plus performante.",
+        deliverables: ["Site vitrine ou corporate", "Refonte UX/UI", "Base SEO technique", "Maintenance et hébergement"],
+        audience: ["TPE / PME", "Indépendants", "Associations", "Marques locales"],
         process: [
           { title: "Cadrage", text: "Positionnement, objectifs, arborescence et conversion." },
-          { title: "Design", text: "Interface plus lisible, premium et structuree." },
-          { title: "Mise en ligne", text: "Integration, performance, SEO technique et suivi." },
+          { title: "Design", text: "Interface plus lisible, premium et structurée." },
+          { title: "Mise en ligne", text: "Intégration, performance, SEO technique et suivi." },
         ],
         faq: [
-          { question: "Le SEO est-il prevu ?", answer: "Oui, une base SEO propre est integree des la conception." },
+          { question: "Le SEO est-il prévu ?", answer: "Oui, une base SEO propre est intégrée dès la conception." },
         ],
       },
       {
         slug: "developpement-web-applications",
-        title: "Developpement web et applications",
-        summary: "Outils metier, automatisation, interfaces internes et plateformes sur mesure.",
+        title: "Développement web et applications",
+        summary: "Outils métier, automatisation, interfaces internes et plateformes sur mesure.",
         problem:
-          "Quand les outils existants ralentissent l'activite, un produit sur mesure peut simplifier les operations et la circulation de l'information.",
-        deliverables: ["Application web", "Automatisation", "Back-office", "Integration process internes"],
-        audience: ["Entreprises", "Structures en croissance", "Equipes operationnelles"],
+          "Quand les outils existants ralentissent l'activité, un produit sur mesure peut simplifier les opérations et la circulation de l'information.",
+        deliverables: ["Application web", "Automatisation", "Back-office", "Intégration des processus internes"],
+        audience: ["Entreprises", "Structures en croissance", "Équipes opérationnelles"],
         process: [
           { title: "Analyse", text: "Comprendre les flux, utilisateurs et points de friction." },
-          { title: "Prototype", text: "Poser une base claire avant execution complete." },
-          { title: "Livraison", text: "Construire par priorites et iterations utiles." },
+          { title: "Prototype", text: "Poser une base claire avant l'exécution complète." },
+          { title: "Livraison", text: "Construire par priorités et itérations utiles." },
         ],
         faq: [
-          { question: "Peut-on partir d'un besoin flou ?", answer: "Oui, le cadrage sert precisement a clarifier le besoin reel." },
+          { question: "Peut-on partir d'un besoin flou ?", answer: "Oui, le cadrage sert précisément à clarifier le besoin réel." },
         ],
       },
       {
         slug: "depannage-informatique",
-        title: "Depannage informatique",
-        summary: "Resolution d'incidents, assistance, nettoyage, remise en service et support rapide.",
+        title: "Dépannage informatique",
+        summary: "Résolution d'incidents, assistance, nettoyage, remise en service et support rapide.",
         problem:
-          "Quand le poste, le logiciel ou l'environnement bloque l'activite, il faut une intervention pragmatique et rassurante.",
-        deliverables: ["Diagnostic incident", "Remise en service", "Nettoyage logiciel", "Support utilisateur"],
-        audience: ["Petites entreprises", "Independants", "Associations"],
+          "Quand le poste, le logiciel ou l'environnement bloque l'activité, il faut une intervention pragmatique et rassurante.",
+        deliverables: ["Diagnostic d'incident", "Remise en service", "Nettoyage logiciel", "Support utilisateur"],
+        audience: ["Petites entreprises", "Indépendants", "Associations"],
         process: [
-          { title: "Diagnostic", text: "Identifier l'origine du blocage et la criticite." },
-          { title: "Correction", text: "Resoudre rapidement avec la solution la plus stable." },
-          { title: "Prevention", text: "Mettre en place quelques protections simples pour eviter la recurrence." },
+          { title: "Diagnostic", text: "Identifier l'origine du blocage et la criticité." },
+          { title: "Correction", text: "Résoudre rapidement avec la solution la plus stable." },
+          { title: "Prévention", text: "Mettre en place quelques protections simples pour éviter la récurrence." },
         ],
         faq: [
-          { question: "Travaillez-vous a distance ?", answer: "Oui, quand le contexte le permet, l'assistance a distance est privilegiee." },
+          { question: "Travaillez-vous à distance ?", answer: "Oui, quand le contexte le permet, l'assistance à distance est privilégiée." },
         ],
       },
       {
         slug: "maintenance-informatique",
         title: "Maintenance informatique",
-        summary: "Maintenance preventive, corrective, mises a jour et stabilite au quotidien.",
+        summary: "Maintenance préventive, corrective, mises à jour et stabilité au quotidien.",
         problem:
-          "Quand tout fonctionne seulement jusqu'au prochain incident, il faut une base de maintenance plus reguliere et plus anticipee.",
-        deliverables: ["Suivi de postes", "Mises a jour", "Controle de stabilite", "Base de securite"],
-        audience: ["TPE", "Petites equipes", "Structures locales"],
+          "Quand tout fonctionne seulement jusqu'au prochain incident, il faut une base de maintenance plus régulière et plus anticipée.",
+        deliverables: ["Suivi de postes", "Mises à jour", "Contrôle de stabilité", "Base de sécurité"],
+        audience: ["TPE", "Petites équipes", "Structures locales"],
         process: [
-          { title: "Etat des lieux", text: "Lister les points fragiles et les habitudes de travail." },
-          { title: "Routine", text: "Definir une maintenance legere mais reguliere." },
-          { title: "Suivi", text: "Ajuster selon les priorites et incidents observes." },
+          { title: "État des lieux", text: "Lister les points fragiles et les habitudes de travail." },
+          { title: "Routine", text: "Définir une maintenance légère mais régulière." },
+          { title: "Suivi", text: "Ajuster selon les priorités et incidents observés." },
         ],
         faq: [
-          { question: "Est-ce utile pour une petite structure ?", answer: "Oui, c'est souvent la petite structure qui gagne le plus a eviter les interruptions." },
+          { question: "Est-ce utile pour une petite structure ?", answer: "Oui, c'est souvent la petite structure qui gagne le plus à éviter les interruptions." },
         ],
       },
       {
         slug: "cybersecurite",
-        title: "Cybersecurite",
-        summary: "Protection des acces, hygiene numerique, sauvegarde et reduction des risques.",
+        title: "Cybersécurité",
+        summary: "Protection des accès, hygiène numérique, sauvegarde et réduction des risques.",
         problem:
-          "Quand les acces, les mots de passe, les postes ou les habitudes sont fragiles, le risque augmente tres vite.",
-        deliverables: ["Audit simple", "MFA et acces", "Sauvegarde", "Sensibilisation"],
-        audience: ["TPE / PME", "Entrepreneurs", "Equipes admin"],
+          "Quand les accès, les mots de passe, les postes ou les habitudes sont fragiles, le risque augmente très vite.",
+        deliverables: ["Audit simple", "MFA et accès", "Sauvegarde", "Sensibilisation"],
+        audience: ["TPE / PME", "Entrepreneurs", "Équipes admin"],
         process: [
-          { title: "Priorites", text: "Commencer par les failles les plus critiques." },
+          { title: "Priorités", text: "Commencer par les failles les plus critiques." },
           { title: "Protection", text: "Mettre en place des garde-fous simples et efficaces." },
           { title: "Adoption", text: "Faire en sorte que les bonnes pratiques soient applicables." },
         ],
         faq: [
-          { question: "Faut-il un gros budget pour commencer ?", answer: "Non, beaucoup d'ameliorations prioritaires sont surtout une question de methode." },
+          { question: "Faut-il un gros budget pour commencer ?", answer: "Non, beaucoup d'améliorations prioritaires sont surtout une question de méthode." },
         ],
       },
       {
         slug: "reseaux-wifi",
-        title: "Reseaux et Wi-Fi",
-        summary: "Configuration reseau, Wi-Fi, couverture, securisation et stabilite.",
+        title: "Réseaux et Wi-Fi",
+        summary: "Configuration réseau, Wi-Fi, couverture, sécurisation et stabilité.",
         problem:
-          "Quand la connectivite ralentit l'activite ou cree des zones instables, il faut une base reseau plus propre et plus fiable.",
-        deliverables: ["Audit reseau", "Configuration Wi-Fi", "Optimisation couverture", "Securisation minimale"],
+          "Quand la connectivité ralentit l'activité ou crée des zones instables, il faut une base réseau plus propre et plus fiable.",
+        deliverables: ["Audit réseau", "Configuration Wi-Fi", "Optimisation de la couverture", "Sécurisation minimale"],
         audience: ["Bureaux", "Commerces", "Petites structures", "Espaces d'accueil"],
         process: [
           { title: "Audit", text: "Observer la couverture, la configuration et les usages." },
-          { title: "Reglages", text: "Corriger l'architecture et les points faibles." },
-          { title: "Stabilisation", text: "Verifier la tenue dans les usages reels." },
+          { title: "Réglages", text: "Corriger l'architecture et les points faibles." },
+          { title: "Stabilisation", text: "Vérifier la tenue dans les usages réels." },
         ],
         faq: [
           { question: "Pouvez-vous intervenir sur une installation existante ?", answer: "Oui, l'optimisation de l'existant fait partie des cas les plus courants." },
@@ -366,19 +366,19 @@ const content: Record<ServicesLocale, ServicesSiteContent> = {
       },
       {
         slug: "seo-visibilite-locale",
-        title: "SEO et visibilite locale",
-        summary: "SEO local, GBP, contenu structure, signal local et meilleure visibilite.",
+        title: "SEO et visibilité locale",
+        summary: "SEO local, GBP, contenu structuré, signal local et meilleure visibilité.",
         problem:
-          "Quand une activite est peu visible localement malgre la qualite de l'offre, il faut une base SEO plus claire et plus reguliere.",
+          "Quand une activité est peu visible localement malgré la qualité de l'offre, il faut une base SEO plus claire et plus régulière.",
         deliverables: ["Base technique SEO", "Google Business Profile", "Pages claires", "FAQ et structure locale"],
-        audience: ["Commerces", "Prestataires", "Entrepreneurs locaux", "Structures de proximite"],
+        audience: ["Commerces", "Prestataires", "Entrepreneurs locaux", "Structures de proximité"],
         process: [
-          { title: "Etat initial", text: "Mesurer la visibilite actuelle et les ecarts." },
+          { title: "État initial", text: "Mesurer la visibilité actuelle et les écarts." },
           { title: "Fondations", text: "Corriger structure, contenu et signaux prioritaires." },
-          { title: "Renforcement", text: "Ameliorer la coherence locale et la lisibilite du site." },
+          { title: "Renforcement", text: "Améliorer la cohérence locale et la lisibilité du site." },
         ],
         faq: [
-          { question: "Google Maps fait-il partie du travail ?", answer: "Oui, la coherence locale inclut aussi la fiche et les signaux de confiance." },
+          { question: "Google Maps fait-il partie du travail ?", answer: "Oui, la cohérence locale inclut aussi la fiche et les signaux de confiance." },
         ],
       },
       {
@@ -386,33 +386,33 @@ const content: Record<ServicesLocale, ServicesSiteContent> = {
         title: "Solutions cloud",
         summary: "Microsoft 365, Google Workspace, sauvegarde, collaboration et structuration.",
         problem:
-          "Quand les fichiers, emails et droits d'acces sont mal organises, le cloud doit devenir un outil de clarte, pas une source de confusion.",
+          "Quand les fichiers, emails et droits d'accès sont mal organisés, le cloud doit devenir un outil de clarté, pas une source de confusion.",
         deliverables: ["Organisation cloud", "Messagerie", "Partage documentaire", "Sauvegarde et droits"],
-        audience: ["Petites equipes", "Structures en croissance", "Entrepreneurs organises"],
+        audience: ["Petites équipes", "Structures en croissance", "Entrepreneurs organisés"],
         process: [
-          { title: "Choix", text: "Selectionner la bonne base entre usages, outils et contraintes." },
-          { title: "Mise en place", text: "Configurer correctement comptes, fichiers et acces." },
-          { title: "Transmission", text: "Rendre l'usage simple pour l'equipe." },
+          { title: "Choix", text: "Sélectionner la bonne base entre usages, outils et contraintes." },
+          { title: "Mise en place", text: "Configurer correctement comptes, fichiers et accès." },
+          { title: "Transmission", text: "Rendre l'usage simple pour l'équipe." },
         ],
         faq: [
-          { question: "Microsoft 365 ou Google Workspace ?", answer: "La reponse depend surtout des usages et du mode de travail de l'equipe." },
+          { question: "Microsoft 365 ou Google Workspace ?", answer: "La réponse dépend surtout des usages et du mode de travail de l'équipe." },
         ],
       },
       {
         slug: "experiences-3d",
-        title: "Experiences 3D",
-        summary: "Univers interactifs, narration immersive et experiences digitales avancees.",
+        title: "Expériences 3D",
+        summary: "Univers interactifs, narration immersive et expériences digitales avancées.",
         problem:
-          "Quand un projet doit se differencier fortement, la 3D et l'immersion peuvent donner une presence plus memorable et plus distinctive.",
-        deliverables: ["Direction d'experience", "Scene immersive", "Integration web", "Optimisation performance"],
-        audience: ["Marques", "Studios", "Lancements premium", "Projets a forte desirabilite"],
+          "Quand un projet doit se différencier fortement, la 3D et l'immersion peuvent donner une présence plus mémorable et plus distinctive.",
+        deliverables: ["Direction d'expérience", "Scène immersive", "Intégration web", "Optimisation de la performance"],
+        audience: ["Marques", "Studios", "Lancements premium", "Projets à forte désirabilité"],
         process: [
-          { title: "Concept", text: "Definir l'effet recherche et la place de l'immersion." },
+          { title: "Concept", text: "Définir l'effet recherché et la place de l'immersion." },
           { title: "Prototype", text: "Valider l'intention visuelle et technique." },
-          { title: "Integration", text: "Assurer une execution premium sans sacrifier la fluidite." },
+          { title: "Intégration", text: "Assurer une exécution premium sans sacrifier la fluidité." },
         ],
         faq: [
-          { question: "Peut-on garder un site rapide avec de la 3D ?", answer: "Oui, si la 3D est pensee comme un levier d'identite et non comme une surcharge." },
+          { question: "Peut-on garder un site rapide avec de la 3D ?", answer: "Oui, si la 3D est pensée comme un levier d'identité et non comme une surcharge." },
         ],
       },
     ],
@@ -424,14 +424,14 @@ const content: Record<ServicesLocale, ServicesSiteContent> = {
       about: "About",
       faq: "FAQ",
       contact: "Contact",
-      mainSite: "Main site",
+      mainSite: "Back to home",
     },
     home: {
-      eyebrow: "Genesis Services",
+      eyebrow: "Genesis Connect",
       title: "Clear, structured and actionable digital expertise.",
-      subtitle: "A dedicated services website.",
+      subtitle: "Websites, development, IT support and technical guidance.",
       description:
-        "Genesis Services focuses the expertise offer into one place: websites, development, IT support, local SEO, cloud, cybersecurity, networking and advanced digital experiences.",
+        "Genesis Connect supports companies, founders and organizations with websites, development, IT support, local SEO, cloud, cybersecurity, networking and advanced digital experiences.",
       primaryCta: "Request an audit",
       secondaryCta: "View services",
       needsTitle: "Needs we cover",
@@ -442,7 +442,7 @@ const content: Record<ServicesLocale, ServicesSiteContent> = {
         { title: "Protection", text: "Cybersecurity, backups and risk reduction." },
       ],
       servicesTitle: "Service areas",
-      servicesLead: "Each domain has its own page, clearer language and a simpler conversion path.",
+      servicesLead: "Each area has its own page: the problem, the deliverables, the audience and the method.",
       methodTitle: "How we work",
       method: [
         { title: "Audit", text: "We frame the need, constraints and priority level." },
@@ -452,19 +452,29 @@ const content: Record<ServicesLocale, ServicesSiteContent> = {
       ],
       faqTitle: "FAQ",
       faq: [
-        { question: "Is this different from the main Genesis Connect site?", answer: "Yes. This version is organized around services and expertise only." },
-        { question: "Can one request include web, cloud and IT?", answer: "Yes. The idea is to centralize related needs in one clear workflow." },
-        { question: "Is it suitable for small businesses?", answer: "Yes. The structure is designed for founders, small teams and local organizations." },
+        {
+          question: "How do we start a request?",
+          answer:
+            "Describe the need, the context and the level of urgency. We reply with a clear framing and the next steps.",
+        },
+        {
+          question: "Can one request include web, cloud and IT?",
+          answer: "Yes. Related web, technical and organizational needs can be framed in one readable plan.",
+        },
+        {
+          question: "Is it suitable for small businesses?",
+          answer: "Yes. The structure is designed for founders, small teams and local organizations.",
+        },
       ],
-      finalTitle: "One clearer place for real service needs.",
-      finalText: "This dedicated structure helps position the offer, qualify requests and guide conversions more efficiently.",
+      finalTitle: "One clear contact for real service needs.",
+      finalText: "Describe the need. We frame the request, clarify the relevant offer and propose a concrete action plan.",
     },
     about: {
       eyebrow: "About",
-      title: "A clearer base for the expertise side of Genesis.",
+      title: "A clear reading of the Genesis Connect offer.",
       description:
-        "Genesis Services separates the studio universe from the service, support and expertise offer. It improves clarity, conversion and overall readability.",
-      valuesTitle: "What drives this site",
+        "Genesis Connect presents its web, IT and support services here. Each offer is written so you can quickly judge whether it matches your need.",
+      valuesTitle: "What guides this offer",
       values: [
         { title: "Clarity", text: "Each page should help visitors understand whether the service fits." },
         { title: "Usefulness", text: "The content should support decisions, not only aesthetics." },
@@ -472,35 +482,35 @@ const content: Record<ServicesLocale, ServicesSiteContent> = {
       ],
       approachTitle: "Approach",
       approach: [
-        "More direct wording than the main site.",
+        "Clear, precise wording oriented toward action.",
         "Pages structured by problem, deliverables, audience and method.",
-        "Simpler conversion through contact, structured email and audit requests.",
+        "Simple contact through a structured email and an audit request.",
       ],
     },
     faqPage: {
       eyebrow: "FAQ",
       title: "Key answers before getting in touch.",
-      description: "A focused FAQ to explain positioning, services and the working method.",
+      description: "A focused FAQ to explain the services and the working method.",
     },
     contact: {
       eyebrow: "Contact",
       title: "Let us discuss your technical, web or organizational needs.",
-      description: "This contact structure is designed to qualify requests faster and answer more clearly.",
+      description: "Share the useful context. We qualify the request and reply with a clear framing.",
       cards: [
         { title: "Who", text: "Founders, small businesses, associations and structured local organizations." },
         { title: "What", text: "Websites, IT, cloud, security, SEO, automation or mixed needs." },
         { title: "How", text: "Structured email, prioritization and a readable action plan." },
       ],
       emailCta: "Send a request",
-      backToMain: "Back to main site",
-      mailSubject: "Request - Genesis Services",
+      backToMain: "Back to home",
+      mailSubject: "Request - Genesis Connect",
       mailBody:
         "Name :\nCompany :\nIndustry :\nMain need :\nContext :\nGoals :\nBudget :\nTimeline :\nAdditional information :",
     },
     domains: {
       eyebrow: "Services",
       title: "One page per service area.",
-      description: "The expertise website is structured around simple, detailed and action-oriented service pages.",
+      description: "Each area has a detailed page that is simple to browse and oriented toward action.",
       cta: "View service",
     },
     common: {
@@ -511,7 +521,161 @@ const content: Record<ServicesLocale, ServicesSiteContent> = {
       faq: "FAQ",
       contactCta: "Request an audit",
     },
-    services: [],
+    services: [
+      {
+        slug: "creation-sites-internet",
+        title: "Website creation",
+        summary: "Showcase sites, professional websites, redesigns, maintenance and a solid SEO base.",
+        problem:
+          "When an online presence does not reflect the real level of the activity, a clearer, more credible and more effective base is needed.",
+        deliverables: ["Showcase or corporate website", "UX/UI redesign", "Technical SEO base", "Maintenance and hosting"],
+        audience: ["Small businesses", "Independents", "Associations", "Local brands"],
+        process: [
+          { title: "Framing", text: "Positioning, goals, site structure and conversion." },
+          { title: "Design", text: "A clearer, premium and structured interface." },
+          { title: "Launch", text: "Integration, performance, technical SEO and follow-up." },
+        ],
+        faq: [
+          { question: "Is SEO included?", answer: "Yes, a clean SEO base is built in from the start." },
+        ],
+      },
+      {
+        slug: "developpement-web-applications",
+        title: "Web development and applications",
+        summary: "Business tools, automation, internal interfaces and custom platforms.",
+        problem:
+          "When existing tools slow the activity down, a custom product can simplify operations and the flow of information.",
+        deliverables: ["Web application", "Automation", "Back office", "Internal process integration"],
+        audience: ["Companies", "Growing organizations", "Operational teams"],
+        process: [
+          { title: "Analysis", text: "Understand flows, users and friction points." },
+          { title: "Prototype", text: "Set a clear base before full execution." },
+          { title: "Delivery", text: "Build by priorities and useful iterations." },
+        ],
+        faq: [
+          { question: "Can we start from a vague need?", answer: "Yes. Framing is precisely there to clarify the real need." },
+        ],
+      },
+      {
+        slug: "depannage-informatique",
+        title: "IT troubleshooting",
+        summary: "Incident resolution, support, cleanup, recovery and fast assistance.",
+        problem:
+          "When a computer, software or environment blocks the activity, a pragmatic and reassuring intervention is needed.",
+        deliverables: ["Incident diagnosis", "Service recovery", "Software cleanup", "User support"],
+        audience: ["Small businesses", "Independents", "Associations"],
+        process: [
+          { title: "Diagnosis", text: "Identify the cause of the blockage and how critical it is." },
+          { title: "Fix", text: "Resolve quickly with the most stable solution." },
+          { title: "Prevention", text: "Put a few simple protections in place to avoid recurrence." },
+        ],
+        faq: [
+          { question: "Do you work remotely?", answer: "Yes. When the context allows it, remote support is preferred." },
+        ],
+      },
+      {
+        slug: "maintenance-informatique",
+        title: "IT maintenance",
+        summary: "Preventive and corrective maintenance, updates and day-to-day stability.",
+        problem:
+          "When everything works only until the next incident, a more regular and anticipatory maintenance base is needed.",
+        deliverables: ["Device follow-up", "Updates", "Stability checks", "Security baseline"],
+        audience: ["Small businesses", "Small teams", "Local organizations"],
+        process: [
+          { title: "Assessment", text: "List weak points and working habits." },
+          { title: "Routine", text: "Define light but regular maintenance." },
+          { title: "Follow-up", text: "Adjust according to priorities and observed incidents." },
+        ],
+        faq: [
+          { question: "Is it useful for a small organization?", answer: "Yes. Small structures often gain the most from avoiding interruptions." },
+        ],
+      },
+      {
+        slug: "cybersecurite",
+        title: "Cybersecurity",
+        summary: "Access protection, digital hygiene, backups and risk reduction.",
+        problem:
+          "When access, passwords, devices or habits are fragile, risk rises very quickly.",
+        deliverables: ["Simple audit", "MFA and access", "Backup", "Awareness"],
+        audience: ["Small businesses", "Founders", "Admin teams"],
+        process: [
+          { title: "Priorities", text: "Start with the most critical gaps." },
+          { title: "Protection", text: "Put simple and effective safeguards in place." },
+          { title: "Adoption", text: "Make good practices actually usable." },
+        ],
+        faq: [
+          { question: "Do we need a large budget to start?", answer: "No. Many priority improvements are mainly a matter of method." },
+        ],
+      },
+      {
+        slug: "reseaux-wifi",
+        title: "Networks and Wi-Fi",
+        summary: "Network setup, Wi-Fi, coverage, security and stability.",
+        problem:
+          "When connectivity slows the activity or creates unstable areas, a cleaner and more reliable network base is needed.",
+        deliverables: ["Network audit", "Wi-Fi setup", "Coverage optimization", "Minimum security"],
+        audience: ["Offices", "Shops", "Small organizations", "Welcome spaces"],
+        process: [
+          { title: "Audit", text: "Observe coverage, configuration and usage." },
+          { title: "Settings", text: "Correct the architecture and weak points." },
+          { title: "Stabilization", text: "Check that it holds in real use." },
+        ],
+        faq: [
+          { question: "Can you work on an existing setup?", answer: "Yes. Optimizing what already exists is one of the most common cases." },
+        ],
+      },
+      {
+        slug: "seo-visibilite-locale",
+        title: "SEO and local visibility",
+        summary: "Local SEO, Google Business Profile, structured content, local signals and better visibility.",
+        problem:
+          "When an activity is hard to find locally despite a strong offer, a clearer and more regular SEO base is needed.",
+        deliverables: ["Technical SEO base", "Google Business Profile", "Clear pages", "FAQ and local structure"],
+        audience: ["Shops", "Local providers", "Local founders", "Neighborhood organizations"],
+        process: [
+          { title: "Baseline", text: "Measure current visibility and gaps." },
+          { title: "Foundations", text: "Fix structure, content and priority signals." },
+          { title: "Reinforcement", text: "Improve local consistency and site readability." },
+        ],
+        faq: [
+          { question: "Is Google Maps part of the work?", answer: "Yes. Local consistency also includes the listing and trust signals." },
+        ],
+      },
+      {
+        slug: "solutions-cloud",
+        title: "Cloud solutions",
+        summary: "Microsoft 365, Google Workspace, backup, collaboration and structure.",
+        problem:
+          "When files, emails and access rights are poorly organized, the cloud should become a tool for clarity, not confusion.",
+        deliverables: ["Cloud organization", "Email", "Document sharing", "Backup and rights"],
+        audience: ["Small teams", "Growing organizations", "Organized founders"],
+        process: [
+          { title: "Choice", text: "Select the right base for usage, tools and constraints." },
+          { title: "Setup", text: "Configure accounts, files and access correctly." },
+          { title: "Handover", text: "Make daily use simple for the team." },
+        ],
+        faq: [
+          { question: "Microsoft 365 or Google Workspace?", answer: "The answer depends mainly on usage and how the team works." },
+        ],
+      },
+      {
+        slug: "experiences-3d",
+        title: "3D experiences",
+        summary: "Interactive worlds, immersive storytelling and advanced digital experiences.",
+        problem:
+          "When a project needs to stand out strongly, 3D and immersion can create a more memorable and distinctive presence.",
+        deliverables: ["Experience direction", "Immersive scene", "Web integration", "Performance optimization"],
+        audience: ["Brands", "Studios", "Premium launches", "High-desire projects"],
+        process: [
+          { title: "Concept", text: "Define the intended effect and the role of immersion." },
+          { title: "Prototype", text: "Validate the visual and technical intention." },
+          { title: "Integration", text: "Deliver a premium execution without sacrificing fluidity." },
+        ],
+        faq: [
+          { question: "Can a site stay fast with 3D?", answer: "Yes, if 3D is treated as an identity lever rather than extra weight." },
+        ],
+      },
+    ],
   },
   zh: {
     nav: {
@@ -520,14 +684,14 @@ const content: Record<ServicesLocale, ServicesSiteContent> = {
       about: "关于",
       faq: "FAQ",
       contact: "联系",
-      mainSite: "主站",
+      mainSite: "返回首页",
     },
     home: {
-      eyebrow: "Genesis Services",
-      title: "更清晰、更结构化、更可执行的专业服务站。",
-      subtitle: "一个专门承载 expertise 的新站点。",
+      eyebrow: "Genesis Connect",
+      title: "更清晰、更结构化、更可执行的专业服务。",
+      subtitle: "网站、开发、IT 支持与技术陪伴。",
       description:
-        "Genesis Services 把网站建设、开发、IT 支持、本地 SEO、云协作、网络安全、网络配置与高级数字体验集中到一个更清楚的空间里。",
+        "Genesis Connect 为企业、创业者与组织提供网站建设、开发、IT 支持、本地 SEO、云协作、网络安全、网络配置与高级数字体验。",
       primaryCta: "申请诊断",
       secondaryCta: "查看服务",
       needsTitle: "覆盖的需求",
@@ -538,7 +702,7 @@ const content: Record<ServicesLocale, ServicesSiteContent> = {
         { title: "保护", text: "网络安全、备份与风险降低。" },
       ],
       servicesTitle: "服务领域",
-      servicesLead: "每个领域都有自己的说明页面、更直接的表达和更简单的转化路径。",
+      servicesLead: "每个领域都有独立说明页：问题、交付内容、适用对象与方法。",
       methodTitle: "工作方式",
       method: [
         { title: "诊断", text: "明确需求、限制与优先级。" },
@@ -548,19 +712,25 @@ const content: Record<ServicesLocale, ServicesSiteContent> = {
       ],
       faqTitle: "常见问题",
       faq: [
-        { question: "这个站和主站有什么不同？", answer: "这个站专门承载服务与 expertise，不再混合 studio 表达。" },
-        { question: "一个需求可以同时涉及网站、云与 IT 吗？", answer: "可以，这正是新站要解决的整理与统一问题。" },
+        {
+          question: "如何开始提出需求？",
+          answer: "请说明需求、背景与紧急程度。我们会回复清晰的范围说明与后续步骤。",
+        },
+        {
+          question: "一个需求可以同时涉及网站、云与 IT 吗？",
+          answer: "可以。相关的网站、技术与组织需求可以放在同一次沟通中，再整理成一份可读的计划。",
+        },
         { question: "适合小企业吗？", answer: "适合，特别适合创业者、小团队与本地组织。" },
       ],
-      finalTitle: "把真实需求放进一个更清楚的框架里。",
-      finalText: "这个新站的目标是让服务更容易理解、联系更快、转化更顺畅。",
+      finalTitle: "把真实需求交给一位清楚的对接人。",
+      finalText: "请说明您的需求。我们会界定范围、明确对应服务，并提出可执行的行动计划。",
     },
     about: {
       eyebrow: "关于",
-      title: "为 expertise 单独建立更清晰的基础。",
+      title: "清楚了解 Genesis Connect 的服务内容。",
       description:
-        "Genesis Services 将 studio 叙事与服务型表达分开，让定位、内容和转化更加清楚。",
-      valuesTitle: "这个站点的核心",
+        "Genesis Connect 在此介绍网站、IT 与陪伴类服务。每一项内容都写得足够清楚，方便您判断是否符合当前需求。",
+      valuesTitle: "这项服务的核心",
       values: [
         { title: "清晰", text: "每个页面都要帮助访客快速判断是否匹配需求。" },
         { title: "实用", text: "内容优先帮助决策，而不是只做展示。" },
@@ -568,35 +738,35 @@ const content: Record<ServicesLocale, ServicesSiteContent> = {
       ],
       approachTitle: "方法",
       approach: [
-        "语言比主站更直接。",
+        "语言清楚、准确，并指向可执行的下一步。",
         "页面按问题、交付内容、适用对象与流程组织。",
-        "通过联系页、结构化邮件与诊断请求提升转化。",
+        "通过联系页、结构化邮件与诊断请求完成沟通。",
       ],
     },
     faqPage: {
       eyebrow: "FAQ",
       title: "联系之前最重要的答案。",
-      description: "聚焦说明定位、服务与合作方式。",
+      description: "聚焦说明服务内容与合作方式。",
     },
     contact: {
       eyebrow: "联系",
-      title: "讨论你的技术、网站或组织需求。",
-      description: "这个联系结构旨在更快地收集需求并给出更清晰的回应。",
+      title: "讨论您的技术、网站或组织需求。",
+      description: "请补充有用的背景。我们会界定需求，并给出清晰的回复。",
       cards: [
         { title: "适合谁", text: "创业者、小企业、协会与本地组织。" },
         { title: "适合什么", text: "网站、IT、云、安全、SEO、自动化或混合需求。" },
         { title: "如何进行", text: "结构化邮件、优先级判断与清晰行动计划。" },
       ],
       emailCta: "发送需求",
-      backToMain: "返回主站",
-      mailSubject: "需求 - Genesis Services",
+      backToMain: "返回首页",
+      mailSubject: "需求 - Genesis Connect",
       mailBody:
         "姓名：\n公司：\n行业：\n核心需求：\n背景：\n目标：\n预算：\n时间：\n补充信息：",
     },
     domains: {
       eyebrow: "服务",
       title: "每个服务领域都有独立页面。",
-      description: "新的 expertise 站点围绕详细、清晰、可行动的服务页面展开。",
+      description: "每个领域都有详细、清晰、便于浏览并指向行动的说明页。",
       cta: "查看服务",
     },
     common: {
@@ -607,19 +777,136 @@ const content: Record<ServicesLocale, ServicesSiteContent> = {
       faq: "FAQ",
       contactCta: "申请诊断",
     },
-    services: [],
+    services: [
+      {
+        slug: "creation-sites-internet",
+        title: "网站建设",
+        summary: "展示型网站、专业网站、改版、维护与扎实的 SEO 基础。",
+        problem: "当线上形象无法体现业务真实水平时，需要一个更清晰、更可信、更有效的基础。",
+        deliverables: ["展示型或企业网站", "UX/UI 改版", "技术 SEO 基础", "维护与托管"],
+        audience: ["小微企业", "独立从业者", "协会", "本地品牌"],
+        process: [
+          { title: "梳理", text: "定位、目标、信息架构与转化。" },
+          { title: "设计", text: "更清晰、更高级、更有结构的界面。" },
+          { title: "上线", text: "集成、性能、技术 SEO 与跟进。" },
+        ],
+        faq: [{ question: "是否包含 SEO？", answer: "是的，从设计阶段就会纳入干净的 SEO 基础。" }],
+      },
+      {
+        slug: "developpement-web-applications",
+        title: "Web 开发与应用",
+        summary: "业务工具、自动化、内部界面与定制平台。",
+        problem: "当现有工具拖慢业务时，定制产品可以简化运营与信息流转。",
+        deliverables: ["Web 应用", "自动化", "后台", "内部流程集成"],
+        audience: ["企业", "成长中的组织", "运营团队"],
+        process: [
+          { title: "分析", text: "理解流程、用户与摩擦点。" },
+          { title: "原型", text: "在完整执行前先建立清晰基础。" },
+          { title: "交付", text: "按优先级与有效迭代推进。" },
+        ],
+        faq: [{ question: "可以从模糊需求开始吗？", answer: "可以，梳理阶段正是为了澄清真实需求。" }],
+      },
+      {
+        slug: "depannage-informatique",
+        title: "IT 故障处理",
+        summary: "故障排查、协助、清理、恢复与快速支持。",
+        problem: "当电脑、软件或环境阻塞业务时，需要务实且令人安心的处理。",
+        deliverables: ["故障诊断", "恢复运行", "软件清理", "用户支持"],
+        audience: ["小微企业", "独立从业者", "协会"],
+        process: [
+          { title: "诊断", text: "找出阻塞原因及其严重程度。" },
+          { title: "修复", text: "用最稳定的方案尽快解决。" },
+          { title: "预防", text: "落实简单防护，避免再次发生。" },
+        ],
+        faq: [{ question: "可以远程处理吗？", answer: "可以。在条件允许时，优先远程协助。" }],
+      },
+      {
+        slug: "maintenance-informatique",
+        title: "IT 维护",
+        summary: "预防性与纠正性维护、更新与日常稳定。",
+        problem: "如果系统只能撑到下一次故障，就需要更规律、更提前的维护基础。",
+        deliverables: ["设备跟进", "更新", "稳定性检查", "安全基础"],
+        audience: ["小微企业", "小团队", "本地组织"],
+        process: [
+          { title: "现状评估", text: "列出薄弱点与工作习惯。" },
+          { title: "例行维护", text: "制定轻量但规律的维护。" },
+          { title: "跟进", text: "根据优先级与已观察故障进行调整。" },
+        ],
+        faq: [{ question: "对小型组织有用吗？", answer: "有用。小型结构往往最能从减少中断中受益。" }],
+      },
+      {
+        slug: "cybersecurite",
+        title: "网络安全",
+        summary: "访问保护、数字卫生、备份与风险降低。",
+        problem: "当访问权限、密码、设备或习惯较脆弱时，风险会迅速上升。",
+        deliverables: ["简易审计", "多因素认证与权限", "备份", "意识提升"],
+        audience: ["小微企业", "创业者", "行政团队"],
+        process: [
+          { title: "优先级", text: "先处理最关键的缺口。" },
+          { title: "防护", text: "落实简单有效的保护措施。" },
+          { title: "落地", text: "让良好实践真正可执行。" },
+        ],
+        faq: [{ question: "开始是否需要高预算？", answer: "不需要。许多优先改进首先是方法问题。" }],
+      },
+      {
+        slug: "reseaux-wifi",
+        title: "网络与 Wi-Fi",
+        summary: "网络配置、Wi-Fi、覆盖、安全与稳定。",
+        problem: "当连接拖慢业务或出现不稳定区域时，需要更干净、更可靠的网络基础。",
+        deliverables: ["网络审计", "Wi-Fi 配置", "覆盖优化", "基础安全"],
+        audience: ["办公室", "商铺", "小型组织", "接待空间"],
+        process: [
+          { title: "审计", text: "观察覆盖、配置与使用情况。" },
+          { title: "调整", text: "修正架构与薄弱点。" },
+          { title: "稳定", text: "在真实使用中验证效果。" },
+        ],
+        faq: [{ question: "可以处理现有安装吗？", answer: "可以。优化现有环境是最常见的情况之一。" }],
+      },
+      {
+        slug: "seo-visibilite-locale",
+        title: "SEO 与本地可见度",
+        summary: "本地 SEO、Google 商家资料、结构化内容、本地信号与更好的可见度。",
+        problem: "当业务质量不错却难以被本地用户找到时，需要更清晰、更持续的 SEO 基础。",
+        deliverables: ["技术 SEO 基础", "Google 商家资料", "清晰页面", "FAQ 与本地结构"],
+        audience: ["商铺", "本地服务商", "本地创业者", "社区组织"],
+        process: [
+          { title: "起点评估", text: "衡量当前可见度与差距。" },
+          { title: "基础建设", text: "修正结构、内容与优先信号。" },
+          { title: "强化", text: "提升本地一致性与网站可读性。" },
+        ],
+        faq: [{ question: "Google Maps 是否包含在内？", answer: "是的。本地一致性也包括商家资料与信任信号。" }],
+      },
+      {
+        slug: "solutions-cloud",
+        title: "云解决方案",
+        summary: "Microsoft 365、Google Workspace、备份、协作与结构化。",
+        problem: "当文件、邮件与权限组织混乱时，云应当成为清晰工具，而不是新的混乱来源。",
+        deliverables: ["云组织", "邮箱", "文档共享", "备份与权限"],
+        audience: ["小团队", "成长中的组织", "有条理的创业者"],
+        process: [
+          { title: "选择", text: "根据用途、工具与限制选择合适基础。" },
+          { title: "部署", text: "正确配置账户、文件与权限。" },
+          { title: "交接", text: "让团队日常使用变得简单。" },
+        ],
+        faq: [{ question: "选 Microsoft 365 还是 Google Workspace？", answer: "主要取决于实际用途与团队工作方式。" }],
+      },
+      {
+        slug: "experiences-3d",
+        title: "3D 体验",
+        summary: "互动世界、沉浸叙事与高级数字体验。",
+        problem: "当项目需要明显差异化时，3D 与沉浸感可以带来更难忘、更独特的存在感。",
+        deliverables: ["体验方向", "沉浸场景", "Web 集成", "性能优化"],
+        audience: ["品牌", "工作室", "高端发布", "高期望项目"],
+        process: [
+          { title: "概念", text: "明确预期效果与沉浸感的位置。" },
+          { title: "原型", text: "验证视觉与技术意图。" },
+          { title: "集成", text: "在不牺牲流畅度的前提下完成高级执行。" },
+        ],
+        faq: [{ question: "加入 3D 后网站还能保持快速吗？", answer: "可以，前提是把 3D 当作识别杠杆，而不是额外负担。" }],
+      },
+    ],
   },
 };
-
-content.en.services = content.fr.services.map((service) => ({
-  ...service,
-  summary: service.summary,
-}));
-
-content.zh.services = content.fr.services.map((service) => ({
-  ...service,
-  summary: service.summary,
-}));
 
 export function getServicesSiteContent(locale: string) {
   return content[getServicesLocale(locale)];
