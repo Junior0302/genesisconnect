@@ -1,40 +1,32 @@
-import { Suspense } from "react";
 import { Environment } from "@react-three/drei";
 
-function SoftEnvironment() {
-  return <Environment preset="city" environmentIntensity={0.65} />;
-}
-
 export default function Lights() {
-  // Always warm HDR with the Canvas (incl. intro). Deferring it caused a black flash.
   return (
     <>
-      <ambientLight intensity={1.1} />
-      <hemisphereLight args={["#FFF5EB", "#2A1C15", 1.2]} />
-
+      {/* Key Light: Main source, soft, from top-right */}
       <spotLight
-        position={[5, 7, 14]}
-        angle={0.6}
-        penumbra={0.9}
-        intensity={2.5}
-        castShadow={false}
-        target-position={[0, 0.4, 0]}
-      />
-
-      <pointLight position={[-7, 3, 10]} intensity={1.45} color="#E8D5C4" />
-
-      <spotLight
-        position={[-2, 5, -6]}
-        intensity={1.55}
-        color="#FFFFFF"
-        angle={0.7}
+        position={[5, 5, 15]}
+        angle={0.3}
         penumbra={1}
-        castShadow={false}
+        intensity={2}
+        castShadow
+        shadow-bias={-0.0001}
       />
 
-      <Suspense fallback={null}>
-        <SoftEnvironment />
-      </Suspense>
+      {/* Fill Light: Weaker, from opposite side, fills shadows */}
+      <pointLight position={[-5, 0, 15]} intensity={0.5} color="#E0D0C0" />
+
+      {/* Rim Light: Backlight to separate model from background */}
+      <spotLight
+        position={[0, 5, -10]}
+        intensity={3}
+        color="#FFFFFF"
+        angle={0.5}
+        penumbra={1}
+      />
+
+      {/* HDRI Environment for premium metal reflections */}
+      <Environment preset="city" />
     </>
   );
 }

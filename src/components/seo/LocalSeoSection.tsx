@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import Reveal from "@/components/ui/Reveal";
 import TransitionLink from "@/components/ui/TransitionLink";
 import {
   alsaceCities,
@@ -24,11 +25,11 @@ export default function LocalSeoSection() {
 
   return (
     <section
-      className="relative z-20 bg-[#22160f] px-5 py-14 sm:px-6 md:px-10 md:py-20"
+      className="relative z-20 bg-[#22160f] py-14 md:py-20"
       aria-labelledby="local-seo-heading"
       data-speakable
     >
-      <div className="reveal-text mx-auto max-w-5xl">
+      <Reveal className="page-shell">
         <p className="mb-4 text-center text-[10px] uppercase tracking-[0.28em] text-[#FAF9F6]/55 sm:text-[11px]">
           {t("eyebrow")}
         </p>
@@ -73,17 +74,19 @@ export default function LocalSeoSection() {
             {studioAddress.streetAddress}, {studioAddress.postalCode}{" "}
             {studioAddress.addressLocality}
           </p>
-          <p className="mt-1">
+          <p className="mt-1 flex flex-col items-center gap-1 sm:flex-row sm:justify-center sm:gap-2">
             <a
               href={businessPhoneHref}
               className="transition-colors hover:text-[#D4AF37]"
             >
               {businessPhone}
             </a>
-            {" · "}
+            <span className="hidden sm:inline" aria-hidden>
+              ·
+            </span>
             <a
               href={`mailto:${businessEmail}`}
-              className="transition-colors hover:text-[#D4AF37]"
+              className="max-w-full break-words transition-colors hover:text-[#D4AF37]"
             >
               {businessEmail}
             </a>
@@ -124,7 +127,7 @@ export default function LocalSeoSection() {
             {t("ctaContact")}
           </TransitionLink>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

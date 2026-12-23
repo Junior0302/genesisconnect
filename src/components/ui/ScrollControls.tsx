@@ -119,7 +119,7 @@ export default function ScrollControls() {
       */}
       <div 
         className="fixed top-0 bottom-0 z-40 w-[1px] bg-[#FAF9F6]/5 pointer-events-none"
-        style={{ left: "var(--decor-offset)" }}
+        style={{ left: "max(0.75rem, calc(var(--page-gutter) * 0.45))" }}
       >
         {/* Animated Scroll Hint (Moving Line inside the track) */}
         <div className="absolute top-0 bottom-0 left-0 w-full overflow-hidden">
@@ -135,7 +135,11 @@ export default function ScrollControls() {
       <button
         ref={backToTopRef}
         onClick={scrollToTop}
-        className="fixed bottom-6 md:bottom-12 right-6 md:right-12 z-40 w-12 h-12 rounded-full border border-[#FAF9F6]/20 flex items-center justify-center bg-[#2A1C15]/10 backdrop-blur-md text-[#FAF9F6] hover:bg-[#FAF9F6] hover:text-[#2A1C15] hover:border-[#FAF9F6] transition-all duration-500 opacity-0 scale-0 group"
+        className="fixed z-40 flex h-12 w-12 items-center justify-center rounded-full border border-[#FAF9F6]/20 bg-[#2A1C15]/10 text-[#FAF9F6] opacity-0 scale-0 backdrop-blur-md transition-all duration-500 hover:border-[#FAF9F6] hover:bg-[#FAF9F6] hover:text-[#2A1C15] group"
+        style={{
+          right: "max(1rem, var(--page-gutter))",
+          bottom: "max(1.25rem, env(safe-area-inset-bottom))",
+        }}
         aria-label="Back to top"
       >
         <ArrowUp strokeWidth={1} size={20} className="group-hover:-translate-y-1 transition-transform duration-300" />

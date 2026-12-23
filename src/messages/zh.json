@@ -67,7 +67,7 @@
     },
     "SeoSection": {
       "title": "巴黎、法兰西岛与阿尔萨斯的 IT、网站与本地 SEO",
-      "text": "Genesis Connect 为企业与协会提供 IT 支持、网络安全、云、网站建设、Web 开发、本地 SEO 与 AI Search Optimization。\n\n位于巴黎 8 区，服务法兰西岛与阿尔萨斯（斯特拉斯堡、科尔马、米卢斯、阿格诺等），并支持远程协作。"
+      "text": "Genesis Connect 为企业与协会提供 IT 支持、网络安全、云、网站建设、Web 开发、本地 SEO 与 AI Search Optimization。\n\n位于欧贝维利耶（Aubervilliers），服务法兰西岛与阿尔萨斯（斯特拉斯堡、科尔马、米卢斯、阿格诺等），并支持远程协作。"
     },
     "LocalSeo": {
       "eyebrow": "本地 SEO 与服务区域",
@@ -83,7 +83,7 @@
       "faqs": {
         "0": {
           "q": "是否覆盖阿尔萨斯与法兰西岛？",
-          "a": "是。工作室位于巴黎（特龙歇街 29 号，75008）。我们覆盖法兰西岛与阿尔萨斯，并在合适时提供远程支持。"
+          "a": "是。工作室位于欧贝维利耶（12 rue Henri Murger, 93300）。我们覆盖法兰西岛与阿尔萨斯，并在合适时提供远程支持。"
         },
         "1": {
           "q": "是否提供巴黎与斯特拉斯堡本地 SEO？",
@@ -360,13 +360,13 @@
       "Publisher": {
         "title": "01. 网站发布者",
         "text1": "<strong>Genesis Connect</strong> 网站发布者为：",
-        "text2": "<strong>Genesis Connect Studio</strong><br/>资本金 1,000 欧元的简易股份公司 (SAS)<br/>总部：29 rue Tronchet, 75008 Paris<br/>巴黎 RCS 注册号 123 456 789<br/>欧盟增值税号：FR 12 123456789",
-        "text3": "<strong>出版总监：</strong> Niaty Junior Tamba<br/><strong>联系方式：</strong> hello@genesisconnectstudio.com"
+        "text2": "<strong>Tamba Niaty Junior</strong><br></br>个体经营者（entrepreneur individuel）<br></br>商号：Genesis Connect Studio<br></br>注册地址：12 rue Henri Murger, 93300 Aubervilliers, France<br></br>SIREN：132 459 421<br></br>SIRET：132 459 421 00013<br></br>于 2026 年 11 月 12 日登记于法国国家企业登记册（RNE）<br></br>APE 代码：6201Z — 计算机编程<br></br>主营业务：信息技术咨询",
+        "text3": "<strong>出版总监：</strong> Tamba Niaty Junior<br></br><strong>联系方式：</strong> hello@genesisconnectstudio.com"
       },
       "Hosting": {
         "title": "02. 托管",
         "text1": "网站托管方：",
-        "text2": "<strong>Vercel Inc.</strong><br/>340 S Lemon Ave #4133<br/>Walnut, CA 91789<br/>USA<br/><link>https://vercel.com</link>"
+        "text2": "<strong>Vercel Inc.</strong><br></br>340 S Lemon Ave #4133<br></br>Walnut, CA 91789<br></br>USA<br></br><link>https://vercel.com</link>"
       },
       "IntellectualProperty": {
         "title": "03. 知识产权",
@@ -382,7 +382,23 @@
       "Cookies": {
         "title": "05. Cookies",
         "text1": "浏览本网站可能会导致 cookie 安装在用户的计算机上。Cookie 是一个小文件，它不允许识别用户，但记录与计算机在网站上的导航相关的信息。",
-        "text2": "您可以选择通过配置网络浏览器来拒绝 cookie。"
+        "text2": "您可以选择通过配置网络浏览器来拒绝 cookie。",
+        "text3": "有关 cookie 及您的选择的更多详情，请参阅我们的<link>隐私政策</link>。"
+      },
+      "Liability": {
+        "title": "06. 责任",
+        "text1": "发布者尽力确保本网站信息准确并及时更新，但无法保证不存在错误、遗漏或服务中断。",
+        "text2": "用户确认自行承担使用这些信息的全部责任。因访问本网站或使用其内容而产生的直接或间接损害，发布者概不负责。"
+      },
+      "Advertising": {
+        "title": "07. 链接与广告",
+        "text1": "本网站可能包含指向第三方网站的链接。发布者无法控制这些网站，亦不对其内容承担责任。",
+        "text2": "链接的存在并不表示认可相关网站的内容。"
+      },
+      "ApplicableLaw": {
+        "title": "08. 适用法律",
+        "text1": "本法律声明受法国法律管辖。",
+        "text2": "如发生争议且无法友好解决，法国法院享有专属管辖权。"
       }
     }
   },

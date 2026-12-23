@@ -250,18 +250,18 @@ export default function HelpPage() {
   const mailtoHref = `mailto:${helpEmail}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
 
   return (
-    <div className="relative z-10 min-h-screen bg-[#2A1C15] px-6 pb-20 pt-36 text-[#FAF9F6] md:px-12">
-      <div className="relative z-10 mx-auto max-w-6xl">
+    <div className="relative z-10 min-h-screen overflow-x-clip bg-[#2A1C15] pb-16 pt-28 text-[#FAF9F6] sm:pb-20 md:pt-32">
+      <div className="page-shell relative z-10">
         <div className="max-w-3xl">
           <p className="text-xs uppercase tracking-[0.3em] text-[#FAF9F6]/45">{page.eyebrow}</p>
-          <h1 className="mt-6 font-serif text-4xl leading-tight md:text-6xl">{page.title}</h1>
+          <h1 className="mt-6 break-words font-serif text-3xl leading-tight sm:text-4xl md:text-6xl">{page.title}</h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-[#FAF9F6]/70 md:text-lg">
             {page.description}
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          <section className="rounded-[32px] border border-[#FAF9F6]/10 bg-[#241710] p-8">
+        <div className="mt-10 grid gap-5 sm:mt-14 sm:gap-6 md:grid-cols-2">
+          <section className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:rounded-[32px] sm:p-8">
             <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.whyTitle}</p>
             <p className="mt-5 text-base leading-8 text-[#FAF9F6]/75">{page.whyText}</p>
             <ul className="mt-6 space-y-3 text-sm leading-7 text-[#FAF9F6]/72 md:text-base">
@@ -270,14 +270,14 @@ export default function HelpPage() {
               ))}
             </ul>
           </section>
-          <section className="rounded-[32px] border border-[#FAF9F6]/10 bg-[#241710] p-8">
+          <section className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:rounded-[32px] sm:p-8">
             <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.engagementTitle}</p>
             <p className="mt-5 text-base leading-8 text-[#FAF9F6]/75">{page.engagementText}</p>
           </section>
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          <section className="rounded-[32px] border border-[#FAF9F6]/10 bg-[#241710] p-8">
+        <div className="mt-10 grid gap-5 sm:mt-14 sm:gap-6 md:grid-cols-3">
+          <section className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:rounded-[32px] sm:p-8">
             <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.eligibilityTitle}</p>
             <ul className="mt-5 space-y-3 text-sm leading-7 text-[#FAF9F6]/72 md:text-base">
               {page.eligibility.map((item) => (
@@ -285,7 +285,7 @@ export default function HelpPage() {
               ))}
             </ul>
           </section>
-          <section className="rounded-[32px] border border-[#FAF9F6]/10 bg-[#241710] p-8">
+          <section className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:rounded-[32px] sm:p-8">
             <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.applyTitle}</p>
             <ul className="mt-5 space-y-3 text-sm leading-7 text-[#FAF9F6]/72 md:text-base">
               {page.applySteps.map((item) => (
@@ -295,13 +295,13 @@ export default function HelpPage() {
             <div className="mt-8">
               <a
                 href={mailtoHref}
-                className="inline-flex items-center rounded-full border border-[#FAF9F6]/18 px-6 py-3 text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/78 transition-colors hover:border-[#FAF9F6]/30 hover:text-[#FAF9F6]"
+                className="inline-flex max-w-full items-center rounded-full border border-[#FAF9F6]/18 px-5 py-3 text-xs uppercase tracking-[0.16em] text-[#FAF9F6]/78 transition-colors hover:border-[#FAF9F6]/30 hover:text-[#FAF9F6] sm:px-6 sm:tracking-[0.24em]"
               >
                 {safeLocale === "fr" ? "Envoyer un email" : safeLocale === "en" ? "Send an email" : "发送邮件"}
               </a>
             </div>
           </section>
-          <section className="rounded-[32px] border border-[#FAF9F6]/10 bg-[#241710] p-8">
+          <section className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:rounded-[32px] sm:p-8">
             <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.criteriaTitle}</p>
             <ul className="mt-5 space-y-3 text-sm leading-7 text-[#FAF9F6]/72 md:text-base">
               {page.conditions.map((item) => (
@@ -311,7 +311,7 @@ export default function HelpPage() {
           </section>
         </div>
 
-        <section className="mt-14 rounded-[32px] border border-[#FAF9F6]/10 bg-[#241710] p-10">
+        <section className="mt-10 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:mt-14 sm:rounded-[32px] sm:p-8 md:p-10">
           <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.formTitle}</p>
           <p className="mt-4 max-w-3xl text-base leading-8 text-[#FAF9F6]/70 md:text-lg">
             {page.formLead}
@@ -320,7 +320,7 @@ export default function HelpPage() {
             {page.formItems.map((item) => (
               <div
                 key={item}
-                className="rounded-2xl border border-[#FAF9F6]/8 bg-[#2A1C15]/50 px-5 py-4 text-sm text-[#FAF9F6]/76"
+                className="min-w-0 break-words rounded-2xl border border-[#FAF9F6]/8 bg-[#2A1C15]/50 px-4 py-4 text-sm text-[#FAF9F6]/76 sm:px-5"
               >
                 {item}
               </div>
@@ -328,12 +328,12 @@ export default function HelpPage() {
           </div>
         </section>
 
-        <section className="mt-14 rounded-[32px] border border-[#FAF9F6]/10 bg-[#241710] p-10">
+        <section className="mt-10 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:mt-14 sm:rounded-[32px] sm:p-8 md:p-10">
           <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.faqTitle}</p>
           <div className="mt-8 space-y-6">
             {page.faq.map((item) => (
               <div key={item.question} className="border-b border-[#FAF9F6]/10 pb-6 last:border-b-0">
-                <h2 className="font-serif text-2xl text-[#FAF9F6]">{item.question}</h2>
+                <h2 className="break-words font-serif text-xl text-[#FAF9F6] sm:text-2xl">{item.question}</h2>
                 <p className="mt-3 max-w-4xl text-sm leading-7 text-[#FAF9F6]/72 md:text-base">
                   {item.answer}
                 </p>
@@ -342,21 +342,21 @@ export default function HelpPage() {
           </div>
         </section>
 
-        <div className="mt-14 rounded-[32px] border border-[#FAF9F6]/10 bg-[#241710] p-10">
+        <div className="mt-10 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:mt-14 sm:rounded-[32px] sm:p-8 md:p-10">
           <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.ctaTitle}</p>
           <p className="mt-4 max-w-2xl text-base leading-8 text-[#FAF9F6]/70 md:text-lg">
             {page.ctaText}
           </p>
-          <div className="mt-8 flex flex-wrap gap-4">
+          <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
             <TransitionLink
               href="/contact"
-              className="inline-flex items-center rounded-full border border-[#FAF9F6]/20 px-7 py-3 text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/85 transition-colors hover:border-[#FAF9F6]/35 hover:text-[#FAF9F6]"
+              className="inline-flex max-w-full items-center rounded-full border border-[#FAF9F6]/20 px-5 py-3 text-xs uppercase tracking-[0.16em] text-[#FAF9F6]/85 transition-colors hover:border-[#FAF9F6]/35 hover:text-[#FAF9F6] sm:px-7 sm:tracking-[0.24em]"
             >
               {page.ctaButton}
             </TransitionLink>
             <a
               href={mailtoHref}
-              className="inline-flex items-center rounded-full border border-[#FAF9F6]/12 px-7 py-3 text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/70 transition-colors hover:border-[#FAF9F6]/25 hover:text-[#FAF9F6]"
+              className="inline-flex max-w-full items-center break-all rounded-full border border-[#FAF9F6]/12 px-4 py-3 text-[10px] uppercase tracking-[0.08em] text-[#FAF9F6]/70 transition-colors hover:border-[#FAF9F6]/25 hover:text-[#FAF9F6] sm:px-7 sm:text-xs sm:tracking-[0.18em]"
             >
               {helpEmail}
             </a>

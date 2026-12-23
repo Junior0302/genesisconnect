@@ -112,31 +112,31 @@ export default async function CookiesPage({
   }[safeLocale];
 
   return (
-    <div className="min-h-screen bg-[#2A1C15] px-6 pb-20 pt-36 text-[#FAF9F6] md:px-12">
-      <div className="mx-auto max-w-6xl">
+    <div className="min-h-screen overflow-x-clip bg-[#2A1C15] pb-16 pt-28 text-[#FAF9F6] sm:pb-20 md:pt-32">
+      <div className="page-shell">
         <Reveal className="max-w-3xl">
           <p className="text-xs uppercase tracking-[0.3em] text-[#FAF9F6]/45">{page.eyebrow}</p>
-          <h1 className="mt-6 font-serif text-4xl leading-tight md:text-6xl">{page.title}</h1>
+          <h1 className="mt-6 break-words font-serif text-3xl leading-tight sm:text-4xl md:text-6xl">{page.title}</h1>
           <p className="mt-6 max-w-3xl text-base leading-8 text-[#FAF9F6]/70 md:text-lg">{page.intro}</p>
         </Reveal>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 grid gap-5 sm:mt-14 sm:gap-6 md:grid-cols-2">
           {page.sections.map((section, index) => (
             <Reveal
               key={section.title}
               delay={index * 80}
-              className="rounded-[32px] border border-[#FAF9F6]/10 bg-[#241710] p-8"
+              className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:rounded-[32px] sm:p-8"
             >
-              <h2 className="font-serif text-2xl">{section.title}</h2>
-              <p className="mt-5 text-sm leading-7 text-[#FAF9F6]/72 md:text-base">{section.text}</p>
+              <h2 className="break-words font-serif text-2xl">{section.title}</h2>
+              <p className="mt-5 break-words text-sm leading-7 text-[#FAF9F6]/72 md:text-base">{section.text}</p>
             </Reveal>
           ))}
         </div>
 
-        <Reveal delay={120} className="mt-12">
+        <Reveal delay={120} className="mt-10 sm:mt-12">
           <a
             href={`mailto:${businessEmail}`}
-            className="inline-flex items-center rounded-full border border-[#FAF9F6]/20 px-7 py-3 text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/85 transition-colors hover:border-[#FAF9F6]/35 hover:text-[#FAF9F6]"
+            className="inline-flex max-w-full items-center rounded-full border border-[#FAF9F6]/20 px-5 py-3 text-xs uppercase tracking-[0.16em] text-[#FAF9F6]/85 transition-colors hover:border-[#FAF9F6]/35 hover:text-[#FAF9F6] sm:px-7 sm:tracking-[0.24em]"
           >
             {page.contact}
           </a>

@@ -67,7 +67,7 @@
     },
     "SeoSection": {
       "title": "IT, web and local SEO in Paris, Île-de-France and Alsace",
-      "text": "Genesis Connect supports companies, founders and associations with IT support, cybersecurity, cloud, website creation, web development, local SEO and AI Search Optimization.\n\nBased in Paris 8th, we serve Île-de-France and Alsace (Strasbourg, Colmar, Mulhouse, Haguenau…) plus remote teams."
+      "text": "Genesis Connect supports companies, founders and associations with IT support, cybersecurity, cloud, website creation, web development, local SEO and AI Search Optimization.\n\nBased in Aubervilliers, we serve Île-de-France and Alsace (Strasbourg, Colmar, Mulhouse, Haguenau…) plus remote teams."
     },
     "LocalSeo": {
       "eyebrow": "Local SEO & service areas",
@@ -83,7 +83,7 @@
       "faqs": {
         "0": {
           "q": "Do you cover Alsace and Île-de-France?",
-          "a": "Yes. Our studio is in Paris (29 rue Tronchet, 75008). We cover Île-de-France and Alsace (Strasbourg, Schiltigheim, Illkirch, Colmar, Mulhouse, Haguenau…) with remote support when relevant."
+          "a": "Yes. Our studio is in Aubervilliers (12 rue Henri Murger, 93300). We cover Île-de-France and Alsace (Strasbourg, Schiltigheim, Illkirch, Colmar, Mulhouse, Haguenau…) with remote support when relevant."
         },
         "1": {
           "q": "Do you offer local SEO for Paris and Strasbourg?",
@@ -360,13 +360,13 @@
       "Publisher": {
         "title": "01. Site Publisher",
         "text1": "The website <strong>Genesis Connect</strong> is published by:",
-        "text2": "<strong>Genesis Connect Studio</strong><br/>SAS with a capital of 1,000 €<br/>Headquarters: 29 rue Tronchet, 75008 Paris<br/>Registered with the Paris RCS under number 123 456 789<br/>Intracommunity VAT number: FR 12 123456789",
-        "text3": "<strong>Publication Director:</strong> Niaty Junior Tamba<br/><strong>Contact:</strong> hello@genesisconnectstudio.com"
+        "text2": "<strong>Tamba Niaty Junior</strong><br></br>Sole proprietor (entrepreneur individuel)<br></br>Trade name: Genesis Connect Studio<br></br>Registered office: 12 rue Henri Murger, 93300 Aubervilliers, France<br></br>SIREN: 132 459 421<br></br>SIRET: 132 459 421 00013<br></br>Registered in the French National Business Register (RNE) on 12/11/2026<br></br>APE code: 6201Z — Computer programming<br></br>Main activity: IT consulting",
+        "text3": "<strong>Publication Director:</strong> Tamba Niaty Junior<br></br><strong>Contact:</strong> hello@genesisconnectstudio.com"
       },
       "Hosting": {
         "title": "02. Hosting",
         "text1": "The website is hosted by:",
-        "text2": "<strong>Vercel Inc.</strong><br/>340 S Lemon Ave #4133<br/>Walnut, CA 91789<br/>USA<br/><link>https://vercel.com</link>"
+        "text2": "<strong>Vercel Inc.</strong><br></br>340 S Lemon Ave #4133<br></br>Walnut, CA 91789<br></br>USA<br></br><link>https://vercel.com</link>"
       },
       "IntellectualProperty": {
         "title": "03. Intellectual Property",
@@ -382,7 +382,23 @@
       "Cookies": {
         "title": "05. Cookies",
         "text1": "Browsing the site may cause cookie(s) to be installed on the user's computer. A cookie is a small file which does not allow the identification of the user but records information relating to the navigation of a computer on a site.",
-        "text2": "You have the option to refuse cookies by configuring your web browser."
+        "text2": "You have the option to refuse cookies by configuring your web browser.",
+        "text3": "For more details about cookies and your choices, see our <link>privacy policy</link>."
+      },
+      "Liability": {
+        "title": "06. Liability",
+        "text1": "The publisher strives to keep the information on this site accurate and up to date. It cannot, however, guarantee the absence of errors, omissions or unavailability.",
+        "text2": "Users acknowledge that they use this information under their sole responsibility. The publisher cannot be held liable for direct or indirect damage resulting from access to the site or use of its content."
+      },
+      "Advertising": {
+        "title": "07. Links and advertising",
+        "text1": "The site may contain links to third-party sites. The publisher has no control over those sites and accepts no responsibility for their content.",
+        "text2": "The presence of a link does not imply approval of the content of the linked sites."
+      },
+      "ApplicableLaw": {
+        "title": "08. Applicable law",
+        "text1": "These legal notices are governed by French law.",
+        "text2": "In the event of a dispute, and failing an amicable resolution, the French courts have exclusive jurisdiction."
       }
     }
   },

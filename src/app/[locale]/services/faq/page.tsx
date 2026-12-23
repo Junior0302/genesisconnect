@@ -32,13 +32,13 @@ export default async function ServicesFaqPage({
   ];
 
   return (
-    <div className="max-w-full overflow-x-clip bg-[#2A1C15] px-5 pb-20 text-[#FAF9F6] md:px-10">
-      <div className="mx-auto max-w-6xl py-16 md:py-20">
+    <div className="max-w-full overflow-x-clip bg-[#2A1C15] pb-16 text-[#FAF9F6] sm:pb-20">
+      <div className="page-shell py-12 sm:py-16 md:py-20">
         <Reveal className="max-w-4xl">
           <p className="text-[11px] uppercase tracking-[0.28em] text-[#D7B07A]">
             {site.faqPage.eyebrow}
           </p>
-          <h1 className="mt-6 font-serif text-5xl leading-[0.98] tracking-[-0.04em] md:text-7xl">
+          <h1 className="mt-6 break-words font-serif text-4xl leading-[1.05] tracking-[-0.03em] sm:text-5xl sm:leading-[0.98] sm:tracking-[-0.04em] md:text-7xl">
             {site.faqPage.title}
           </h1>
           <p className="mt-6 max-w-3xl text-base leading-8 text-[#FAF9F6]/72 md:text-lg">
@@ -46,14 +46,14 @@ export default async function ServicesFaqPage({
           </p>
         </Reveal>
 
-        <div className="mt-12 space-y-6">
+        <div className="mt-10 space-y-5 sm:mt-12 sm:space-y-6">
           {faqItems.map((item, index) => (
             <Reveal
               key={`${item.question}-${index}`}
               delay={index * 30}
-              className="rounded-[28px] border border-[#FAF9F6]/10 bg-[#20140f] p-8"
+              className="min-w-0 rounded-[24px] border border-[#FAF9F6]/10 bg-[#20140f] p-5 sm:rounded-[28px] sm:p-8"
             >
-              <h2 className="font-serif text-3xl leading-tight">{item.question}</h2>
+              <h2 className="break-words font-serif text-2xl leading-tight sm:text-3xl">{item.question}</h2>
               <p className="mt-4 text-sm leading-7 text-[#FAF9F6]/72 md:text-base">
                 {item.answer}
               </p>

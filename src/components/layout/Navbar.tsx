@@ -73,6 +73,15 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 1280px)");
+    const onChange = () => {
+      if (media.matches) setIsOpen(false);
+    };
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+
   useGSAP(() => {
     gsap.set(".mobile-menu", { opacity: 0, pointerEvents: "none" });
     gsap.set(".mobile-menu-bg", { scaleY: 0, transformOrigin: "top" });
@@ -128,30 +137,31 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`content-offset fixed left-0 top-0 z-[80] flex w-full items-center justify-between border-b transition-[padding,background-color,border-color] duration-500 pointer-events-none ${
+        className={`site-header fixed inset-x-0 top-0 z-[100] max-w-full overflow-x-clip border-b transition-[padding,background-color,border-color] duration-500 pointer-events-none ${
           isScrolled
-            ? "border-[#FAF9F6]/10 bg-[#2A1C15]/88 py-3.5 backdrop-blur-xl md:py-4"
-            : "border-[#FAF9F6]/[0.04] bg-[#2A1C15]/25 py-4 backdrop-blur-md md:py-6"
+            ? "is-scrolled border-[#FAF9F6]/10 bg-[#2A1C15]/88 backdrop-blur-xl"
+            : "border-[#FAF9F6]/[0.04] bg-[#2A1C15]/25 backdrop-blur-md"
         }`}
       >
-        <TransitionLink
-          href="/"
-          className="nav-logo pointer-events-auto relative z-[60] text-[#FAF9F6] transition-opacity hover:opacity-80"
-          aria-label="Genesis Connect Home"
-          transitionPreset="fast"
-          onClick={() => {
-            if (pathname === "/") setIsOpen(false);
-          }}
-        >
-          <Logo
-            className={`transition-all duration-500 ${
-              isScrolled ? "text-xl md:text-2xl" : "text-2xl md:text-3xl"
-            }`}
-          />
-        </TransitionLink>
+        <div className="page-shell flex min-w-0 items-center justify-between gap-2 sm:gap-4">
+          <TransitionLink
+            href="/"
+            className="nav-logo pointer-events-auto relative z-[60] inline-flex min-h-11 shrink-0 items-center text-[#FAF9F6] transition-opacity hover:opacity-80"
+            aria-label="Genesis Connect Home"
+            transitionPreset="fast"
+            onClick={() => {
+              if (pathname === "/") setIsOpen(false);
+            }}
+          >
+            <Logo
+              className={`transition-all duration-500 ${
+                isScrolled ? "text-xl md:text-2xl 2xl:text-[1.7rem]" : "text-2xl md:text-3xl 2xl:text-[2rem]"
+              }`}
+            />
+          </TransitionLink>
 
         <nav
-          className="pointer-events-auto hidden items-center gap-7 lg:flex lg:gap-10"
+          className="pointer-events-auto hidden min-w-0 items-center gap-3 xl:flex xl:gap-6 2xl:gap-10"
           aria-label="Primary"
         >
           {navItems.map((item) => {
@@ -160,14 +170,14 @@ export default function Navbar() {
               <TransitionLink
                 key={item.href}
                 href={item.href}
-                className={`group relative text-[0.72rem] uppercase tracking-[0.2em] text-[#FAF9F6] transition-opacity lg:text-[0.8rem] ${
+                className={`group relative inline-flex min-h-11 items-center whitespace-nowrap text-[0.72rem] uppercase tracking-[0.18em] text-[#FAF9F6] transition-opacity xl:text-[0.84rem] 2xl:text-[0.9rem] ${
                   active ? "opacity-100" : "opacity-75 hover:opacity-100"
                 }`}
                 aria-current={active ? "page" : undefined}
               >
                 {item.name}
                 <span
-                  className={`absolute -bottom-1.5 left-0 h-px w-full origin-left bg-[#FAF9F6] transition-transform duration-300 ${
+                  className={`absolute bottom-2 left-0 h-px w-full origin-left bg-[#FAF9F6] transition-transform duration-300 ${
                     active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 />
@@ -175,14 +185,14 @@ export default function Navbar() {
             );
           })}
 
-          <div className="ml-1 flex gap-3 border-l border-[#FAF9F6]/20 pl-5">
+          <div className="ml-1 flex items-center gap-0.5 border-l border-[#FAF9F6]/20 pl-3 xl:gap-1 xl:pl-5">
             {LOCALES.map((l) => (
               <button
                 key={l}
                 type="button"
                 onClick={() => switchLocale(l)}
                 aria-pressed={locale === l}
-                className={`text-[0.7rem] uppercase tracking-[0.16em] transition-colors ${
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center text-[0.7rem] uppercase tracking-[0.16em] transition-colors xl:text-[0.78rem] ${
                   locale === l
                     ? "font-semibold text-[#FAF9F6]"
                     : "text-[#FAF9F6]/70 hover:text-[#FAF9F6]"
@@ -194,33 +204,53 @@ export default function Navbar() {
           </div>
         </nav>
 
-        <button
-          type="button"
-          className="pointer-events-auto relative z-50 -mr-1 p-2 text-[#FAF9F6] lg:hidden"
-          onClick={() => setIsOpen((v) => !v)}
-          aria-label="Toggle menu"
-          aria-expanded={isOpen}
-          aria-controls="mobile-navigation"
-        >
-          <span className="relative flex h-8 w-8 items-center justify-center">
-            {isOpen ? (
-              <X size={24} strokeWidth={1.25} />
-            ) : (
-              <MenuIcon size={24} strokeWidth={1.25} />
-            )}
-          </span>
-        </button>
+        <div className="pointer-events-auto relative z-[60] flex shrink-0 items-center xl:hidden">
+          <div className="flex items-center">
+            {LOCALES.map((l) => (
+              <button
+                key={l}
+                type="button"
+                onClick={() => switchLocale(l)}
+                aria-pressed={locale === l}
+                className={`inline-flex h-11 min-w-10 items-center justify-center px-0.5 text-[0.65rem] uppercase tracking-[0.12em] min-[380px]:min-w-11 min-[380px]:px-1.5 min-[380px]:text-[0.7rem] ${
+                  locale === l
+                    ? "font-semibold text-[#FAF9F6]"
+                    : "text-[#FAF9F6]/70"
+                }`}
+              >
+                {l === "zh" ? "中文" : l}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="flex h-11 w-11 shrink-0 items-center justify-center text-[#FAF9F6]"
+            onClick={() => setIsOpen((v) => !v)}
+            aria-label="Toggle menu"
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+          >
+            <span className="relative flex h-8 w-8 items-center justify-center">
+              {isOpen ? (
+                <X size={24} strokeWidth={1.25} />
+              ) : (
+                <MenuIcon size={24} strokeWidth={1.25} />
+              )}
+            </span>
+          </button>
+        </div>
+        </div>
       </header>
 
       <div
-        className={`mobile-menu fixed inset-0 z-[70] lg:hidden ${
+        className={`mobile-menu fixed inset-0 z-[95] xl:hidden ${
           isOpen ? "pointer-events-auto" : "pointer-events-none"
         }`}
         aria-hidden={!isOpen}
       >
         <div className="mobile-menu-bg absolute inset-0 bg-[#2A1C15]" />
 
-        <div className="relative z-10 flex h-full flex-col px-6 pb-8 pt-24">
+        <div className="page-shell relative z-10 flex h-full min-w-0 flex-col pb-[max(3.5rem,calc(env(safe-area-inset-bottom,0px)+2.5rem))] pt-[calc(5.75rem+env(safe-area-inset-top,0px))]">
           <nav
             id="mobile-navigation"
             className="flex flex-1 flex-col items-stretch justify-center gap-1"
@@ -232,7 +262,7 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   transitionPreset="fast"
-                  className={`mobile-link border-b border-[#FAF9F6]/10 py-4 font-serif text-[2rem] leading-none tracking-[-0.02em] text-[#FAF9F6] opacity-0 transition-opacity ${
+                  className={`mobile-link flex min-h-11 items-center border-b border-[#FAF9F6]/10 py-4 font-serif text-[1.75rem] leading-none tracking-[-0.02em] text-[#FAF9F6] opacity-0 transition-opacity sm:text-[2rem] ${
                     active ? "opacity-100" : "hover:opacity-80"
                   }`}
                   onClick={() => setIsOpen(false)}
@@ -244,14 +274,14 @@ export default function Navbar() {
             })}
           </nav>
 
-          <div className="mobile-link mt-8 flex items-center justify-center gap-5 opacity-0">
+          <div className="mobile-link mt-6 flex items-center justify-center gap-2 opacity-0 sm:mt-8 sm:gap-4">
             {LOCALES.map((l) => (
               <button
                 key={l}
                 type="button"
                 onClick={() => switchLocale(l)}
                 aria-pressed={locale === l}
-                className={`text-xs uppercase tracking-[0.22em] ${
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center text-xs uppercase tracking-[0.18em] ${
                   locale === l
                     ? "border-b border-[#FAF9F6] font-semibold text-[#FAF9F6]"
                     : "text-[#FAF9F6]/65"

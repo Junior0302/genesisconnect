@@ -47,15 +47,15 @@ export default function ContactPage() {
       ref={containerRef}
       className="w-full max-w-full overflow-x-clip bg-[#2A1C15] text-[#FAF9F6]"
     >
-      <section className="px-5 pb-10 pt-28 md:px-10 md:pb-14 md:pt-32">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 lg:grid-cols-12 lg:gap-14 lg:items-end">
-          <div className="lg:col-span-6">
-            <h1 className="hero-title max-w-xl whitespace-pre-line font-serif text-5xl leading-[0.95] tracking-[-0.04em] text-[#FAF9F6] sm:text-6xl md:text-7xl">
+      <section className="pb-10 pt-28 md:pb-14 md:pt-32">
+        <div className="page-shell grid w-full gap-8 sm:gap-10 lg:grid-cols-12 lg:items-end lg:gap-14">
+          <div className="min-w-0 lg:col-span-6">
+            <h1 className="hero-title max-w-xl break-words whitespace-pre-line font-serif text-4xl leading-[1.02] tracking-[-0.03em] text-[#FAF9F6] sm:text-5xl sm:leading-[0.95] sm:tracking-[-0.04em] md:text-7xl">
               {t("Hero.title")}
             </h1>
           </div>
 
-          <div className="hero-panel lg:col-span-6">
+          <div className="hero-panel min-w-0 lg:col-span-6">
             <p className="mb-5 max-w-md font-serif text-xl leading-snug text-[#FAF9F6] md:text-2xl">
               {t("Hero.subtitle")}
             </p>
@@ -82,10 +82,12 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="px-5 pb-24 md:px-10 md:pb-32">
-        <div className="mx-auto w-full max-w-3xl border-t border-[#FAF9F6]/10 pt-12 md:pt-16">
-          <div id="contact-form">
-            <ContactForm />
+      <section className="pb-20 sm:pb-24 md:pb-32">
+        <div className="page-shell w-full">
+          <div className="mx-auto w-full max-w-3xl border-t border-[#FAF9F6]/10 pt-10 sm:pt-12 md:pt-16">
+            <div id="contact-form">
+              <ContactForm />
+            </div>
           </div>
         </div>
       </section>

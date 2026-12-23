@@ -1,6 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Geist_Mono, Geist, Noto_Sans_SC } from "next/font/google";
 import "../globals.css";
 import AnalyticsConsent from "@/components/ui/AnalyticsConsent";
 import Navbar from "@/components/layout/Navbar";
@@ -8,6 +7,7 @@ import Footer from "@/components/layout/Footer";
 import CustomCursor from "@/components/ui/CustomCursor";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import ScrollControls from "@/components/ui/ScrollControls";
+import ScrollProgress from "@/components/ui/ScrollProgress";
 import StructuredData from "@/components/seo/StructuredData";
 import { defaultSEO, pageSeo, type SeoLocale } from "@/lib/seo";
 import { TransitionProvider } from "@/context/TransitionContext";
@@ -45,23 +45,8 @@ const surgena = localFont({
   variable: "--font-surgena",
 });
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const notoSansSC = Noto_Sans_SC({
-  // Single weight — Turbopack rejects multi-weight next/font/google queries
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-noto-sc",
-  display: "swap",
-});
+// Pas de next/font/google ici : le fetch Google bloquait la compile (timeout en boucle).
+// Fallbacks système définis dans globals.css (--font-geist-*, --font-noto-sc).
 
 export async function generateMetadata({
   params
@@ -108,6 +93,13 @@ export async function generateMetadata({
   };
 }
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#2A1C15",
+};
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({locale}));
 }
@@ -130,7 +122,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale}>
       <body
-        className={`${surgena.variable} ${notoSansSC.variable} ${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground flex min-h-screen flex-col`}
+        className={`${surgena.variable} antialiased bg-background text-foreground flex min-h-screen flex-col`}
       >
         <AnalyticsConsent locale={locale} />
         <NextIntlClientProvider messages={messages}>
@@ -139,10 +131,11 @@ export default async function LocaleLayout({
               <StructuredData />
               <SceneWrapper />
               <SmoothScroll />
+              <ScrollProgress />
               <ScrollControls />
               <CustomCursor />
               <Navbar />
-              <main className="content-offset max-w-full flex-grow">{children}</main>
+              <main className="max-w-full flex-grow">{children}</main>
               <Footer />
             </TransitionProvider>
           </SoundProvider>

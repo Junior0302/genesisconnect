@@ -84,14 +84,21 @@ gtag('config', '${GA_ID}', { page_path: window.location.pathname });`}
           aria-modal="false"
           aria-labelledby="analytics-consent-title"
           aria-describedby="analytics-consent-desc"
-          className="fixed inset-x-0 bottom-0 z-[90] flex flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6"
+          className="fixed inset-x-0 bottom-0 z-[60] pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
           style={{ backgroundColor: "#2A1C15", color: "#FAF9F6" }}
         >
+          <div className="page-shell flex flex-wrap items-center justify-between gap-4">
           <p id="analytics-consent-desc" className="m-0 max-w-3xl text-sm leading-relaxed">
             <strong id="analytics-consent-title" className="font-medium">
               {text.title}
             </strong>{" "}
-            {text.message}
+            {text.message}{" "}
+            <a
+              href={`/${isConsentLocale(locale) ? locale : "fr"}/privacy`}
+              className="underline decoration-[#FAF9F6]/35 underline-offset-4 hover:text-[#FAF9F6]"
+            >
+              {locale === "en" ? "Privacy" : locale === "zh" ? "隐私" : "Confidentialité"}
+            </a>
           </p>
           <div className="flex gap-3">
             <button
@@ -108,6 +115,7 @@ gtag('config', '${GA_ID}', { page_path: window.location.pathname });`}
             >
               {text.accept}
             </button>
+          </div>
           </div>
         </div>
       ) : null}

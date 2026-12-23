@@ -16,7 +16,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   /* config options here */
-  reactCompiler: true,
+  // Off en local: SWC natif cassé → WASM; le compiler React rendait la 1ère compile interminable
+  reactCompiler: false,
+  // Évite le gzip Next sur les gros binaires (.glb) → 400 Bad Request en dev
+  compress: false,
   async redirects() {
     return [
       {

@@ -156,16 +156,16 @@ export default function WorkPage() {
     <div ref={containerRef} className="w-full max-w-full min-h-screen overflow-x-clip bg-[#2A1C15] text-[#FAF9F6]">
       
       {/* 1. HERO REVEAL (Initial Load) */}
-      <section className="flex min-h-[100svh] flex-col justify-center px-5 pb-16 pt-28 md:px-10">
-        <div className="mx-auto flex h-full w-full max-w-6xl flex-col justify-center">
-            <h1 className="hero-title mb-5 max-w-4xl whitespace-pre-line font-serif text-4xl leading-[0.95] tracking-tight text-[#FAF9F6] sm:text-5xl md:mb-6 md:text-6xl lg:text-7xl">
+      <section className="flex flex-col justify-center pb-10 pt-28 md:pb-14 md:pt-32">
+        <div className="page-shell flex w-full flex-col justify-center">
+            <h1 className="hero-title mb-5 max-w-4xl break-words whitespace-pre-line font-serif text-4xl leading-[0.95] tracking-tight text-[#FAF9F6] sm:text-5xl md:mb-6 md:text-6xl lg:text-7xl">
                 {t('Hero.title')}
             </h1>
             <div className="hero-desc w-full max-w-xl py-2">
                 <p className="mb-3 font-serif text-lg leading-tight text-[#FAF9F6] md:mb-5 md:text-2xl">
                     {t('Hero.subtitle')}
                 </p>
-                <p className="max-w-xl text-sm font-light leading-relaxed text-[#FAF9F6]/60 md:text-lg">
+                <p className="max-w-xl text-sm font-light leading-relaxed text-[#FAF9F6]/78 md:text-lg">
                     {t('Hero.description')}
                 </p>
             </div>
@@ -173,12 +173,12 @@ export default function WorkPage() {
       </section>
 
       {/* 2. PROJECT LIST */}
-      <section className="w-full px-5 pb-24 md:px-10 md:pb-32">
-        <div className="mx-auto flex max-w-6xl flex-col gap-16 md:gap-28">
+      <section className="w-full pb-20 sm:pb-24 md:pb-32">
+        <div className="page-shell flex flex-col gap-12 sm:gap-16 md:gap-28">
             {projects.map((project) => (
                 <div 
                     key={project.id} 
-                    className="project-card group relative w-full flex flex-col md:flex-row gap-8 md:gap-16 items-start"
+                    className="project-card group relative flex w-full min-w-0 flex-col items-start gap-6 sm:gap-8 md:flex-row md:gap-16"
                     onMouseEnter={() => {
                         if (window.matchMedia('(hover: hover)').matches) {
                           playSound('focus_grain');
@@ -214,7 +214,7 @@ export default function WorkPage() {
                     <div className="w-full md:w-1/3 flex flex-col h-full justify-between py-2">
                         <div>
                             <span className="text-xs font-sans tracking-widest opacity-40 mb-4 block">{project.id}</span>
-                            <h2 className="text-3xl md:text-4xl font-serif text-[#FAF9F6] mb-2 group-hover:text-[#D4AF37] transition-colors duration-500">
+                            <h2 className="mb-2 break-words font-serif text-2xl text-[#FAF9F6] transition-colors duration-500 group-hover:text-[#D4AF37] sm:text-3xl md:text-4xl">
                                 {project.title}
                             </h2>
                             <div className="flex flex-col gap-1 mb-8">
@@ -229,7 +229,7 @@ export default function WorkPage() {
                                 href={project.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center mt-8 px-6 py-3 text-xs uppercase tracking-[0.2em] border border-[#FAF9F6]/20 text-[#FAF9F6]/80 hover:text-[#FAF9F6] hover:border-[#FAF9F6]/40 transition-colors"
+                                className="mt-8 inline-flex max-w-full items-center justify-center border border-[#FAF9F6]/20 px-5 py-3 text-xs uppercase tracking-[0.16em] text-[#FAF9F6]/80 transition-colors hover:border-[#FAF9F6]/40 hover:text-[#FAF9F6] sm:px-6 sm:tracking-[0.2em]"
                                 onMouseEnter={() => {
                                   if (window.matchMedia('(hover: hover)').matches) {
                                     playSound('focus_grain');
@@ -255,12 +255,12 @@ export default function WorkPage() {
       </section>
 
       {/* 3. APPROACH / CLOSING */}
-      <section className="flex min-h-[50vh] flex-col items-center justify-center bg-[#251812] px-5 py-20 text-center md:px-10 md:py-24">
-        <div className="reveal-text max-w-3xl">
-             <h2 className="mb-10 text-xs uppercase tracking-[0.4em] text-[#FAF9F6]/40">{t('Approach.title')}</h2>
+      <section className="flex min-h-[50vh] flex-col items-center justify-center bg-[#251812] py-16 text-center sm:py-20 md:py-24">
+        <div className="page-shell reveal-text max-w-3xl">
+             <h2 className="mb-8 text-xs uppercase tracking-[0.28em] text-[#FAF9F6]/40 sm:mb-10 sm:tracking-[0.4em]">{t('Approach.title')}</h2>
              <div className="mb-10 flex flex-col gap-3">
-                 <p className="font-serif text-2xl text-[#FAF9F6] md:text-4xl">{t('Approach.statement1')}</p>
-                 <p className="font-serif text-2xl italic text-[#FAF9F6] opacity-60 md:text-4xl">{t('Approach.statement2')}</p>
+                 <p className="break-words font-serif text-2xl text-[#FAF9F6] md:text-4xl">{t('Approach.statement1')}</p>
+                 <p className="break-words font-serif text-2xl italic text-[#FAF9F6] opacity-60 md:text-4xl">{t('Approach.statement2')}</p>
              </div>
              <p className="mx-auto max-w-2xl text-base font-light leading-relaxed text-[#FAF9F6]/70">
                 {t('Approach.text')}

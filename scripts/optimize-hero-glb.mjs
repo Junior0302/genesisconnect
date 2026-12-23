@@ -60,7 +60,8 @@ async function simplifyMeshes(document) {
       if (!position || !indicesAcc) continue;
 
       const srcIndexCount = indicesAcc.getCount();
-      const targetCount = Math.max(3, Math.floor(srcIndexCount * 0.18));
+      // 0.45 = bien plus doux que 0.18 (qui ouvrait le col)
+      const targetCount = Math.max(3, Math.floor(srcIndexCount * 0.45));
       const vertexCount = position.getCount();
       const rawPos = position.getArray();
       const strideFloats = Math.max(3, position.getElementSize());

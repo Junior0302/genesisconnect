@@ -628,7 +628,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
                         aria-hidden
                       />
 
-                      <div className="intro-element intro-text-anim mb-10 max-w-[14rem] md:mb-12 md:max-w-lg">
+                      <div className="intro-element intro-text-anim mb-10 max-w-[min(14rem,85vw)] md:mb-12 md:max-w-lg">
                         <p className="font-serif text-[1.85rem] font-normal leading-[1.15] tracking-[-0.02em] text-[#2A1C15] md:text-5xl lg:text-[3.4rem]">
                           {t("intro")}
                         </p>
@@ -638,7 +638,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
                         type="button"
                         onClick={handleEnter}
                         onPointerDown={() => initAudio()}
-                        className="intro-element intro-button-anim group relative px-1 pb-2.5 pt-1 font-sans text-[10px] font-medium uppercase tracking-[0.38em] text-[#2A1C15]/70 transition-colors duration-500 hover:text-[#2A1C15] md:text-[11px] md:tracking-[0.42em]"
+                        className="intro-element intro-button-anim group relative min-h-11 px-4 pb-2.5 pt-1 font-sans text-[10px] font-medium uppercase tracking-[0.38em] text-[#2A1C15]/70 transition-colors duration-500 hover:text-[#2A1C15] md:text-[11px] md:tracking-[0.42em]"
                         style={{
                           pointerEvents:
                             currentState === "INTRO_READY" ? "auto" : "none",

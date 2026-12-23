@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Genesis Connect — studio de création de sites web premium et expériences 3D à Paris";
+export const alt = "Genesis Connect — studio de création de sites web premium et expériences 3D à Aubervilliers";
 export const size = {
   width: 1200,
   height: 630,
@@ -39,7 +39,7 @@ export default function OpenGraphImage() {
             }}
           >
             Création de sites vitrine haut de gamme, développement web sur mesure et univers
-            immersifs conçus à Paris pour les marques exigeantes.
+            immersifs conçus à Aubervilliers pour les marques exigeantes.
           </div>
         </div>
       </div>

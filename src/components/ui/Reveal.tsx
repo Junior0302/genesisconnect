@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 type RevealProps = {
   children: React.ReactNode;
@@ -8,35 +10,30 @@ type RevealProps = {
   delay?: number;
 };
 
-export default function Reveal({ children, className = "", delay = 0 }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setIsVisible(true);
-        observer.disconnect();
-      },
-      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" }
-    );
-
-    observer.observe(element);
-
-    return () => observer.disconnect();
-  }, []);
+export default function Reveal({
+  children,
+  className = "",
+  delay = 0,
+}: RevealProps) {
+  const reduceMotion = useReducedMotion();
+  const instant = reduceMotion === true;
 
   return (
-    <div
-      ref={ref}
-      className={`reveal-block ${isVisible ? "is-visible" : ""} ${className}`.trim()}
-      style={{ transitionDelay: `${delay}ms` }}
+    <motion.div
+      className={className}
+      initial={instant ? false : { opacity: 0, y: 28, filter: "blur(8px)" }}
+      whileInView={
+        instant ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" }
+      }
+      animate={instant ? { opacity: 1, y: 0, filter: "none" } : undefined}
+      viewport={{ once: true, amount: 0.18, margin: "0px 0px -8% 0px" }}
+      transition={{
+        duration: instant ? 0 : 0.95,
+        delay: instant ? 0 : delay / 1000,
+        ease: EASE,
+      }}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }

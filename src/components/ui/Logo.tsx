@@ -6,7 +6,7 @@ interface LogoProps {
 
 export default function Logo({ className = "" }: LogoProps) {
   return (
-    <span className={`font-serif tracking-tight ${className}`}>
+    <span className={`inline-block whitespace-nowrap font-serif leading-none tracking-tight ${className}`}>
       G<span className="mx-0.5">·</span>C
     </span>
   );

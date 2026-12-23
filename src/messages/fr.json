@@ -67,7 +67,7 @@
     },
     "SeoSection": {
       "title": "Informatique, web et SEO local à Paris, en Île-de-France et en Alsace",
-      "text": "Genesis Connect accompagne entreprises, entrepreneurs, artisans, commerçants et associations : dépannage informatique, maintenance, cybersécurité, cloud, création de site internet, développement web, SEO local et AI Search Optimization.\n\nBasés à Paris 8e, nous intervenons en Île-de-France et en Alsace (Strasbourg, Colmar, Mulhouse, Haguenau…) ainsi qu'à distance."
+      "text": "Genesis Connect accompagne entreprises, entrepreneurs, artisans, commerçants et associations : dépannage informatique, maintenance, cybersécurité, cloud, création de site internet, développement web, SEO local et AI Search Optimization.\n\nBasés à Aubervilliers, nous intervenons en Île-de-France et en Alsace (Strasbourg, Colmar, Mulhouse, Haguenau…) ainsi qu'à distance."
     },
     "LocalSeo": {
       "eyebrow": "SEO local & zones d'intervention",
@@ -83,7 +83,7 @@
       "faqs": {
         "0": {
           "q": "Intervenez-vous en Alsace et en Île-de-France ?",
-          "a": "Oui. Notre studio est à Paris (29 rue Tronchet, 75008). Nous couvrons l'Île-de-France et l'Alsace (Strasbourg, Schiltigheim, Illkirch, Colmar, Mulhouse, Haguenau…) avec un suivi à distance quand c'est pertinent."
+          "a": "Oui. Notre studio est à Aubervilliers (12 rue Henri Murger, 93300). Nous couvrons l'Île-de-France et l'Alsace (Strasbourg, Schiltigheim, Illkirch, Colmar, Mulhouse, Haguenau…) avec un suivi à distance quand c'est pertinent."
         },
         "1": {
           "q": "Proposez-vous du SEO local Paris et Strasbourg ?",
@@ -360,13 +360,13 @@
       "Publisher": {
         "title": "01. Éditeur du Site",
         "text1": "Le site <strong>Genesis Connect</strong> est édité par :",
-        "text2": "<strong>Genesis Connect Studio</strong><br/>SAS au capital de 1 000 €<br/>Siège social : 29 rue Tronchet, 75008 Paris<br/>Immatriculée au RCS de Paris sous le numéro 123 456 789<br/>Numéro de TVA intracommunautaire : FR 12 123456789",
-        "text3": "<strong>Directeur de la publication :</strong> Niaty Junior Tamba<br/><strong>Contact :</strong> hello@genesisconnectstudio.com"
+        "text2": "<strong>Tamba Niaty Junior</strong><br></br>Entrepreneur individuel<br></br>Nom commercial : Genesis Connect Studio<br></br>Siège : 12 rue Henri Murger, 93300 Aubervilliers<br></br>SIREN : 132 459 421<br></br>SIRET : 132 459 421 00013<br></br>Immatriculé au RNE le 12/11/2026<br></br>Code APE : 6201Z — Programmation informatique<br></br>Activité principale : conseil en informatique",
+        "text3": "<strong>Directeur de la publication :</strong> Tamba Niaty Junior<br></br><strong>Contact :</strong> hello@genesisconnectstudio.com"
       },
       "Hosting": {
         "title": "02. Hébergement",
         "text1": "Le site est hébergé par :",
-        "text2": "<strong>Vercel Inc.</strong><br/>340 S Lemon Ave #4133<br/>Walnut, CA 91789<br/>USA<br/><a href=\"https://vercel.com\" target=\"_blank\" class=\"hover:text-[#D4AF37] transition-colors\">https://vercel.com</a>"
+        "text2": "<strong>Vercel Inc.</strong><br></br>340 S Lemon Ave #4133<br></br>Walnut, CA 91789<br></br>USA<br></br><link>https://vercel.com</link>"
       },
       "IntellectualProperty": {
         "title": "03. Propriété Intellectuelle",
@@ -382,7 +382,23 @@
       "Cookies": {
         "title": "05. Cookies",
         "text1": "La navigation sur le site est susceptible de provoquer l'installation de cookie(s) sur l'ordinateur de l'utilisateur. Un cookie est un fichier de petite taille, qui ne permet pas l'identification de l'utilisateur, mais qui enregistre des informations relatives à la navigation d'un ordinateur sur un site.",
-        "text2": "Vous avez la possibilité de refuser les cookies en configurant votre navigateur web."
+        "text2": "Vous avez la possibilité de refuser les cookies en configurant votre navigateur web.",
+        "text3": "Pour plus de détails sur les cookies et vos choix, consultez notre <link>politique de confidentialité</link>."
+      },
+      "Liability": {
+        "title": "06. Responsabilité",
+        "text1": "L'éditeur s'efforce d'assurer l'exactitude et la mise à jour des informations publiées sur le site. Il ne peut toutefois garantir l'absence d'erreurs, d'omissions ou d'indisponibilités.",
+        "text2": "L'utilisateur reconnaît utiliser ces informations sous sa responsabilité exclusive. L'éditeur ne saurait être tenu responsable des dommages directs ou indirects résultant de l'accès au site ou de l'utilisation de son contenu."
+      },
+      "Advertising": {
+        "title": "07. Liens et publicité",
+        "text1": "Le site peut contenir des liens vers des sites tiers. L'éditeur n'exerce aucun contrôle sur ces sites et décline toute responsabilité quant à leur contenu.",
+        "text2": "La présence d'un lien n'implique aucune approbation du contenu des sites concernés."
+      },
+      "ApplicableLaw": {
+        "title": "08. Droit applicable",
+        "text1": "Les présentes mentions légales sont régies par le droit français.",
+        "text2": "En cas de litige, et à défaut de résolution amiable, les tribunaux français sont seuls compétents."
       }
     }
   },

@@ -11,10 +11,12 @@ export const businessEmail = "contact@genesisconnectstudio.com";
 export const helpEmail = "hello@genesisconnectstudio.com";
 export const businessPhone = "+33 6 99 24 65 85";
 export const businessPhoneHref = "tel:+33699246585";
-export const companySiren = "849245899";
-export const companySiret = "84924589900018";
+export const companySiren = "132459421";
+export const companySiret = "13245942100013";
 export const companyNaf = "6201Z";
 export const companyLegalName = "Tamba Niaty Junior";
+export const companyTradeName = "Genesis Connect Studio";
+export const companyLegalForm = "Entrepreneur individuel";
 export const formSubmitId = "e20c3b72cbb481eb03bfe0b20e1b238f";
 
 export type ServedLocation = {
@@ -24,13 +26,13 @@ export type ServedLocation = {
 };
 
 export const studioAddress = {
-  streetAddress: "29 rue Tronchet",
-  addressLocality: "Paris",
-  postalCode: "75008",
+  streetAddress: "12 rue Henri Murger",
+  addressLocality: "Aubervilliers",
+  postalCode: "93300",
   addressRegion: "Île-de-France",
   addressCountry: "FR" as const,
-  latitude: 48.8738,
-  longitude: 2.3254,
+  latitude: 48.9162,
+  longitude: 2.3668,
 };
 
 /** NAP unique (doit rester identique partout : site, schema, GBP) */
@@ -238,7 +240,7 @@ export const localServiceKeywords = [
   "création site internet Paris",
   "SEO local Paris",
   "dépannage informatique Paris",
-  "agence web Paris 8",
+  "agence web Aubervilliers",
   "informatique Île-de-France",
   "SEO Île-de-France",
   // Local focus Alsace / Grand Est
@@ -364,36 +366,36 @@ export const pageSeo: Record<
       title:
         "Genesis Connect Paris & Alsace | Informatique, site internet, SEO local",
       description:
-        "Studio a Paris (8e) et interventions Alsace / Île-de-France : depannage informatique, maintenance, cybersécurité, creation de site internet, SEO local Strasbourg & Paris, GEO SEO et AI Search Optimization.",
+        "Studio a Aubervilliers et interventions Alsace / Île-de-France : depannage informatique, maintenance, cybersécurité, creation de site internet, SEO local Strasbourg & Paris, GEO SEO et AI Search Optimization.",
     },
     en: {
       title:
         "Genesis Connect Paris & Alsace | IT, websites, local SEO",
       description:
-        "Paris studio covering Île-de-France and Alsace: IT support, cybersecurity, website creation, local SEO for Paris & Strasbourg, GEO SEO and AI Search Optimization.",
+        "Aubervilliers studio covering Île-de-France and Alsace: IT support, cybersecurity, website creation, local SEO for Paris & Strasbourg, GEO SEO and AI Search Optimization.",
     },
     zh: {
       title:
         "Genesis Connect 巴黎与阿尔萨斯 | IT、网站、本地 SEO",
       description:
-        "巴黎工作室，覆盖法兰西岛与阿尔萨斯：IT 支持、网络安全、网站建设、巴黎与斯特拉斯堡本地 SEO、GEO SEO 与 AI Search Optimization。",
+        "欧贝维利耶工作室，覆盖法兰西岛与阿尔萨斯：IT 支持、网络安全、网站建设、巴黎与斯特拉斯堡本地 SEO、GEO SEO 与 AI Search Optimization。",
     },
   },
   "/studio": {
     fr: {
-      title: "Studio | Genesis Connect Paris — design, web et SEO",
+      title: "Studio | Genesis Connect Aubervilliers — design, web et SEO",
       description:
-        "Decouvrez le studio Genesis Connect a Paris : vision, methode et expertise en experiences numeriques, developpement web, SEO local Alsace & Île-de-France.",
+        "Decouvrez le studio Genesis Connect a Aubervilliers : vision, methode et expertise en experiences numeriques, developpement web, SEO local Alsace & Île-de-France.",
     },
     en: {
-      title: "Studio | Genesis Connect Paris — design, web and SEO",
+      title: "Studio | Genesis Connect Aubervilliers — design, web and SEO",
       description:
-        "Discover Genesis Connect in Paris: vision, method and expertise in digital experiences, web development and local SEO across Alsace and Île-de-France.",
+        "Discover Genesis Connect in Aubervilliers: vision, method and expertise in digital experiences, web development and local SEO across Alsace and Île-de-France.",
     },
     zh: {
-      title: "工作室 | Genesis Connect 巴黎",
+      title: "工作室 | Genesis Connect 欧贝维利耶",
       description:
-        "了解 Genesis Connect 巴黎工作室：数字体验、Web 开发与阿尔萨斯/法兰西岛本地 SEO。",
+        "了解 Genesis Connect 欧贝维利耶工作室：数字体验、Web 开发与阿尔萨斯/法兰西岛本地 SEO。",
     },
   },
   "/work": {
@@ -524,7 +526,6 @@ const verification = process.env.GOOGLE_SITE_VERIFICATION
 export const defaultSEO: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: siteName,
-  themeColor: "#2A1C15",
   title: {
     default:
       "Genesis Connect | Depannage informatique, maintenance, site internet et SEO local",

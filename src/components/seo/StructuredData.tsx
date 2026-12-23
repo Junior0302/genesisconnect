@@ -13,6 +13,9 @@ import {
   priorityRegions,
   serviceCatalog,
   servedLocations,
+  companyLegalName,
+  companySiren,
+  companySiret,
   siteName,
   siteUrl,
   studioAddress,
@@ -115,7 +118,7 @@ const faqByPage: Record<SeoLocale, Partial<Record<string, FaqItem[]>>> = {
       {
         question: "Etes-vous presents en Alsace et en Ile-de-France ?",
         answer:
-          "Oui. Le studio est a Paris 8e (29 rue Tronchet). Nous couvrons l'Ile-de-France et l'Alsace : Strasbourg, Schiltigheim, Illkirch-Graffenstaden, Lingolsheim, Haguenau, Obernai, Colmar, Mulhouse, ainsi que le suivi a distance.",
+          "Oui. Le studio est a Aubervilliers (12 rue Henri Murger). Nous couvrons l'Ile-de-France et l'Alsace : Strasbourg, Schiltigheim, Illkirch-Graffenstaden, Lingolsheim, Haguenau, Obernai, Colmar, Mulhouse, ainsi que le suivi a distance.",
       },
       {
         question: "Dans quelles zones Genesis Connect intervient-il ?",
@@ -414,7 +417,9 @@ export default function StructuredData() {
     "@type": "Organization",
     "@id": `${siteUrl}#organization`,
     name: siteName,
-    legalName: "Tamba Niaty Junior",
+    legalName: companyLegalName,
+    taxID: companySiren,
+    identifier: companySiret,
     url: siteUrl,
     email: businessEmail,
     telephone: businessPhone,

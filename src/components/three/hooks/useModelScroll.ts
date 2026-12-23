@@ -2,39 +2,52 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { useRef } from "react";
 import { getScrollSnapshot } from "../scrollBus";
+import {
+  getModelBaseX,
+  getModelBaseY,
+  getModelSwayX,
+  getModelSwayY,
+} from "../config/modelLayout";
 
 /**
- * Gentle Lenis weave — returns to the standing opening pose near page end.
+ * Scroll choreography for Standing.fbx — lateral sweep, float, turn, and depth.
+ * Rest pose is locked to the content column, not the viewport center.
  */
 export function useModelScroll(groupRef: React.RefObject<THREE.Group | null>) {
-  const smoothed = useRef(0);
+  const smoothedProgress = useRef(0);
 
   useFrame((_state, delta) => {
     if (!groupRef.current) return;
 
-    const { progress } = getScrollSnapshot();
-    const target = Math.min(Math.max(progress, 0), 1);
+    const { progress: targetProgress } = getScrollSnapshot();
+    const clamped = Math.min(Math.max(targetProgress, 0), 1);
 
-    smoothed.current = THREE.MathUtils.damp(
-      smoothed.current,
-      target,
-      2.6,
-      delta
+    smoothedProgress.current = THREE.MathUtils.lerp(
+      smoothedProgress.current,
+      clamped,
+      delta * 1.8
     );
 
-    const p = smoothed.current;
-    // Weave for most of the page, rest (opening pose) for the last stretch
-    const weaveSpan = 0.82;
-    const local = Math.min(p / weaveSpan, 1);
-    const envelope = p >= weaveSpan ? 0 : Math.sin(local * Math.PI);
+    const progress = smoothedProgress.current;
+    const width = typeof window === "undefined" ? 1280 : window.innerWidth;
+    const height = typeof window === "undefined" ? 800 : window.innerHeight;
+
+    const baseX = getModelBaseX(width, height);
+    const baseY = getModelBaseY(width, height);
+    const swayX = getModelSwayX(width);
+    const swayY = getModelSwayY(width);
 
     groupRef.current.position.x =
-      envelope * Math.sin(local * Math.PI * 2) * 1.35;
+      baseX +
+      -Math.sin(progress * Math.PI * 3.5) * swayX +
+      Math.sin(progress * Math.PI * 5.0) * swayX * 0.35;
+
+    // Float only downward so the waist never rides back into the frame.
     groupRef.current.position.y =
-      envelope * Math.sin(local * Math.PI * 2.4) * 0.35;
-    groupRef.current.position.z =
-      envelope * Math.sin(local * Math.PI * 1.8) * 0.65;
-    groupRef.current.rotation.y =
-      envelope * Math.sin(local * Math.PI * 2) * 0.5;
+      baseY - Math.abs(Math.sin(progress * Math.PI * 5.0)) * swayY;
+
+    groupRef.current.rotation.y = Math.sin(progress * Math.PI * 4.0) * 1.6;
+
+    groupRef.current.position.z = Math.cos(progress * Math.PI * 4.0) * 4.0;
   });
 }
