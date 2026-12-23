@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: siteName,
     short_name: "Genesis",
     description:
-      "Genesis Connect — informatique, création de site internet, SEO local Paris & Alsace, cybersécurité et expériences digitales premium.",
+      "Genesis Connect — informatique, création de site internet, SEO local à Aubervilliers, en Île-de-France et en Alsace, cybersécurité et expériences digitales premium.",
     start_url: "/fr",
     display: "standalone",
     background_color: "#2A1C15",

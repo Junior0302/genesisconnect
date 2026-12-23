@@ -38,9 +38,9 @@ export default function HelpPage() {
       ],
       applyTitle: "Comment candidater",
       applySteps: [
-        "Prépare un email structuré avec les informations ci-dessous.",
-        "Explique ton besoin principal et ton contexte (budget / délais / contraintes).",
-        "Envoie ta demande via le bouton email ci-dessous.",
+        "Préparez un email structuré avec les informations ci-dessous.",
+        "Expliquez votre besoin principal et votre contexte (budget / délais / contraintes).",
+        "Envoyez votre demande via le bouton email ci-dessous.",
       ],
       criteriaTitle: "Critères de sélection",
       conditions: [
@@ -51,7 +51,7 @@ export default function HelpPage() {
       ],
       formTitle: "Informations à fournir",
       formLead:
-        "Pour étudier une demande d'accompagnement, nous avons besoin d'un minimum de contexte afin de te répondre utilement.",
+        "Pour étudier une demande d'accompagnement, nous avons besoin d'un minimum de contexte afin de vous répondre utilement.",
       formItems: [
         "Nom",
         "Prénom",
@@ -82,8 +82,8 @@ export default function HelpPage() {
             "Le plus simple est d'envoyer un email structuré avec les informations demandées. Cela nous permet d'analyser rapidement la situation et de répondre proprement.",
         },
       ],
-      ctaTitle: "Prêt à clarifier la suite ?",
-      ctaText: "Parle-nous de ta situation. On te répond avec une proposition claire, un niveau de priorité et les prochaines étapes.",
+      ctaTitle: "Vous souhaitez clarifier la suite ?",
+      ctaText: "Parlez-nous de votre situation. Nous vous répondons avec une proposition claire, un niveau de priorité et les prochaines étapes.",
       ctaButton: "Demander de l'aide",
     },
     en: {
@@ -243,7 +243,7 @@ export default function HelpPage() {
         : "Genesis Connect 支持申请";
   const mailBody =
     safeLocale === "fr"
-      ? `Nom :\nPrenom :\nEntreprise :\nSecteur :\nPresentation :\nObjectifs :\nBesoins :\nBudget :\nDelais :\nInformations complementaires :`
+      ? `Nom :\nPrénom :\nEntreprise :\nSecteur :\nPrésentation :\nObjectifs :\nBesoins :\nBudget :\nDélais :\nInformations complémentaires :`
       : safeLocale === "en"
         ? `Last name :\nFirst name :\nCompany :\nIndustry :\nOverview :\nObjectives :\nNeeds :\nBudget :\nTimeline :\nAdditional information :`
         : `姓名：\n公司：\n行业：\n项目介绍：\n需求：\n目标：\n预算：\n时间安排：\n补充信息：`;

@@ -92,7 +92,7 @@ export default async function ServicesHomePage({
                 className="min-w-0 rounded-[24px] border border-[#FAF9F6]/10 bg-[#20140f] p-5 sm:rounded-[30px] sm:p-7"
               >
                 <p className="text-[10px] uppercase tracking-[0.24em] text-[#D7B07A]">
-                  Genesis Services
+                  Genesis Connect
                 </p>
                 <h3 className="mt-5 break-words font-serif text-2xl leading-[1.08] tracking-[-0.03em] sm:text-3xl sm:leading-[1.02]">
                   {service.title}
@@ -151,7 +151,7 @@ export default async function ServicesHomePage({
         <section className="py-10 sm:py-12 md:py-20">
           <Reveal className="rounded-[28px] border border-[#FAF9F6]/10 bg-gradient-to-br from-[#241710] to-[#1a100c] p-5 sm:rounded-[38px] sm:p-8 md:p-12">
             <p className="text-[11px] uppercase tracking-[0.28em] text-[#D7B07A]">
-              Genesis Services
+              Genesis Connect
             </p>
             <h2 className="mt-6 max-w-4xl break-words font-serif text-3xl leading-[1.08] sm:text-4xl sm:leading-[1.02] md:text-6xl">
               {site.home.finalTitle}

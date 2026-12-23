@@ -1,7 +1,7 @@
 "use client";
 
 import { Mail, MessageCircle, Phone } from "lucide-react";
-import { helpEmail, businessPhoneHref } from "@/lib/seo";
+import { businessEmail, businessPhoneHref } from "@/lib/seo";
 import { whatsappUrl } from "@/lib/socialLinks";
 import { useTransition } from "@/context/TransitionContext";
 
@@ -19,7 +19,7 @@ const actions = [
     external: false,
   },
   {
-    href: `mailto:${helpEmail}`,
+    href: `mailto:${businessEmail}`,
     label: "Email",
     icon: Mail,
     external: false,

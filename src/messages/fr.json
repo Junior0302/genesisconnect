@@ -66,12 +66,12 @@
       "text2": "Notre perspective est mondiale. Nos standards sont sans compromis."
     },
     "SeoSection": {
-      "title": "Informatique, web et SEO local à Paris, en Île-de-France et en Alsace",
+      "title": "Informatique, web et SEO local à Aubervilliers, en Île-de-France et en Alsace",
       "text": "Genesis Connect accompagne entreprises, entrepreneurs, artisans, commerçants et associations : dépannage informatique, maintenance, cybersécurité, cloud, création de site internet, développement web, SEO local et AI Search Optimization.\n\nBasés à Aubervilliers, nous intervenons en Île-de-France et en Alsace (Strasbourg, Colmar, Mulhouse, Haguenau…) ainsi qu'à distance."
     },
     "LocalSeo": {
       "eyebrow": "SEO local & zones d'intervention",
-      "title": "Paris, Île-de-France et Alsace",
+      "title": "Aubervilliers, Île-de-France et Alsace",
       "text": "NAP cohérent, contenu local et données structurées pour renforcer votre visibilité Google Maps, SEO local et citations dans les moteurs IA.",
       "idfTitle": "Île-de-France",
       "idfText": "Accompagnement digital et informatique pour Paris et la petite/grande couronne : sites, SEO local, maintenance et cybersécurité.",
@@ -118,9 +118,9 @@
       "projects": {
         "p1": { "name": "Blessing Pearl", "type": "Site vitrine premium" },
         "p2": { "name": "TNS Drink", "type": "Site de marque boisson" },
-        "p3": { "name": "Floral Lemon", "type": "Site immersif editorial" },
+        "p3": { "name": "Floral Lemon", "type": "Site immersif éditorial" },
         "p4": { "name": "Motorvalor", "type": "Plateforme automobile premium" },
-        "p5": { "name": "TNS Web Site", "type": "Site web vitrine" }
+        "p5": { "name": "Aurore", "type": "Site de marque soins" }
       }
     },
     "CTA": {
@@ -306,38 +306,38 @@
     "Hero": {
       "title": "Travaux\nSélectionnés",
       "subtitle": "Une collection d'expériences numériques immersives conçues avec précision, émotion et retenue.",
-      "description": "Du e-commerce haut de gamme aux portfolios architecturaux, nous nous associons aux marques pour créer des héritages numériques qui résistent à l'épreuve du temps."
+      "description": "Des sites de marque aux plateformes immersives, nous nous associons aux marques pour créer des héritages numériques qui résistent à l'épreuve du temps."
     },
     "Projects": {
       "Project1": {
         "title": "Blessing Pearl",
         "category": "Site vitrine premium",
         "industry": "Marque & identité",
-        "desc": "Un site de marque epure pense pour presenter l'univers, installer la confiance et valoriser l'image avec une execution fluide."
+        "desc": "Un site de marque épuré pensé pour présenter l'univers, installer la confiance et valoriser l'image avec une exécution fluide."
       },
       "Project2": {
         "title": "TNS Drink",
         "category": "Site de marque boisson",
         "industry": "Food & beverage",
-        "desc": "Une presence digitale directe et impactante, construite pour mettre en avant l'offre, clarifier le message et faciliter la decouverte."
+        "desc": "Une présence digitale directe et impactante, construite pour mettre en avant l'offre, clarifier le message et faciliter la découverte."
       },
       "Project3": {
         "title": "Floral Lemon",
-        "category": "Site immersif editorial",
+        "category": "Site immersif éditorial",
         "industry": "Lifestyle & marque",
-        "desc": "Une interface editoriale lumineuse qui met l'accent sur le rythme, l'atmosphere visuelle et une presentation elegante du contenu."
+        "desc": "Une interface éditoriale lumineuse qui met l'accent sur le rythme, l'atmosphère visuelle et une présentation élégante du contenu."
       },
       "Project4": {
         "title": "Motorvalor",
         "category": "Plateforme automobile premium",
         "industry": "Automobile",
-        "desc": "Une vitrine digitale plus affirmée, orientee performance visuelle, lisibilite de l'offre et perception premium."
+        "desc": "Une vitrine digitale plus affirmée, orientée performance visuelle, lisibilité de l'offre et perception premium."
       },
       "Project5": {
-        "title": "TNS Web Site",
-        "category": "Site web vitrine",
-        "industry": "Entreprise / Services",
-        "desc": "Un site web moderne pensé pour présenter l’activité, renforcer la crédibilité et générer des demandes via une expérience fluide et rapide."
+        "title": "Aurore",
+        "category": "Site de marque soins",
+        "industry": "Beauté & bien-être",
+        "desc": "Un site de marque pour Aurore, pensé pour présenter les soins, le rituel et une image douce, claire et premium."
       },
       "viewProject": "Voir le Projet",
       "year": "Année : 2024",
@@ -361,7 +361,7 @@
         "title": "01. Éditeur du Site",
         "text1": "Le site <strong>Genesis Connect</strong> est édité par :",
         "text2": "<strong>Tamba Niaty Junior</strong><br></br>Entrepreneur individuel<br></br>Nom commercial : Genesis Connect Studio<br></br>Siège : 12 rue Henri Murger, 93300 Aubervilliers<br></br>SIREN : 132 459 421<br></br>SIRET : 132 459 421 00013<br></br>Immatriculé au RNE le 12/11/2026<br></br>Code APE : 6201Z — Programmation informatique<br></br>Activité principale : conseil en informatique",
-        "text3": "<strong>Directeur de la publication :</strong> Tamba Niaty Junior<br></br><strong>Contact :</strong> hello@genesisconnectstudio.com"
+        "text3": "<strong>Directeur de la publication :</strong> Tamba Niaty Junior<br></br><strong>Contact :</strong> contact@genesisconnectstudio.com"
       },
       "Hosting": {
         "title": "02. Hébergement",
@@ -376,7 +376,7 @@
       "PersonalData": {
         "title": "04. Données Personnelles",
         "text1": "Conformément à la loi « Informatique et Libertés » du 6 janvier 1978 modifiée et au Règlement Général sur la Protection des Données (RGPD), vous disposez d'un droit d'accès, de rectification, de suppression et d'opposition aux données personnelles vous concernant.",
-        "text2": "Pour exercer ce droit, vous pouvez nous contacter par email à : <link>hello@genesisconnectstudio.com</link>",
+        "text2": "Pour exercer ce droit, vous pouvez nous contacter par email à : <link>contact@genesisconnectstudio.com</link>",
         "text3": "Aucune information personnelle de l'utilisateur du site n'est publiée à l'insu de l'utilisateur, échangée, transférée, cédée ou vendue sur un support quelconque à des tiers."
       },
       "Cookies": {

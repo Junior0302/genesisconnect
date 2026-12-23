@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Link } from "@/i18n/routing";
+import { businessEmail } from "@/lib/seo";
 
 // Register ScrollTrigger
 if (typeof window !== "undefined") {
@@ -149,7 +150,7 @@ export default function LegalPage() {
                     </p>
                     <p>
                         {t.rich('Articles.PersonalData.text2', {
-                          link: (chunks) => <a href="mailto:hello@genesisconnectstudio.com" className="hover:text-[#D4AF37] transition-colors">{chunks}</a>
+                          link: (chunks) => <a href={`mailto:${businessEmail}`} className="hover:text-[#D4AF37] transition-colors">{chunks}</a>
                         })}
                     </p>
                     <p>

@@ -46,7 +46,7 @@ const pageLabels: Record<SeoLocale, Record<string, string>> = {
     "/work": "Projets",
     "/contact": "Contact",
     "/help": "Help",
-    "/legal": "Mentions legales",
+    "/legal": "Mentions légales",
     "/privacy": "Confidentialité",
     "/cookies": "Cookies",
   },
@@ -98,54 +98,54 @@ const faqByPage: Record<SeoLocale, Partial<Record<string, FaqItem[]>>> = {
       {
         question: "Quels services propose Genesis Connect ?",
         answer:
-          "Genesis Connect intervient en depannage informatique, maintenance, assistance a distance, installation reseau et Wi-Fi, cybersécurité, sauvegarde, cloud, creation de site internet, developpement web et SEO local.",
+          "Genesis Connect intervient en dépannage informatique, maintenance, assistance à distance, installation réseau et Wi-Fi, cybersécurité, sauvegarde, cloud, création de site internet, développement web et SEO local.",
       },
       {
-        question: "Travaillez-vous uniquement a Paris ?",
+        question: "Travaillez-vous uniquement à Paris ?",
         answer:
-          "Nous accompagnons les structures a distance et dans plusieurs zones cibles, notamment Strasbourg, Schiltigheim, Illkirch-Graffenstaden, Haguenau, Obernai, Colmar, Mulhouse et Paris.",
+          "Non. Le studio est à Aubervilliers. Nous accompagnons les structures en Île-de-France, en Alsace et à distance, notamment Paris, Strasbourg, Schiltigheim, Illkirch-Graffenstaden, Haguenau, Obernai, Colmar et Mulhouse.",
       },
       {
         question: "Optimisez-vous aussi les recherches IA ?",
         answer:
-          "Oui. Nous integrons schema.org, contenu structure, SEO local, GEO SEO et AI Search Optimization pour mieux ressortir dans Google, Bing, ChatGPT, Gemini, Claude et Perplexity.",
+          "Oui. Nous intégrons schema.org, contenu structuré, SEO local, GEO SEO et AI Search Optimization pour mieux ressortir dans Google, Bing, ChatGPT, Gemini, Claude et Perplexity.",
       },
       {
         question: "Qu'est-ce que le GEO SEO et l'AI Search Optimization ?",
         answer:
-          "Le GEO SEO (Generative Engine Optimization) et l'AI Search Optimization structurent vos contenus, FAQ et donnees schema.org pour que les assistants IA et moteurs generatifs citent correctement votre marque et vos services.",
+          "Le GEO SEO (Generative Engine Optimization) et l'AI Search Optimization structurent vos contenus, FAQ et données schema.org pour que les assistants IA et moteurs génératifs citent correctement votre marque et vos services.",
       },
       {
-        question: "Etes-vous presents en Alsace et en Ile-de-France ?",
+        question: "Êtes-vous présents en Alsace et en Île-de-France ?",
         answer:
-          "Oui. Le studio est a Aubervilliers (12 rue Henri Murger). Nous couvrons l'Ile-de-France et l'Alsace : Strasbourg, Schiltigheim, Illkirch-Graffenstaden, Lingolsheim, Haguenau, Obernai, Colmar, Mulhouse, ainsi que le suivi a distance.",
+          "Oui. Le studio est à Aubervilliers (12 rue Henri Murger). Nous couvrons l'Île-de-France et l'Alsace : Strasbourg, Schiltigheim, Illkirch-Graffenstaden, Lingolsheim, Haguenau, Obernai, Colmar, Mulhouse, ainsi que le suivi à distance.",
       },
       {
         question: "Dans quelles zones Genesis Connect intervient-il ?",
         answer:
-          "Priorite Ile-de-France et Alsace, puis Lyon, Marseille, Toulouse, Bordeaux, Nantes, Lille, Nice, Montpellier, Suisse, Etats-Unis et a distance.",
+          "Priorité au studio d'Aubervilliers, à l'Île-de-France et à l'Alsace, puis Lyon, Marseille, Toulouse, Bordeaux, Nantes, Lille, Nice, Montpellier et le suivi à distance.",
       },
     ],
     "/services": [
       {
-        question: "Intervenez-vous en depannage informatique pour petites entreprises ?",
+        question: "Intervenez-vous en dépannage informatique pour petites entreprises ?",
         answer:
-          "Oui. Nous prenons en charge le depannage informatique, la maintenance preventive et corrective, l'assistance a distance et la remise en service des environnements de travail.",
+          "Oui. Nous prenons en charge le dépannage informatique, la maintenance préventive et corrective, l'assistance à distance et la remise en service des environnements de travail.",
       },
       {
-        question: "Pouvez-vous gerer l'installation Wi-Fi et reseau ?",
+        question: "Pouvez-vous gérer l'installation Wi-Fi et réseau ?",
         answer:
-          "Oui. Nous intervenons sur l'installation reseau, le Wi-Fi, la connectivite, les postes de travail et l'organisation cloud pour les petites structures.",
+          "Oui. Nous intervenons sur l'installation réseau, le Wi-Fi, la connectivité, les postes de travail et l'organisation cloud pour les petites structures.",
       },
       {
         question: "Faites-vous du SEO local et du SEO pour l'IA ?",
         answer:
-          "Oui. Nous travaillons les contenus, les donnees structurees, Google Business Profile, le SEO local et les signaux utiles aux moteurs de recherche bases sur l'IA.",
+          "Oui. Nous travaillons les contenus, les données structurées, Google Business Profile, le SEO local et les signaux utiles aux moteurs de recherche basés sur l'IA.",
       },
       {
         question: "Pouvez-vous viser plusieurs villes sans dupliquer les pages ?",
         answer:
-          "Oui. Nous structurons les contenus, les services, les FAQ et les donnees schema.org pour renforcer la pertinence locale sans surcharger visuellement les pages.",
+          "Oui. Nous structurons les contenus, les services, les FAQ et les données schema.org pour renforcer la pertinence locale sans surcharger visuellement les pages.",
       },
     ],
     "/services/domaines/creation-sites-internet": [
@@ -220,29 +220,29 @@ const faqByPage: Record<SeoLocale, Partial<Record<string, FaqItem[]>>> = {
       {
         question: "Qui peut candidater au programme Help ?",
         answer:
-          "Les nouveaux entrepreneurs, petites entreprises, associations et structures avec des budgets limites qui ont un besoin numerique reel et un projet coherent.",
+          "Les nouveaux entrepreneurs, petites entreprises, associations et structures avec des budgets limités qui ont un besoin numérique réel et un projet cohérent.",
       },
       {
-        question: "Quels projets cherchez-vous a soutenir ?",
+        question: "Quels projets cherchez-vous à soutenir ?",
         answer:
-          "Nous privilegions les projets utiles, viables et a impact concret : presence web, remise a niveau informatique, organisation cloud, SEO local ou accompagnement numerique global.",
+          "Nous privilégions les projets utiles, viables et à impact concret : présence web, remise à niveau informatique, organisation cloud, SEO local ou accompagnement numérique global.",
       },
       {
         question: "Quelles informations faut-il fournir ?",
         answer:
-          "Nom, prenom, entreprise, secteur, histoire du projet, besoin principal, objectifs, budget disponible, delais souhaites et toute information complementaire utile.",
+          "Nom, prénom, entreprise, secteur, histoire du projet, besoin principal, objectifs, budget disponible, délais souhaités et toute information complémentaire utile.",
       },
     ],
     "/contact": [
       {
         question: "Comment contacter Genesis Connect ?",
         answer:
-          "La page Contact propose un mailto pre-rempli pour accelerer la prise de contact. Il suffit de preciser le projet, les objectifs, les services recherches, le budget et le delai souhaite.",
+          "La page Contact propose un mailto pré-rempli pour accélérer la prise de contact. Il suffit de préciser le projet, les objectifs, les services recherchés, le budget et le délai souhaité.",
       },
       {
-        question: "Quels services peuvent etre demandes ?",
+        question: "Quels services peuvent être demandés ?",
         answer:
-          "Creation de site internet, developpement web, SEO et visibilite locale, cybersécurité, maintenance informatique, depannage informatique, solutions cloud, experience 3D immersive ou autre besoin numerique premium.",
+          "Création de site internet, développement web, SEO et visibilité locale, cybersécurité, maintenance informatique, dépannage informatique, solutions cloud, expérience 3D immersive ou autre besoin numérique premium.",
       },
     ],
   },
@@ -261,7 +261,7 @@ const faqByPage: Record<SeoLocale, Partial<Record<string, FaqItem[]>>> = {
       {
         question: "Which regions do you cover?",
         answer:
-          "We support projects across France, Paris districts, Switzerland, the United States and remote teams through a premium service model combining IT, web, SEO, cybersecurity and cloud expertise.",
+          "The studio is in Aubervilliers. We cover Île-de-France and Alsace, including Paris and Strasbourg, plus remote teams, with IT, web, SEO, cybersecurity and cloud expertise.",
       },
     ],
     "/services": [
@@ -301,7 +301,7 @@ const faqByPage: Record<SeoLocale, Partial<Record<string, FaqItem[]>>> = {
       {
         question: "服务覆盖哪些地区？",
         answer:
-          "我们面向法国、巴黎重点区域、瑞士、美国以及远程团队提供高端数字服务。",
+          "工作室位于欧贝维利耶（Aubervilliers），覆盖法兰西岛与阿尔萨斯，包括巴黎与斯特拉斯堡，并支持远程协作。",
       },
     ],
     "/services": [
@@ -447,16 +447,16 @@ export default function StructuredData() {
     ],
     knowsAbout: [
       ...serviceCatalog.map((service) => service.name),
-      "developpement web",
+      "développement web",
       "SEO local Paris",
       "SEO local Strasbourg",
       "SEO local Alsace",
       "SEO local Île-de-France",
       "AI Search Optimization",
       "GEO SEO",
-      "cybersecurite",
+      "cybersécurité",
       "solutions cloud",
-      "experiences numeriques premium",
+      "expériences numériques premium",
       ...aiSearchPlatforms,
     ],
     contactPoint: [
@@ -465,7 +465,7 @@ export default function StructuredData() {
         telephone: businessPhone,
         email: businessEmail,
         contactType: "customer support",
-        areaServed: ["FR", "CH", "US"],
+        areaServed: ["FR"],
         availableLanguage: ["French", "English", "Chinese"],
       },
     ],
@@ -603,8 +603,8 @@ export default function StructuredData() {
           serviceType: serviceCatalog.map((service) => service.name),
           description:
             pathname === "/help"
-              ? "Soutien et accompagnement numerique pour entrepreneurs, associations et petites structures."
-              : "Services informatiques, creation de site internet, developpement web, SEO local, cybersécurité, reseaux, cloud et experiences 3D premium.",
+              ? "Soutien et accompagnement numérique pour entrepreneurs, associations et petites structures."
+              : "Services informatiques, création de site internet, développement web, SEO local, cybersécurité, réseaux, cloud et expériences 3D premium.",
           audience: {
             "@type": "Audience",
             audienceType:

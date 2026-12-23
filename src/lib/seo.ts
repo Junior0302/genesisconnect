@@ -96,7 +96,7 @@ export const alsaceCities: ServedLocation[] = [
   { name: "Ostwald", type: "City", countryCode: "FR" },
   { name: "Haguenau", type: "City", countryCode: "FR" },
   { name: "Obernai", type: "City", countryCode: "FR" },
-  { name: "Selestat", type: "City", countryCode: "FR" },
+  { name: "Sélestat", type: "City", countryCode: "FR" },
   { name: "Colmar", type: "City", countryCode: "FR" },
   { name: "Mulhouse", type: "City", countryCode: "FR" },
 ];
@@ -132,7 +132,7 @@ export const franceCities: ServedLocation[] = [
   { name: "Ostwald", type: "City", countryCode: "FR" },
   { name: "Haguenau", type: "City", countryCode: "FR" },
   { name: "Obernai", type: "City", countryCode: "FR" },
-  { name: "Selestat", type: "City", countryCode: "FR" },
+  { name: "Sélestat", type: "City", countryCode: "FR" },
   { name: "Colmar", type: "City", countryCode: "FR" },
   { name: "Mulhouse", type: "City", countryCode: "FR" },
   { name: "Lyon", type: "City", countryCode: "FR" },
@@ -146,31 +146,31 @@ export const franceCities: ServedLocation[] = [
 ];
 
 export const parisDistricts: ServedLocation[] = [
-  { name: "Champs-Elysees", type: "AdministrativeArea", countryCode: "FR" },
+  { name: "Champs-Élysées", type: "AdministrativeArea", countryCode: "FR" },
   { name: "Madeleine", type: "AdministrativeArea", countryCode: "FR" },
-  { name: "Opera", type: "AdministrativeArea", countryCode: "FR" },
+  { name: "Opéra", type: "AdministrativeArea", countryCode: "FR" },
   { name: "Saint-Lazare", type: "AdministrativeArea", countryCode: "FR" },
   { name: "Le Marais", type: "AdministrativeArea", countryCode: "FR" },
-  { name: "La Defense", type: "AdministrativeArea", countryCode: "FR" },
+  { name: "La Défense", type: "AdministrativeArea", countryCode: "FR" },
   { name: "Bastille", type: "AdministrativeArea", countryCode: "FR" },
   { name: "Montparnasse", type: "AdministrativeArea", countryCode: "FR" },
-  { name: "Saint-Germain-des-Pres", type: "AdministrativeArea", countryCode: "FR" },
-  { name: "Trocadero", type: "AdministrativeArea", countryCode: "FR" },
+  { name: "Saint-Germain-des-Prés", type: "AdministrativeArea", countryCode: "FR" },
+  { name: "Trocadéro", type: "AdministrativeArea", countryCode: "FR" },
   { name: "Passy", type: "AdministrativeArea", countryCode: "FR" },
   { name: "Auteuil", type: "AdministrativeArea", countryCode: "FR" },
   { name: "Batignolles", type: "AdministrativeArea", countryCode: "FR" },
-  { name: "Republique", type: "AdministrativeArea", countryCode: "FR" },
+  { name: "République", type: "AdministrativeArea", countryCode: "FR" },
   { name: "Nation", type: "AdministrativeArea", countryCode: "FR" },
 ];
 
 export const swissCities: ServedLocation[] = [
-  { name: "Geneve", type: "City", countryCode: "CH" },
+  { name: "Genève", type: "City", countryCode: "CH" },
   { name: "Lausanne", type: "City", countryCode: "CH" },
   { name: "Zurich", type: "City", countryCode: "CH" },
-  { name: "Bale", type: "City", countryCode: "CH" },
+  { name: "Bâle", type: "City", countryCode: "CH" },
   { name: "Montreux", type: "City", countryCode: "CH" },
   { name: "Fribourg", type: "City", countryCode: "CH" },
-  { name: "Neuchatel", type: "City", countryCode: "CH" },
+  { name: "Neuchâtel", type: "City", countryCode: "CH" },
   { name: "Sion", type: "City", countryCode: "CH" },
   { name: "Lugano", type: "City", countryCode: "CH" },
 ];
@@ -232,9 +232,11 @@ export const localServiceKeywords = [
   "LLM SEO",
   "AI Search Optimization",
   "GEO SEO",
-  "Developpement web",
   "Cybersécurité premium",
-  "Experiences numeriques premium",
+  "Expériences numériques premium",
+  "depannage informatique",
+  "creation site internet",
+  "referencement SEO",
   // Local focus Île-de-France
   "informatique Paris",
   "création site internet Paris",
@@ -258,11 +260,11 @@ export const localServiceKeywords = [
 
 export const geoSearchThemes = [
   "informatique",
-  "developpement web",
+  "développement web",
   "SEO local",
-  "cybersecurite",
+  "cybersécurité",
   "solutions cloud",
-  "experience numerique premium",
+  "expérience numérique premium",
 ];
 
 export const geoKeywordVariants = Array.from(
@@ -276,45 +278,45 @@ export const geoKeywordVariants = Array.from(
 export const serviceCatalog = [
   {
     slug: "depannage-informatique",
-    name: "Depannage informatique",
+    name: "Dépannage informatique",
     description:
-      "Diagnostic rapide, resolution d'incidents, reparation poste utilisateur et remise en service de PC professionnels.",
+      "Diagnostic rapide, résolution d'incidents, réparation poste utilisateur et remise en service de PC professionnels.",
   },
   {
     slug: "maintenance-informatique",
     name: "Maintenance informatique",
     description:
-      "Maintenance preventive et corrective pour postes, serveurs legers, reseaux et environnements collaboratifs.",
+      "Maintenance préventive et corrective pour postes, serveurs légers, réseaux et environnements collaboratifs.",
   },
   {
     slug: "assistance-a-distance",
-    name: "Assistance a distance",
+    name: "Assistance à distance",
     description:
-      "Prise en main a distance, support utilisateur, resolution rapide des incidents logiciels et bureautiques.",
+      "Prise en main à distance, support utilisateur, résolution rapide des incidents logiciels et bureautiques.",
   },
   {
     slug: "installation-materiel",
-    name: "Installation de materiel",
+    name: "Installation de matériel",
     description:
-      "Installation, configuration et migration de postes, imprimantes, peripheriques et equipements numeriques.",
+      "Installation, configuration et migration de postes, imprimantes, périphériques et équipements numériques.",
   },
   {
     slug: "installation-reseaux",
-    name: "Installation de reseaux",
+    name: "Installation de réseaux",
     description:
-      "Configuration LAN, Wi-Fi, routeurs, segmentation simple, securisation et optimisation de la connectivite.",
+      "Configuration LAN, Wi-Fi, routeurs, segmentation simple, sécurisation et optimisation de la connectivité.",
   },
   {
     slug: "cybersecurite",
-    name: "Cybersecurite",
+    name: "Cybersécurité",
     description:
-      "Protection des acces, hygiene numerique, sauvegardes, durcissement poste de travail et reduction des risques.",
+      "Protection des accès, hygiène numérique, sauvegardes, durcissement poste de travail et réduction des risques.",
   },
   {
     slug: "sauvegarde-donnees",
-    name: "Sauvegarde des donnees",
+    name: "Sauvegarde des données",
     description:
-      "Strategies de sauvegarde locale et cloud, reprise d'activite simple et protection des donnees critiques.",
+      "Stratégies de sauvegarde locale et cloud, reprise d'activité simple et protection des données critiques.",
   },
   {
     slug: "solutions-cloud",
@@ -324,21 +326,21 @@ export const serviceCatalog = [
   },
   {
     slug: "creation-sites-internet",
-    name: "Creation de sites internet",
+    name: "Création de sites internet",
     description:
-      "Sites vitrines, plateformes web et experiences immersives alliant performance, SEO et image de marque.",
+      "Sites vitrines, plateformes web et expériences immersives alliant performance, SEO et image de marque.",
   },
   {
     slug: "referencement-seo",
-    name: "Referencement SEO",
+    name: "Référencement SEO",
     description:
-      "SEO technique, SEO local, contenu, donnees structurees, optimisation GEO et AI search readiness.",
+      "SEO technique, SEO local, contenu, données structurées, optimisation GEO et AI search readiness.",
   },
   {
     slug: "accompagnement-numerique",
-    name: "Accompagnement numerique",
+    name: "Accompagnement numérique",
     description:
-      "Conseil, transformation numerique et accompagnement des petites structures, associations et entrepreneurs.",
+      "Conseil, transformation numérique et accompagnement des petites structures, associations et entrepreneurs.",
   },
 ];
 
@@ -364,19 +366,19 @@ export const pageSeo: Record<
   "/": {
     fr: {
       title:
-        "Genesis Connect Paris & Alsace | Informatique, site internet, SEO local",
+        "Genesis Connect Aubervilliers | Informatique, site internet, SEO local",
       description:
-        "Studio a Aubervilliers et interventions Alsace / Île-de-France : depannage informatique, maintenance, cybersécurité, creation de site internet, SEO local Strasbourg & Paris, GEO SEO et AI Search Optimization.",
+        "Studio à Aubervilliers et interventions en Île-de-France et en Alsace : dépannage informatique, maintenance, cybersécurité, création de site internet, SEO local Strasbourg et Paris, GEO SEO et AI Search Optimization.",
     },
     en: {
       title:
-        "Genesis Connect Paris & Alsace | IT, websites, local SEO",
+        "Genesis Connect Aubervilliers | IT, websites, local SEO",
       description:
         "Aubervilliers studio covering Île-de-France and Alsace: IT support, cybersecurity, website creation, local SEO for Paris & Strasbourg, GEO SEO and AI Search Optimization.",
     },
     zh: {
       title:
-        "Genesis Connect 巴黎与阿尔萨斯 | IT、网站、本地 SEO",
+        "Genesis Connect 欧贝维利耶 | IT、网站、本地 SEO",
       description:
         "欧贝维利耶工作室，覆盖法兰西岛与阿尔萨斯：IT 支持、网络安全、网站建设、巴黎与斯特拉斯堡本地 SEO、GEO SEO 与 AI Search Optimization。",
     },
@@ -385,7 +387,7 @@ export const pageSeo: Record<
     fr: {
       title: "Studio | Genesis Connect Aubervilliers — design, web et SEO",
       description:
-        "Decouvrez le studio Genesis Connect a Aubervilliers : vision, methode et expertise en experiences numeriques, developpement web, SEO local Alsace & Île-de-France.",
+        "Découvrez le studio Genesis Connect à Aubervilliers : vision, méthode et expertise en expériences numériques, développement web, SEO local Alsace et Île-de-France.",
     },
     en: {
       title: "Studio | Genesis Connect Aubervilliers — design, web and SEO",
@@ -400,9 +402,9 @@ export const pageSeo: Record<
   },
   "/work": {
     fr: {
-      title: "Projets | Genesis Connect — sites et experiences premium",
+      title: "Projets | Genesis Connect — sites et expériences premium",
       description:
-        "Selection de projets Genesis Connect : sites vitrines premium, plateformes web et experiences immersives pour marques exigeantes.",
+        "Sélection de projets Genesis Connect : sites vitrines premium, plateformes web et expériences immersives pour marques exigeantes.",
     },
     en: {
       title: "Work | Genesis Connect — premium websites and experiences",
@@ -418,26 +420,26 @@ export const pageSeo: Record<
   "/services": {
     fr: {
       title:
-        "Services | Informatique, web, SEO local Paris & Strasbourg",
+        "Services | Informatique, web, SEO local Aubervilliers, Paris & Strasbourg",
       description:
-        "Services Genesis Connect : depannage et maintenance informatique, cybersécurité, cloud, creation de site internet, developpement web, SEO local et AI Search en Île-de-France et Alsace.",
+        "Services Genesis Connect : dépannage et maintenance informatique, cybersécurité, cloud, création de site internet, développement web, SEO local et AI Search en Île-de-France et Alsace.",
     },
     en: {
-      title: "Services | IT, web, local SEO in Paris & Strasbourg",
+      title: "Services | IT, web, local SEO in Aubervilliers, Paris & Strasbourg",
       description:
         "Genesis Connect services: IT support, cybersecurity, cloud, website creation, web development, local SEO and AI Search across Île-de-France and Alsace.",
     },
     zh: {
-      title: "服务 | IT、网站、巴黎与斯特拉斯堡本地 SEO",
+      title: "服务 | IT、网站、欧贝维利耶、巴黎与斯特拉斯堡本地 SEO",
       description:
         "Genesis Connect 服务：IT 支持、网络安全、云、网站建设、Web 开发、本地 SEO 与 AI Search（法兰西岛与阿尔萨斯）。",
     },
   },
   "/legal": {
     fr: {
-      title: "Mentions legales | Genesis Connect",
+      title: "Mentions légales | Genesis Connect",
       description:
-        "Mentions legales du site Genesis Connect, editeur, hebergeur et informations societaires.",
+        "Mentions légales du site Genesis Connect, éditeur, hébergeur et informations sociétaires.",
     },
     en: {
       title: "Legal notice | Genesis Connect",
@@ -453,7 +455,7 @@ export const pageSeo: Record<
     fr: {
       title: "Cookies | Genesis Connect",
       description:
-        "Politique cookies de Genesis Connect : traceurs, consentement et parametres.",
+        "Politique cookies de Genesis Connect : traceurs, consentement et paramètres.",
     },
     en: {
       title: "Cookies | Genesis Connect",
@@ -488,7 +490,7 @@ export const pageSeo: Record<
     fr: {
       title: "Contact | Genesis Connect",
       description:
-        "Parlez-nous de votre besoin en depannage informatique, maintenance, installation reseau, cybersécurité, cloud, site internet, SEO local ou accompagnement numerique.",
+        "Parlez-nous de votre besoin en dépannage informatique, maintenance, installation réseau, cybersécurité, cloud, site internet, SEO local ou accompagnement numérique.",
     },
     en: {
       title: "Contact | Genesis Connect",
@@ -528,17 +530,19 @@ export const defaultSEO: Metadata = {
   applicationName: siteName,
   title: {
     default:
-      "Genesis Connect | Depannage informatique, maintenance, site internet et SEO local",
+      "Genesis Connect | Dépannage informatique, maintenance, site internet et SEO local",
     template: "%s | Genesis Connect",
   },
   description:
-    "Genesis Connect accompagne les entreprises, independants et associations avec des services de depannage informatique, maintenance, cybersécurité, sauvegarde, cloud, creation de site internet, developpement web, SEO local, GEO SEO et AI Search Optimization en France, en Suisse, aux Etats-Unis et a distance.",
+    "Genesis Connect accompagne les entreprises, indépendants et associations depuis son studio à Aubervilliers, en Île-de-France et en Alsace, ainsi qu'à distance : dépannage informatique, maintenance, cybersécurité, sauvegarde, cloud, création de site internet, développement web, SEO local, GEO SEO et AI Search Optimization.",
   keywords: [
     siteName,
     ...localServiceKeywords,
     ...geoKeywordVariants,
     "services informatiques Strasbourg",
     "maintenance informatique Grand Est",
+    "création site internet Strasbourg",
+    "référencement local Strasbourg",
     "creation site internet Strasbourg",
     "referencement local Strasbourg",
     "ChatGPT SEO",
@@ -567,24 +571,24 @@ export const defaultSEO: Metadata = {
     url: siteUrl,
     siteName,
     title:
-      "Genesis Connect | Depannage informatique, maintenance, site internet et SEO local",
+      "Genesis Connect | Dépannage informatique, maintenance, site internet et SEO local",
     description:
-      "Support informatique, maintenance, cybersécurité, cloud, creation de site internet, developpement web, SEO local et optimisation pour les moteurs de recherche IA en France, Suisse et Etats-Unis.",
+      "Support informatique, maintenance, cybersécurité, cloud, création de site internet, développement web, SEO local et optimisation pour les moteurs de recherche IA depuis Aubervilliers, en Île-de-France, en Alsace et à distance.",
     images: [
       {
         url: absoluteUrl("/opengraph-image"),
         width: 1200,
         height: 630,
-        alt: `${siteName} - studio numerique premium, web, SEO, cloud et cybersécurité`,
+        alt: `${siteName} - studio numérique premium, web, SEO, cloud et cybersécurité`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title:
-      "Genesis Connect | Depannage informatique, maintenance, site internet et SEO local",
+      "Genesis Connect | Dépannage informatique, maintenance, site internet et SEO local",
     description:
-      "Genesis Connect aide les entreprises avec support informatique, web, SEO local, cloud, cybersécurité et AI search optimization.",
+      "Genesis Connect aide les entreprises avec support informatique, web, SEO local, cloud, cybersécurité et AI search optimization depuis Aubervilliers, en Île-de-France et en Alsace.",
     images: [absoluteUrl("/twitter-image")],
   },
   robots: {

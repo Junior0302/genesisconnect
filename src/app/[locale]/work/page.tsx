@@ -40,7 +40,7 @@ export default function WorkPage() {
       industry: t('Projects.Project5.industry'),
       desc: t('Projects.Project5.desc'),
       imageSrc: "/images/project/aurore.png",
-      imageAlt: "Site e-commerce luxe Aurore, soins de la peau, vue accueil interactive",
+      imageAlt: "Site de marque Aurore, soins de la peau, vue accueil",
       url: projectLinks.aurore,
       color: "bg-[#E8E0D4]"
     },
