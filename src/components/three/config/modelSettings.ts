@@ -8,10 +8,10 @@
  */
 export const MODEL_CONFIG = {
   scale: 13,
-  position: [0, -21.35, 0],
+  position: [0, -20.9, 0],
 
-  scaleMobile: 8.6,
-  positionMobile: [0, -15.9, 0],
+  scaleMobile: 9.0,
+  positionMobile: [0, -15.15, 0],
 
   rotation: [0, 0, 0],
 

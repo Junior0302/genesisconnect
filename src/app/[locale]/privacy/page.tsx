@@ -209,7 +209,7 @@ export default async function PrivacyPage({
           <p className="mt-6 max-w-3xl text-base leading-8 text-[#FAF9F6]/70 md:text-lg">{page.intro}</p>
         </Reveal>
 
-        <div className="mt-10 grid gap-5 sm:mt-14 sm:gap-6 md:grid-cols-2">
+        <div className="mx-auto mt-10 grid w-full max-w-4xl gap-5 sm:mt-14 sm:gap-6 lg:max-w-5xl lg:grid-cols-2">
           {page.sections.map((section, index) => (
             <Reveal
               key={section.title}

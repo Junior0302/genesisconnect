@@ -99,8 +99,8 @@ export default function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-[32px] border border-[#D4AF37]/25 bg-[#D4AF37]/8 p-8 md:p-10">
-        <p className="mb-4 text-[11px] uppercase tracking-[0.22em] text-[#D4AF37]">
+      <div className="rounded-[32px] border border-[#D4AF37]/25 bg-[#D4AF37]/8 p-6 md:p-10">
+        <p className="mb-4 text-xs uppercase tracking-[0.2em] text-[#D4AF37]">
           {t("successLabel")}
         </p>
         <p className="text-2xl font-serif text-[#FAF9F6] md:text-3xl">{t("successTitle")}</p>
@@ -112,21 +112,21 @@ export default function ContactForm() {
   }
 
   const fieldClass =
-    "w-full rounded-2xl border border-[#FAF9F6]/12 bg-[#2A1C15]/60 px-5 py-4 text-sm text-[#FAF9F6] outline-none transition-colors placeholder:text-[#FAF9F6]/32 focus:border-[#D4AF37]/50";
+    "w-full rounded-2xl border border-[#FAF9F6]/12 bg-[#2A1C15]/60 px-5 py-4 text-base text-[#FAF9F6] outline-none transition-colors placeholder:text-[#FAF9F6]/32 focus:border-[#D4AF37]/50 md:text-sm";
 
   return (
     <form
       onSubmit={handleSubmit}
       autoComplete="on"
       noValidate={false}
-      className="relative rounded-[32px] border border-[#FAF9F6]/10 bg-[#241710]/55 p-8 md:p-10"
+      className="relative rounded-[32px] border border-[#FAF9F6]/10 bg-[#241710]/55 p-5 sm:p-8 md:p-10"
     >
-      <p className="mb-3 text-[11px] uppercase tracking-[0.22em] text-[#D4AF37]">{t("eyebrow")}</p>
+      <p className="mb-3 text-xs uppercase tracking-[0.2em] text-[#D4AF37]">{t("eyebrow")}</p>
       <h2 className="mb-8 text-2xl font-serif text-[#FAF9F6] md:text-3xl">{t("title")}</h2>
 
       <div className="grid gap-5 md:grid-cols-2">
         <label className="flex flex-col gap-2">
-          <span className="text-[11px] uppercase tracking-[0.18em] text-[#FAF9F6]/45">{t("name")}</span>
+          <span className="text-xs uppercase tracking-[0.2em] text-[#FAF9F6]/45">{t("name")}</span>
           <input
             required
             name="name"
@@ -138,7 +138,7 @@ export default function ContactForm() {
           />
         </label>
         <label className="flex flex-col gap-2">
-          <span className="text-[11px] uppercase tracking-[0.18em] text-[#FAF9F6]/45">{t("email")}</span>
+          <span className="text-xs uppercase tracking-[0.2em] text-[#FAF9F6]/45">{t("email")}</span>
           <input
             required
             type="email"
@@ -152,7 +152,7 @@ export default function ContactForm() {
           />
         </label>
         <label className="flex flex-col gap-2">
-          <span className="text-[11px] uppercase tracking-[0.18em] text-[#FAF9F6]/45">{t("company")}</span>
+          <span className="text-xs uppercase tracking-[0.2em] text-[#FAF9F6]/45">{t("company")}</span>
           <input
             name="company"
             autoComplete="organization"
@@ -163,7 +163,7 @@ export default function ContactForm() {
           />
         </label>
         <label className="flex flex-col gap-2">
-          <span className="text-[11px] uppercase tracking-[0.18em] text-[#FAF9F6]/45">{t("projectType")}</span>
+          <span className="text-xs uppercase tracking-[0.2em] text-[#FAF9F6]/45">{t("projectType")}</span>
           <select
             required
             name="projectType"
@@ -180,7 +180,7 @@ export default function ContactForm() {
           </select>
         </label>
         <label className="flex flex-col gap-2 md:col-span-2">
-          <span className="text-[11px] uppercase tracking-[0.18em] text-[#FAF9F6]/45">{t("budgetLabel")}</span>
+          <span className="text-xs uppercase tracking-[0.2em] text-[#FAF9F6]/45">{t("budgetLabel")}</span>
           <select
             required
             name="budget"
@@ -199,7 +199,7 @@ export default function ContactForm() {
       </div>
 
       <label className="mt-5 flex flex-col gap-2">
-        <span className="text-[11px] uppercase tracking-[0.18em] text-[#FAF9F6]/45">{t("message")}</span>
+        <span className="text-xs uppercase tracking-[0.2em] text-[#FAF9F6]/45">{t("message")}</span>
         <textarea
           required
           minLength={8}
@@ -234,7 +234,7 @@ export default function ContactForm() {
       >
         {status === "sending" ? t("sending") : t("submit")}
       </button>
-      <p className="mt-5 max-w-xl text-[11px] leading-6 tracking-[0.04em] text-[#FAF9F6]/40">
+      <p className="mt-5 max-w-xl text-xs leading-relaxed tracking-[0.04em] text-[#FAF9F6]/40">
         {t("privacyNote")}{" "}
         <Link href="/privacy" className="underline decoration-[#FAF9F6]/20 underline-offset-4 hover:text-[#FAF9F6]/70">
           {t("privacyNoteLink")}

@@ -47,10 +47,10 @@ export default async function ServicesDomainDetailPage({
     <div className="max-w-full overflow-x-clip bg-[#2A1C15] pb-16 text-[#FAF9F6] sm:pb-20">
       <div className="page-shell py-12 sm:py-16 md:py-20">
         <Reveal className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710]/70 p-5 sm:rounded-[40px] sm:p-8 md:p-12">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-[#D7B07A]">
+          <p className="text-xs uppercase tracking-[0.2em] text-[#D7B07A] sm:tracking-[0.24em]">
             Genesis Connect
           </p>
-          <h1 className="mt-6 max-w-5xl break-words font-serif text-4xl leading-[1.05] tracking-[-0.03em] sm:text-5xl sm:leading-[0.98] sm:tracking-[-0.04em] md:text-7xl">
+          <h1 className="mt-6 max-w-5xl break-words font-serif text-4xl leading-[1.05] tracking-[-0.03em] sm:text-5xl sm:leading-[0.98] sm:tracking-[-0.04em] md:text-7xl min-[1800px]:text-[5.25rem]">
             {service.title}
           </h1>
           <p className="mt-6 max-w-3xl text-base leading-8 text-[#FAF9F6]/74 sm:text-lg">
@@ -63,10 +63,10 @@ export default async function ServicesDomainDetailPage({
 
         <div className="mt-8 grid gap-5 sm:mt-10 sm:gap-6 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#20140f] p-5 sm:rounded-[32px] sm:p-8">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[#FAF9F6]/45">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#FAF9F6]/45 sm:tracking-[0.24em]">
               {site.common.deliverables}
             </p>
-            <ul className="mt-6 space-y-4 text-sm leading-7 text-[#FAF9F6]/74 md:text-base">
+            <ul className="mt-6 space-y-4 break-words text-sm leading-7 text-[#FAF9F6]/74 md:text-base">
               {service.deliverables.map((item) => (
                 <li key={item}>- {item}</li>
               ))}
@@ -74,7 +74,7 @@ export default async function ServicesDomainDetailPage({
           </Reveal>
 
           <Reveal delay={80} className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#20140f] p-5 sm:rounded-[32px] sm:p-8">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[#FAF9F6]/45">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#FAF9F6]/45 sm:tracking-[0.24em]">
               {site.common.audience}
             </p>
             <ul className="mt-6 grid gap-4 md:grid-cols-2">
@@ -92,13 +92,13 @@ export default async function ServicesDomainDetailPage({
 
         <section className="mt-8 grid gap-5 sm:mt-10 sm:gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#20140f] p-5 sm:rounded-[32px] sm:p-8 md:p-10">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[#FAF9F6]/45">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#FAF9F6]/45 sm:tracking-[0.24em]">
               {site.common.process}
             </p>
             <div className="mt-8 space-y-8">
               {service.process.map((step, index) => (
                 <div key={step.title} className="border-b border-[#FAF9F6]/10 pb-6 last:border-b-0">
-                  <p className="text-[10px] uppercase tracking-[0.24em] text-[#D7B07A]">
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#D7B07A] sm:tracking-[0.22em]">
                     0{index + 1}
                   </p>
                   <h2 className="mt-3 break-words font-serif text-2xl sm:text-3xl">{step.title}</h2>
@@ -111,7 +111,7 @@ export default async function ServicesDomainDetailPage({
           </Reveal>
 
           <Reveal delay={80} className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:rounded-[32px] sm:p-8 md:p-10">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[#FAF9F6]/45">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#FAF9F6]/45 sm:tracking-[0.24em]">
               {site.common.faq}
             </p>
             <div className="mt-8 space-y-6">

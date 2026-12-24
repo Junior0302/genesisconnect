@@ -21,8 +21,8 @@ export default function Footer() {
         </TransitionLink>
       </div>
 
-      <div className="page-shell grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-8 lg:grid-cols-4 lg:gap-10">
-        <div className="col-span-2 flex flex-col gap-2 sm:col-span-1 sm:gap-3">
+      <div className="page-shell grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-10">
+        <div className="flex flex-col gap-2 sm:gap-3">
           <h4 className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/75 sm:text-xs">
             {t("location")}
           </h4>
@@ -36,7 +36,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="col-span-2 flex flex-col gap-2 sm:col-span-1 sm:gap-3">
+        <div className="flex flex-col gap-2 sm:gap-3">
           <h4 className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/75 sm:text-xs">
             {t("contact")}
           </h4>

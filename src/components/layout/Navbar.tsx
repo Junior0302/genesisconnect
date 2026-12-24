@@ -74,7 +74,7 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 1280px)");
+    const media = window.matchMedia("(min-width: 1024px)");
     const onChange = () => {
       if (media.matches) setIsOpen(false);
     };
@@ -161,7 +161,7 @@ export default function Navbar() {
           </TransitionLink>
 
         <nav
-          className="pointer-events-auto hidden min-w-0 items-center gap-3 xl:flex xl:gap-6 2xl:gap-10"
+          className="pointer-events-auto hidden min-w-0 items-center gap-3 lg:flex xl:gap-6 2xl:gap-10"
           aria-label="Primary"
         >
           {navItems.map((item) => {
@@ -204,7 +204,7 @@ export default function Navbar() {
           </div>
         </nav>
 
-        <div className="pointer-events-auto relative z-[60] flex shrink-0 items-center xl:hidden">
+        <div className="pointer-events-auto relative z-[60] flex shrink-0 items-center lg:hidden">
           <div className="flex items-center">
             {LOCALES.map((l) => (
               <button
@@ -243,7 +243,7 @@ export default function Navbar() {
       </header>
 
       <div
-        className={`mobile-menu fixed inset-0 z-[95] xl:hidden ${
+        className={`mobile-menu fixed inset-0 z-[95] lg:hidden ${
           isOpen ? "pointer-events-auto" : "pointer-events-none"
         }`}
         aria-hidden={!isOpen}
