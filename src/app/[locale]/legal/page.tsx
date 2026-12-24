@@ -63,7 +63,7 @@ export default function LegalPage() {
       {/* 1. HERO SECTION */}
       <section className="flex min-h-[50vh] flex-col items-start justify-center pb-0 pt-28 md:pt-32">
         <div className="page-shell w-full">
-            <h1 className="hero-title mb-8 max-w-full break-words whitespace-pre-line font-serif text-4xl leading-[0.95] tracking-tight text-[#FAF9F6] mix-blend-difference sm:mb-12 sm:text-5xl md:text-6xl">
+            <h1 className="hero-title mb-8 max-w-full break-words whitespace-pre-line font-serif text-4xl leading-[0.95] tracking-tight text-[#FAF9F6] sm:mb-12 sm:text-5xl md:text-6xl">
                 {t('Hero.title')}
             </h1>
             <div className="hero-desc">

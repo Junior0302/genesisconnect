@@ -95,7 +95,7 @@ export default function Footer() {
       </div>
 
       <div className="page-shell mt-10 flex flex-col items-center justify-between gap-4 border-t border-[#FAF9F6]/10 pt-5 md:mt-12 md:flex-row md:pt-6">
-        <p className="order-2 max-w-full break-words text-center text-[10px] uppercase tracking-[0.12em] text-[#FAF9F6]/70 sm:text-xs sm:tracking-[0.16em] md:order-1 md:text-left">
+        <p className="order-2 max-w-full break-words text-center text-xs uppercase tracking-[0.12em] text-[#FAF9F6]/70 sm:tracking-[0.16em] md:order-1 md:text-left">
           {t("copyright")}
         </p>
         <div className="order-1 md:order-2">

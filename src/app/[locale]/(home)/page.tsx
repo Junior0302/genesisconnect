@@ -159,7 +159,7 @@ export default function Home() {
           <div className="min-w-0">
           <motion.p
             variants={reduceMotion ? undefined : heroItem}
-            className="hero-text-1 mb-4 text-[10px] uppercase tracking-[0.22em] text-[#FAF9F6]/62 [text-shadow:0_2px_22px_rgba(42,28,21,0.9)] sm:mb-5 sm:text-[11px] sm:tracking-[0.24em]"
+            className="hero-text-1 mb-4 text-xs uppercase tracking-[0.2em] text-[#FAF9F6]/62 [text-shadow:0_2px_22px_rgba(42,28,21,0.9)] sm:mb-5 sm:tracking-[0.24em]"
           >
             {t("Hero.kicker")}
           </motion.p>
@@ -184,7 +184,7 @@ export default function Home() {
                 href="/contact"
                 className="group inline-flex items-center gap-3 border border-[#FAF9F6]/30 px-6 py-3 text-[#FAF9F6] transition-colors duration-500 hover:bg-[#FAF9F6] hover:text-[#2A1C15] sm:px-8 sm:py-3.5"
               >
-                <span className="text-[10px] font-medium uppercase tracking-[0.2em] sm:text-[11px]">
+                <span className="text-xs font-medium uppercase tracking-[0.18em] sm:tracking-[0.2em]">
                   {t("Hero.cta")}
                 </span>
                 <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37] transition-colors duration-500 group-hover:bg-[#2A1C15]" />
@@ -199,7 +199,7 @@ export default function Home() {
       {/* PURPOSE — only soft behind-pass for aesthetic weave */}
       <section className="page-shell relative z-0 py-16 md:py-28">
         <Reveal className="mx-auto max-w-4xl text-center [text-shadow:0_2px_28px_rgba(42,28,21,0.85)]">
-          <h2 className="mb-6 text-[10px] uppercase tracking-[0.3em] text-[#FAF9F6]/62 sm:mb-8 sm:text-[11px]">
+          <h2 className="mb-6 text-xs uppercase tracking-[0.22em] text-[#FAF9F6]/62 sm:mb-8 sm:tracking-[0.28em]">
             {t("Purpose.label")}
           </h2>
           <p className="mb-6 font-serif text-[1.65rem] leading-[1.12] tracking-[-0.03em] text-[#FAF9F6] sm:mb-8 sm:text-3xl md:text-5xl lg:text-[3.8rem] min-[1800px]:!text-[4.5rem]">
@@ -235,7 +235,7 @@ export default function Home() {
       {/* IMMERSION — soft behind-pass: bust slips in front briefly */}
       <section className="page-shell relative z-0 py-16 md:py-28">
         <Reveal className="mx-auto max-w-4xl text-center [text-shadow:0_2px_28px_rgba(42,28,21,0.85)]">
-          <h2 className="mb-6 text-[10px] uppercase tracking-[0.28em] text-[#FAF9F6]/60 sm:mb-8 sm:text-[11px]">
+          <h2 className="mb-6 text-xs uppercase tracking-[0.22em] text-[#FAF9F6]/60 sm:mb-8 sm:tracking-[0.28em]">
             {t("Immersion.label")}
           </h2>
           <p className="mb-6 font-serif text-[1.65rem] leading-[1.12] tracking-[-0.03em] text-[#FAF9F6] sm:mb-8 sm:text-3xl md:text-5xl lg:text-[3.8rem] min-[1800px]:!text-[4.5rem]">
@@ -253,7 +253,7 @@ export default function Home() {
       {/* WORKS INTRO — above the bust */}
       <section className="page-shell relative z-20 py-14 md:py-24">
         <Reveal className="mx-auto max-w-3xl text-center [text-shadow:0_2px_28px_rgba(42,28,21,0.85)]">
-          <h2 className="mb-5 text-[10px] uppercase tracking-[0.3em] text-[#FAF9F6]/60 sm:mb-7 sm:text-[11px]">
+          <h2 className="mb-5 text-xs uppercase tracking-[0.22em] text-[#FAF9F6]/60 sm:mb-7 sm:tracking-[0.28em]">
             {t("Gallery.section_title")}
           </h2>
           <p className="mb-5 font-serif text-[1.65rem] leading-[1.12] tracking-[-0.03em] text-[#FAF9F6] sm:mb-7 sm:text-3xl md:text-5xl lg:text-[3.8rem] min-[1800px]:!text-[4.5rem]">
@@ -270,10 +270,10 @@ export default function Home() {
 
       {/* GALLERY */}
       <section className="gallery-section full-bleed relative z-20 overflow-hidden bg-[#2A1C15] md:h-[100svh]">
-        <div className="gallery-track flex w-full flex-col gap-4 px-5 py-6 md:h-full md:w-max md:flex-row md:items-center md:gap-10 md:px-12 md:py-0 lg:gap-12 lg:px-16">
+        <div className="gallery-track flex w-full flex-col gap-4 px-[max(var(--page-gutter),env(safe-area-inset-left,0px))] py-6 md:h-full md:w-max md:flex-row md:items-center md:gap-10 md:py-0">
           <div className="hidden shrink-0 flex-col justify-center opacity-70 md:flex md:w-[min(22vw,14rem)]">
             <span className="mb-4 block h-px w-10 bg-[#FAF9F6]" />
-            <p className="whitespace-pre-line text-[11px] uppercase tracking-[0.2em] text-[#FAF9F6]/82">
+            <p className="whitespace-pre-line text-xs uppercase tracking-[0.18em] text-[#FAF9F6]/82 sm:tracking-[0.2em]">
               {t("Gallery.intro")}
             </p>
           </div>
@@ -305,10 +305,10 @@ export default function Home() {
               />
 
               <div className="relative z-10 flex items-start justify-between">
-                <span className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/72 sm:text-[11px]">
+                <span className="text-xs uppercase tracking-[0.18em] text-[#FAF9F6]/72 sm:tracking-[0.2em]">
                   0{i + 1}
                 </span>
-                <span className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/72 sm:text-[11px]">
+                <span className="text-xs uppercase tracking-[0.18em] text-[#FAF9F6]/72 sm:tracking-[0.2em]">
                   {project.year}
                 </span>
               </div>
@@ -317,14 +317,14 @@ export default function Home() {
                 <h3 className="mb-2 font-serif text-3xl leading-[0.95] tracking-[-0.03em] text-[#FAF9F6] sm:mb-3 sm:text-4xl md:text-5xl lg:text-6xl">
                   {project.name}
                 </h3>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/74 sm:text-[11px]">
+                <p className="text-xs uppercase tracking-[0.18em] text-[#FAF9F6]/74 sm:tracking-[0.2em]">
                   {project.type}
                 </p>
                 <a
                   href={project.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-4 inline-flex items-center border border-[#FAF9F6]/20 px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/85 transition-colors hover:border-[#FAF9F6]/40 hover:text-[#FAF9F6] sm:mt-5 sm:px-5 sm:py-2.5 sm:text-[11px]"
+                  className="mt-4 inline-flex min-h-11 items-center border border-[#FAF9F6]/20 px-4 py-2 text-xs uppercase tracking-[0.18em] text-[#FAF9F6]/85 transition-colors hover:border-[#FAF9F6]/40 hover:text-[#FAF9F6] sm:mt-5 sm:px-5 sm:py-2.5 sm:tracking-[0.2em]"
                 >
                   {t("Gallery.viewProject")}
                 </a>
