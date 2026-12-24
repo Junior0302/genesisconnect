@@ -68,8 +68,12 @@ export default function Model(props: ThreeElements["group"]) {
     const mesh = meshRef.current;
     if (!mesh) return;
     const chest = mesh.getObjectByName("mixamorigSpine1");
-    if (chest) {
+    const waist = mesh.getObjectByName("mixamorigSpine");
+    if (chest && waist) {
       chest.getWorldPosition(clipWorld);
+      waist.getWorldPosition(clipLocal);
+      // Show the chest and mid-back, stop above the waist and the seat.
+      clipWorld.lerp(clipLocal, 0.34);
     } else {
       clipLocal.set(0, MODEL_CONFIG.clipLocalY, 0);
       mesh.localToWorld(clipWorld.copy(clipLocal));

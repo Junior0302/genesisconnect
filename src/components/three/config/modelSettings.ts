@@ -3,8 +3,8 @@
  * so the bust follows the page-shell column instead of the viewport center.
  *
  * The Mixamo idle clip stands the figure with feet near y=0 and the head near
- * y=1.89. Scale/position keep the head in frame and drop the waist below the
- * camera so the lower torso never enters the viewport.
+ * y=1.89. Scale/position keep the head in frame. The clip sits under the chest
+ * and above the hips.
  */
 export const MODEL_CONFIG = {
   scale: 13,
@@ -15,6 +15,6 @@ export const MODEL_CONFIG = {
 
   rotation: [0, 0, 0],
 
-  /** Local Y on the animated mesh: chest, safely above the hips. */
-  clipLocalY: 1.26,
+  /** Local Y on the animated mesh: under the chest, safely above the hips. */
+  clipLocalY: 1.27,
 } as const;
