@@ -178,7 +178,7 @@ export default function WorkPage() {
             {projects.map((project) => (
                 <div 
                     key={project.id} 
-                    className="project-card group relative flex w-full min-w-0 flex-col items-start gap-6 sm:gap-8 md:flex-row md:gap-16"
+                    className="project-card group relative flex w-full min-w-0 flex-col items-start gap-6 sm:gap-8 lg:flex-row lg:gap-16"
                     onMouseEnter={() => {
                         if (window.matchMedia('(hover: hover)').matches) {
                           playSound('focus_grain');
@@ -186,7 +186,7 @@ export default function WorkPage() {
                     }}
                 >
                     {/* VISUAL (Left/Right alternating could be cool, but sticking to clean list for now) */}
-                    <div className="w-full md:w-2/3 aspect-[16/9] relative overflow-hidden bg-[#1A100C]">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#1A100C] lg:w-2/3">
                         <div
                           className={`absolute inset-0 ${project.color} opacity-30 group-hover:opacity-40 transition-all duration-700 ease-out transform group-hover:scale-105`}
                         ></div>
@@ -199,7 +199,7 @@ export default function WorkPage() {
                             priority={project.id === "01"}
                             placeholder="blur"
                             blurDataURL={projectBlurPlaceholder}
-                            sizes="(min-width: 768px) 66vw, 100vw"
+                            sizes="(min-width: 1024px) 66vw, 100vw"
                             className="object-cover opacity-85 group-hover:opacity-95 transition-all duration-700 ease-out scale-100 group-hover:scale-105"
                           />
                         ) : null}
@@ -211,7 +211,7 @@ export default function WorkPage() {
                     </div>
 
                     {/* INFO (Right side) */}
-                    <div className="w-full md:w-1/3 flex flex-col h-full justify-between py-2">
+                    <div className="flex h-full w-full flex-col justify-between py-2 lg:w-1/3">
                         <div>
                             <span className="text-xs font-sans tracking-widest opacity-40 mb-4 block">{project.id}</span>
                             <h2 className="mb-2 break-words font-serif text-2xl text-[#FAF9F6] transition-colors duration-500 group-hover:text-[#D4AF37] sm:text-3xl md:text-4xl">
@@ -242,7 +242,7 @@ export default function WorkPage() {
                         </div>
                         
                         {/* Hover Details (Optional) */}
-                        <div className="mt-12 pt-8 border-t border-[#FAF9F6]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0">
+                        <div className="mt-12 translate-y-0 border-t border-[#FAF9F6]/10 pt-8 opacity-100 transition-opacity duration-500 lg:translate-y-4 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
                             <div className="flex justify-between text-xs uppercase tracking-widest text-[#FAF9F6]/50">
                                 <span>{t('Projects.year')}</span>
                                 <span>{t('Projects.scope')}</span>
@@ -256,8 +256,8 @@ export default function WorkPage() {
 
       {/* 3. APPROACH / CLOSING */}
       <section className="flex min-h-[50vh] flex-col items-center justify-center bg-[#251812] py-16 text-center sm:py-20 md:py-24">
-        <div className="page-shell reveal-text max-w-3xl">
-             <h2 className="mb-8 text-xs uppercase tracking-[0.28em] text-[#FAF9F6]/40 sm:mb-10 sm:tracking-[0.4em]">{t('Approach.title')}</h2>
+        <div className="page-shell reveal-text max-w-3xl xl:max-w-4xl">
+             <h2 className="mb-8 break-words text-xs uppercase tracking-[0.28em] text-[#FAF9F6]/40 sm:mb-10 sm:tracking-[0.32em]">{t('Approach.title')}</h2>
              <div className="mb-10 flex flex-col gap-3">
                  <p className="break-words font-serif text-2xl text-[#FAF9F6] md:text-4xl">{t('Approach.statement1')}</p>
                  <p className="break-words font-serif text-2xl italic text-[#FAF9F6] opacity-60 md:text-4xl">{t('Approach.statement2')}</p>

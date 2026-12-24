@@ -100,18 +100,18 @@ gtag('config', '${GA_ID}', { page_path: window.location.pathname });`}
               {locale === "en" ? "Privacy" : locale === "zh" ? "隐私" : "Confidentialité"}
             </a>
           </p>
-          <div className="flex gap-3">
+          <div className="flex shrink-0 flex-wrap gap-3">
             <button
               type="button"
               onClick={() => persist("denied")}
-              className="min-h-11 cursor-pointer border border-[#FAF9F6] bg-transparent px-4 py-2 text-sm text-[#FAF9F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF9F6]"
+              className="min-h-11 shrink-0 cursor-pointer whitespace-nowrap border border-[#FAF9F6] bg-transparent px-4 py-2 text-sm text-[#FAF9F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF9F6]"
             >
               {text.refuse}
             </button>
             <button
               type="button"
               onClick={() => persist("granted")}
-              className="min-h-11 cursor-pointer border border-[#FAF9F6] bg-[#FAF9F6] px-4 py-2 text-sm text-[#2A1C15] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF9F6]"
+              className="min-h-11 shrink-0 cursor-pointer whitespace-nowrap border border-[#FAF9F6] bg-[#FAF9F6] px-4 py-2 text-sm text-[#2A1C15] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF9F6]"
             >
               {text.accept}
             </button>

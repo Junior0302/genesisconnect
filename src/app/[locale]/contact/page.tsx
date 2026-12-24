@@ -84,7 +84,7 @@ export default function ContactPage() {
 
       <section className="pb-20 sm:pb-24 md:pb-32">
         <div className="page-shell w-full">
-          <div className="mx-auto w-full max-w-3xl border-t border-[#FAF9F6]/10 pt-10 sm:pt-12 md:pt-16">
+          <div className="mx-auto w-full max-w-3xl border-t border-[#FAF9F6]/10 pt-10 sm:pt-12 md:pt-16 xl:max-w-4xl">
             <div id="contact-form">
               <ContactForm />
             </div>

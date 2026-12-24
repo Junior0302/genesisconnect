@@ -74,7 +74,7 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 1280px)");
+    const media = window.matchMedia("(min-width: 1024px)");
     const onChange = () => {
       if (media.matches) setIsOpen(false);
     };
@@ -161,7 +161,7 @@ export default function Navbar() {
           </TransitionLink>
 
         <nav
-          className="pointer-events-auto hidden min-w-0 items-center gap-3 xl:flex xl:gap-6 2xl:gap-10"
+          className="pointer-events-auto hidden min-w-0 items-center gap-3 lg:flex xl:gap-6 2xl:gap-10"
           aria-label="Primary"
         >
           {navItems.map((item) => {
@@ -204,7 +204,7 @@ export default function Navbar() {
           </div>
         </nav>
 
-        <div className="pointer-events-auto relative z-[60] flex shrink-0 items-center xl:hidden">
+        <div className="pointer-events-auto relative z-[60] flex shrink-0 items-center lg:hidden">
           <div className="flex items-center">
             {LOCALES.map((l) => (
               <button
@@ -212,7 +212,7 @@ export default function Navbar() {
                 type="button"
                 onClick={() => switchLocale(l)}
                 aria-pressed={locale === l}
-                className={`inline-flex h-11 min-w-10 items-center justify-center px-0.5 text-[0.65rem] uppercase tracking-[0.12em] min-[380px]:min-w-11 min-[380px]:px-1.5 min-[380px]:text-[0.7rem] ${
+                className={`inline-flex h-11 min-w-11 items-center justify-center px-1 text-xs uppercase tracking-[0.12em] ${
                   locale === l
                     ? "font-semibold text-[#FAF9F6]"
                     : "text-[#FAF9F6]/70"
@@ -243,7 +243,7 @@ export default function Navbar() {
       </header>
 
       <div
-        className={`mobile-menu fixed inset-0 z-[95] xl:hidden ${
+        className={`mobile-menu fixed inset-0 z-[95] lg:hidden ${
           isOpen ? "pointer-events-auto" : "pointer-events-none"
         }`}
         aria-hidden={!isOpen}

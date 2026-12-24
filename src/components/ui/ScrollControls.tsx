@@ -135,10 +135,9 @@ export default function ScrollControls() {
       <button
         ref={backToTopRef}
         onClick={scrollToTop}
-        className="fixed z-40 flex h-12 w-12 items-center justify-center rounded-full border border-[#FAF9F6]/20 bg-[#2A1C15]/10 text-[#FAF9F6] opacity-0 scale-0 backdrop-blur-md transition-all duration-500 hover:border-[#FAF9F6] hover:bg-[#FAF9F6] hover:text-[#2A1C15] group"
+        className="fixed z-[70] flex h-12 w-12 items-center justify-center rounded-full border border-[#FAF9F6]/20 bg-[#2A1C15]/10 text-[#FAF9F6] opacity-0 scale-0 backdrop-blur-md transition-all duration-500 hover:border-[#FAF9F6] hover:bg-[#FAF9F6] hover:text-[#2A1C15] group bottom-[max(5.5rem,calc(1.25rem+env(safe-area-inset-bottom)))] lg:bottom-[max(1.25rem,env(safe-area-inset-bottom))]"
         style={{
           right: "max(1rem, var(--page-gutter))",
-          bottom: "max(1.25rem, env(safe-area-inset-bottom))",
         }}
         aria-label="Back to top"
       >

@@ -162,12 +162,12 @@ export default async function CookiesPage({
           <p className="mt-6 max-w-3xl text-base leading-8 text-[#FAF9F6]/70 md:text-lg">{page.intro}</p>
         </Reveal>
 
-        <div className="mt-10 grid gap-5 sm:mt-14 sm:gap-6 md:grid-cols-2">
+        <div className="mx-auto mt-10 grid w-full max-w-4xl gap-5 sm:mt-14 sm:gap-6 lg:max-w-5xl lg:grid-cols-2">
           {page.sections.map((section, index) => (
             <Reveal
               key={section.title}
               delay={index * 80}
-              className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:rounded-[32px] sm:p-8"
+              className={`min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:rounded-[32px] sm:p-8${index === page.sections.length - 1 ? " lg:col-span-2" : ""}`}
             >
               <h2 className="break-words font-serif text-2xl">{section.title}</h2>
               <p className="mt-5 break-words text-sm leading-7 text-[#FAF9F6]/72 md:text-base">{section.text}</p>

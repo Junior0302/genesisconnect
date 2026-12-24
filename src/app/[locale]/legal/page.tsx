@@ -63,7 +63,7 @@ export default function LegalPage() {
       {/* 1. HERO SECTION */}
       <section className="flex min-h-[50vh] flex-col items-start justify-center pb-0 pt-28 md:pt-32">
         <div className="page-shell w-full">
-            <h1 className="hero-title mb-8 max-w-full break-words whitespace-pre-line font-serif text-4xl leading-[0.95] tracking-tight text-[#FAF9F6] mix-blend-difference sm:mb-12 sm:text-5xl md:text-6xl">
+            <h1 className="hero-title mb-8 max-w-full break-words whitespace-pre-line font-serif text-4xl leading-[0.95] tracking-tight text-[#FAF9F6] sm:mb-12 sm:text-5xl md:text-6xl">
                 {t('Hero.title')}
             </h1>
             <div className="hero-desc">
@@ -81,10 +81,10 @@ export default function LegalPage() {
             
             {/* ARTICLE 1 */}
             <div className="reveal-text">
-                <h2 className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/40 mb-6 border-b border-[#FAF9F6]/10 pb-2 inline-block">
+                <h2 className="text-xs uppercase tracking-[0.18em] text-[#FAF9F6]/40 mb-6 border-b border-[#FAF9F6]/10 pb-2 inline-block">
                     {t('Articles.Publisher.title')}
                 </h2>
-                <div className="space-y-4 break-words text-base font-light leading-relaxed text-[#FAF9F6]/80">
+                <div className="space-y-4 break-words text-base font-light leading-relaxed text-[#FAF9F6]/80 sm:text-lg">
                     <p>
                         {t.rich('Articles.Publisher.text1', {
                           strong: (chunks) => <strong>{chunks}</strong>
@@ -107,7 +107,7 @@ export default function LegalPage() {
 
             {/* ARTICLE 2 */}
             <div className="reveal-text">
-                <h2 className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/40 mb-6 border-b border-[#FAF9F6]/10 pb-2 inline-block">
+                <h2 className="text-xs uppercase tracking-[0.18em] text-[#FAF9F6]/40 mb-6 border-b border-[#FAF9F6]/10 pb-2 inline-block">
                     {t('Articles.Hosting.title')}
                 </h2>
                 <div className="space-y-4 break-words text-base font-light leading-relaxed text-[#FAF9F6]/80 sm:text-lg">
@@ -126,7 +126,7 @@ export default function LegalPage() {
 
             {/* ARTICLE 3 */}
             <div className="reveal-text">
-                <h2 className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/40 mb-6 border-b border-[#FAF9F6]/10 pb-2 inline-block">
+                <h2 className="text-xs uppercase tracking-[0.18em] text-[#FAF9F6]/40 mb-6 border-b border-[#FAF9F6]/10 pb-2 inline-block">
                     {t('Articles.IntellectualProperty.title')}
                 </h2>
                 <div className="space-y-4 break-words text-base font-light leading-relaxed text-[#FAF9F6]/80 sm:text-lg">
@@ -141,7 +141,7 @@ export default function LegalPage() {
 
             {/* ARTICLE 4 */}
             <div className="reveal-text">
-                <h2 className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/40 mb-6 border-b border-[#FAF9F6]/10 pb-2 inline-block">
+                <h2 className="text-xs uppercase tracking-[0.18em] text-[#FAF9F6]/40 mb-6 border-b border-[#FAF9F6]/10 pb-2 inline-block">
                     {t('Articles.PersonalData.title')}
                 </h2>
                 <div className="space-y-4 break-words text-base font-light leading-relaxed text-[#FAF9F6]/80 sm:text-lg">
@@ -161,7 +161,7 @@ export default function LegalPage() {
 
              {/* ARTICLE 5 */}
              <div className="reveal-text">
-                <h2 className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/40 mb-6 border-b border-[#FAF9F6]/10 pb-2 inline-block">
+                <h2 className="text-xs uppercase tracking-[0.18em] text-[#FAF9F6]/40 mb-6 border-b border-[#FAF9F6]/10 pb-2 inline-block">
                     {t('Articles.Cookies.title')}
                 </h2>
                 <div className="space-y-4 break-words text-base font-light leading-relaxed text-[#FAF9F6]/80 sm:text-lg">
@@ -180,7 +180,7 @@ export default function LegalPage() {
             </div>
 
             <div className="reveal-text">
-                <h2 className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/40 mb-6 border-b border-[#FAF9F6]/10 pb-2 inline-block">
+                <h2 className="text-xs uppercase tracking-[0.18em] text-[#FAF9F6]/40 mb-6 border-b border-[#FAF9F6]/10 pb-2 inline-block">
                     {t('Articles.Liability.title')}
                 </h2>
                 <div className="space-y-4 break-words text-base font-light leading-relaxed text-[#FAF9F6]/80 sm:text-lg">
@@ -190,7 +190,7 @@ export default function LegalPage() {
             </div>
 
             <div className="reveal-text">
-                <h2 className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/40 mb-6 border-b border-[#FAF9F6]/10 pb-2 inline-block">
+                <h2 className="text-xs uppercase tracking-[0.18em] text-[#FAF9F6]/40 mb-6 border-b border-[#FAF9F6]/10 pb-2 inline-block">
                     {t('Articles.Advertising.title')}
                 </h2>
                 <div className="space-y-4 break-words text-base font-light leading-relaxed text-[#FAF9F6]/80 sm:text-lg">
@@ -200,7 +200,7 @@ export default function LegalPage() {
             </div>
 
             <div className="reveal-text">
-                <h2 className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/40 mb-6 border-b border-[#FAF9F6]/10 pb-2 inline-block">
+                <h2 className="text-xs uppercase tracking-[0.18em] text-[#FAF9F6]/40 mb-6 border-b border-[#FAF9F6]/10 pb-2 inline-block">
                     {t('Articles.ApplicableLaw.title')}
                 </h2>
                 <div className="space-y-4 break-words text-base font-light leading-relaxed text-[#FAF9F6]/80 sm:text-lg">

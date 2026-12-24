@@ -111,6 +111,25 @@ body {
   }
 }
 
+@media (min-width: 1800px) {
+  body {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 2400px) {
+  body {
+    font-size: 19px;
+  }
+}
+
+@media (min-width: 3200px) {
+  body {
+    font-size: 20px;
+    line-height: 1.72;
+  }
+}
+
 body[data-maintenance="true"] {
   cursor: auto;
 }
@@ -241,6 +260,32 @@ body::before {
   :root {
     --content-max: 112rem;
     --page-gutter: 4.5rem;
+  }
+}
+
+@media (min-width: 3200px) {
+  :root {
+    --content-max: 128rem;
+    --page-gutter: 5.5rem;
+  }
+}
+
+@media (min-width: 3840px) {
+  :root {
+    --content-max: 140rem;
+    --page-gutter: 6.5rem;
+  }
+}
+
+@media (min-width: 1800px) {
+  .hero-text-1.font-serif {
+    font-size: 7.75rem;
+  }
+}
+
+@media (min-width: 2400px) {
+  .hero-text-1.font-serif {
+    font-size: 8.25rem;
   }
 }
 

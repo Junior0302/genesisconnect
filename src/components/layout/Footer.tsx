@@ -21,8 +21,8 @@ export default function Footer() {
         </TransitionLink>
       </div>
 
-      <div className="page-shell grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-8 lg:grid-cols-4 lg:gap-10">
-        <div className="col-span-2 flex flex-col gap-2 sm:col-span-1 sm:gap-3">
+      <div className="page-shell grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-10">
+        <div className="flex flex-col gap-2 sm:gap-3">
           <h4 className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/75 sm:text-xs">
             {t("location")}
           </h4>
@@ -36,7 +36,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="col-span-2 flex flex-col gap-2 sm:col-span-1 sm:gap-3">
+        <div className="flex flex-col gap-2 sm:gap-3">
           <h4 className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/75 sm:text-xs">
             {t("contact")}
           </h4>
@@ -95,7 +95,7 @@ export default function Footer() {
       </div>
 
       <div className="page-shell mt-10 flex flex-col items-center justify-between gap-4 border-t border-[#FAF9F6]/10 pt-5 md:mt-12 md:flex-row md:pt-6">
-        <p className="order-2 max-w-full break-words text-center text-[10px] uppercase tracking-[0.12em] text-[#FAF9F6]/70 sm:text-xs sm:tracking-[0.16em] md:order-1 md:text-left">
+        <p className="order-2 max-w-full break-words text-center text-xs uppercase tracking-[0.12em] text-[#FAF9F6]/70 sm:tracking-[0.16em] md:order-1 md:text-left">
           {t("copyright")}
         </p>
         <div className="order-1 md:order-2">

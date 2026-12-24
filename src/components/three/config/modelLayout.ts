@@ -20,7 +20,9 @@ function getContentTokens(width: number) {
   if (width < 1280) return { max: rem(72), gutter: rem(2) };
   if (width < 1800) return { max: rem(80), gutter: rem(2.5) };
   if (width < 2400) return { max: rem(96), gutter: rem(3.5) };
-  return { max: rem(112), gutter: rem(4.5) };
+  if (width < 3200) return { max: rem(112), gutter: rem(4.5) };
+  if (width < 3840) return { max: rem(128), gutter: rem(5.5) };
+  return { max: rem(140), gutter: rem(6.5) };
 }
 
 function pixelToWorldX(pixelX: number, width: number, height: number) {
@@ -62,16 +64,17 @@ export function getModelBaseX(width: number, height: number = width) {
 }
 
 /**
- * Rest Y. Mobile drops the bust so the head stays below the hero title.
- * Short phones get an extra drop because the copy occupies more of the screen.
+ * Rest Y. The bust sits high enough to show head, shoulders and upper chest.
+ * The chest clip still hides everything below the torso. Short phones get a
+ * small extra drop so the head stays under the hero title.
  */
 export function getModelBaseY(width: number, height: number = width) {
-  const extra = height < 720 ? -0.95 : height < 800 ? -0.5 : 0;
-  if (width < 768) return -1.7 + extra;
-  // Tablet still uses the desktop mesh pose; drop the group so the head
-  // sits below the stacked hero copy.
-  if (width < 1024) return -3.26 + extra;
-  return 0;
+  const extra = height < 720 ? -0.35 : height < 800 ? -0.18 : 0;
+  if (width < 768) return -1.38 + extra;
+  // Tablet still uses the desktop mesh pose; keep the head below stacked copy.
+  if (width < 1024) return -3.05 + extra;
+  if (width >= 1800) return 0.28;
+  return 0.18;
 }
 
 export function getModelSwayX(width: number) {

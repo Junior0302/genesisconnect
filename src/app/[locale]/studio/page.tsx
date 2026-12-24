@@ -91,7 +91,7 @@ export default function StudioPage() {
 
       <section className="flex min-h-[70vh] flex-col items-center justify-center bg-[#251812] py-16 text-center sm:py-20 md:py-24">
         <div className="page-shell reveal-text max-w-3xl">
-          <h2 className="mb-8 text-xs uppercase tracking-[0.28em] text-[#FAF9F6]/40 sm:mb-10 sm:tracking-[0.4em]">
+          <h2 className="mb-8 break-words text-xs uppercase tracking-[0.28em] text-[#FAF9F6]/40 sm:mb-10 sm:tracking-[0.32em]">
             {t("Purpose.title")}
           </h2>
           <p className="mb-10 break-words font-serif text-2xl leading-tight text-[#FAF9F6] md:text-4xl">
@@ -133,7 +133,7 @@ export default function StudioPage() {
           <h2 className="reveal-text mb-10 inline-block border-b border-[#FAF9F6]/10 pb-4 text-xs uppercase tracking-[0.2em] text-[#FAF9F6]/40 sm:mb-14">
             {t("Philosophy.title")}
           </h2>
-          <div className="philosophy-grid grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-16">
+          <div className="philosophy-grid grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-12 xl:grid-cols-3 xl:gap-16">
             <div className="philosophy-item flex flex-col gap-5">
               <span className="font-sans text-sm tracking-widest opacity-30">01</span>
               <h3 className="break-words font-serif text-2xl text-[#FAF9F6] md:text-3xl">
@@ -167,7 +167,7 @@ export default function StudioPage() {
 
       <section className="flex min-h-[60vh] flex-col items-center justify-center py-16 text-center sm:py-20 md:py-24">
         <div className="page-shell reveal-text max-w-3xl">
-          <h2 className="mb-8 text-xs uppercase tracking-[0.28em] text-[#FAF9F6]/40 sm:mb-10 sm:tracking-[0.4em]">
+          <h2 className="mb-8 break-words text-xs uppercase tracking-[0.28em] text-[#FAF9F6]/40 sm:mb-10 sm:tracking-[0.32em]">
             {t("Commitment.title")}
           </h2>
           <p className="mb-12 text-lg font-light leading-relaxed text-[#FAF9F6]/80 sm:text-xl md:text-3xl">

@@ -260,106 +260,108 @@ export default function HelpPage() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:mt-14 sm:gap-6 md:grid-cols-2">
-          <section className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:rounded-[32px] sm:p-8">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.whyTitle}</p>
-            <p className="mt-5 text-base leading-8 text-[#FAF9F6]/75">{page.whyText}</p>
-            <ul className="mt-6 space-y-3 text-sm leading-7 text-[#FAF9F6]/72 md:text-base">
-              {page.supportProjects.map((item) => (
-                <li key={item}>- {item}</li>
-              ))}
-            </ul>
-          </section>
-          <section className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:rounded-[32px] sm:p-8">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.engagementTitle}</p>
-            <p className="mt-5 text-base leading-8 text-[#FAF9F6]/75">{page.engagementText}</p>
-          </section>
-        </div>
+        <div className="mx-auto w-full max-w-6xl">
+          <div className="mt-10 grid gap-5 sm:mt-14 sm:gap-6 md:grid-cols-2">
+            <section className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:rounded-[32px] sm:p-8">
+              <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.whyTitle}</p>
+              <p className="mt-5 text-base leading-8 text-[#FAF9F6]/75">{page.whyText}</p>
+              <ul className="mt-6 space-y-3 text-sm leading-7 text-[#FAF9F6]/72 md:text-base">
+                {page.supportProjects.map((item) => (
+                  <li key={item}>- {item}</li>
+                ))}
+              </ul>
+            </section>
+            <section className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:rounded-[32px] sm:p-8">
+              <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.engagementTitle}</p>
+              <p className="mt-5 text-base leading-8 text-[#FAF9F6]/75">{page.engagementText}</p>
+            </section>
+          </div>
 
-        <div className="mt-10 grid gap-5 sm:mt-14 sm:gap-6 md:grid-cols-3">
-          <section className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:rounded-[32px] sm:p-8">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.eligibilityTitle}</p>
-            <ul className="mt-5 space-y-3 text-sm leading-7 text-[#FAF9F6]/72 md:text-base">
-              {page.eligibility.map((item) => (
-                <li key={item}>- {item}</li>
+          <div className="mt-10 grid gap-5 sm:mt-14 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <section className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:rounded-[32px] sm:p-8">
+              <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.eligibilityTitle}</p>
+              <ul className="mt-5 space-y-3 text-sm leading-7 text-[#FAF9F6]/72 md:text-base">
+                {page.eligibility.map((item) => (
+                  <li key={item}>- {item}</li>
+                ))}
+              </ul>
+            </section>
+            <section className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:rounded-[32px] sm:p-8">
+              <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.applyTitle}</p>
+              <ul className="mt-5 space-y-3 text-sm leading-7 text-[#FAF9F6]/72 md:text-base">
+                {page.applySteps.map((item) => (
+                  <li key={item}>- {item}</li>
+                ))}
+              </ul>
+              <div className="mt-8">
+                <a
+                  href={mailtoHref}
+                  className="inline-flex max-w-full items-center rounded-full border border-[#FAF9F6]/18 px-5 py-3 text-xs uppercase tracking-[0.16em] text-[#FAF9F6]/78 transition-colors hover:border-[#FAF9F6]/30 hover:text-[#FAF9F6] sm:px-6 sm:tracking-[0.24em]"
+                >
+                  {safeLocale === "fr" ? "Envoyer un email" : safeLocale === "en" ? "Send an email" : "发送邮件"}
+                </a>
+              </div>
+            </section>
+            <section className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:rounded-[32px] sm:p-8">
+              <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.criteriaTitle}</p>
+              <ul className="mt-5 space-y-3 text-sm leading-7 text-[#FAF9F6]/72 md:text-base">
+                {page.conditions.map((item) => (
+                  <li key={item}>- {item}</li>
+                ))}
+              </ul>
+            </section>
+          </div>
+
+          <section className="mt-10 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:mt-14 sm:rounded-[32px] sm:p-8 md:p-10">
+            <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.formTitle}</p>
+            <p className="mt-4 max-w-3xl text-base leading-8 text-[#FAF9F6]/70 md:text-lg">
+              {page.formLead}
+            </p>
+            <div className="mt-8 grid gap-3 md:grid-cols-2">
+              {page.formItems.map((item) => (
+                <div
+                  key={item}
+                  className="min-w-0 break-words rounded-2xl border border-[#FAF9F6]/8 bg-[#2A1C15]/50 px-4 py-4 text-sm text-[#FAF9F6]/76 sm:px-5"
+                >
+                  {item}
+                </div>
               ))}
-            </ul>
-          </section>
-          <section className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:rounded-[32px] sm:p-8">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.applyTitle}</p>
-            <ul className="mt-5 space-y-3 text-sm leading-7 text-[#FAF9F6]/72 md:text-base">
-              {page.applySteps.map((item) => (
-                <li key={item}>- {item}</li>
-              ))}
-            </ul>
-            <div className="mt-8">
-              <a
-                href={mailtoHref}
-                className="inline-flex max-w-full items-center rounded-full border border-[#FAF9F6]/18 px-5 py-3 text-xs uppercase tracking-[0.16em] text-[#FAF9F6]/78 transition-colors hover:border-[#FAF9F6]/30 hover:text-[#FAF9F6] sm:px-6 sm:tracking-[0.24em]"
-              >
-                {safeLocale === "fr" ? "Envoyer un email" : safeLocale === "en" ? "Send an email" : "发送邮件"}
-              </a>
             </div>
           </section>
-          <section className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:rounded-[32px] sm:p-8">
-            <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.criteriaTitle}</p>
-            <ul className="mt-5 space-y-3 text-sm leading-7 text-[#FAF9F6]/72 md:text-base">
-              {page.conditions.map((item) => (
-                <li key={item}>- {item}</li>
+
+          <section className="mt-10 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:mt-14 sm:rounded-[32px] sm:p-8 md:p-10">
+            <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.faqTitle}</p>
+            <div className="mt-8 space-y-6">
+              {page.faq.map((item) => (
+                <div key={item.question} className="border-b border-[#FAF9F6]/10 pb-6 last:border-b-0">
+                  <h2 className="break-words font-serif text-xl text-[#FAF9F6] sm:text-2xl">{item.question}</h2>
+                  <p className="mt-3 max-w-4xl text-sm leading-7 text-[#FAF9F6]/72 md:text-base">
+                    {item.answer}
+                  </p>
+                </div>
               ))}
-            </ul>
+            </div>
           </section>
-        </div>
 
-        <section className="mt-10 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:mt-14 sm:rounded-[32px] sm:p-8 md:p-10">
-          <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.formTitle}</p>
-          <p className="mt-4 max-w-3xl text-base leading-8 text-[#FAF9F6]/70 md:text-lg">
-            {page.formLead}
-          </p>
-          <div className="mt-8 grid gap-3 md:grid-cols-2">
-            {page.formItems.map((item) => (
-              <div
-                key={item}
-                className="min-w-0 break-words rounded-2xl border border-[#FAF9F6]/8 bg-[#2A1C15]/50 px-4 py-4 text-sm text-[#FAF9F6]/76 sm:px-5"
+          <div className="mt-10 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:mt-14 sm:rounded-[32px] sm:p-8 md:p-10">
+            <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.ctaTitle}</p>
+            <p className="mt-4 max-w-2xl text-base leading-8 text-[#FAF9F6]/70 md:text-lg">
+              {page.ctaText}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
+              <TransitionLink
+                href="/contact"
+                className="inline-flex max-w-full items-center rounded-full border border-[#FAF9F6]/20 px-5 py-3 text-xs uppercase tracking-[0.16em] text-[#FAF9F6]/85 transition-colors hover:border-[#FAF9F6]/35 hover:text-[#FAF9F6] sm:px-7 sm:tracking-[0.24em]"
               >
-                {item}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="mt-10 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:mt-14 sm:rounded-[32px] sm:p-8 md:p-10">
-          <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.faqTitle}</p>
-          <div className="mt-8 space-y-6">
-            {page.faq.map((item) => (
-              <div key={item.question} className="border-b border-[#FAF9F6]/10 pb-6 last:border-b-0">
-                <h2 className="break-words font-serif text-xl text-[#FAF9F6] sm:text-2xl">{item.question}</h2>
-                <p className="mt-3 max-w-4xl text-sm leading-7 text-[#FAF9F6]/72 md:text-base">
-                  {item.answer}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <div className="mt-10 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:mt-14 sm:rounded-[32px] sm:p-8 md:p-10">
-          <p className="text-xs uppercase tracking-[0.24em] text-[#FAF9F6]/55">{page.ctaTitle}</p>
-          <p className="mt-4 max-w-2xl text-base leading-8 text-[#FAF9F6]/70 md:text-lg">
-            {page.ctaText}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
-            <TransitionLink
-              href="/contact"
-              className="inline-flex max-w-full items-center rounded-full border border-[#FAF9F6]/20 px-5 py-3 text-xs uppercase tracking-[0.16em] text-[#FAF9F6]/85 transition-colors hover:border-[#FAF9F6]/35 hover:text-[#FAF9F6] sm:px-7 sm:tracking-[0.24em]"
-            >
-              {page.ctaButton}
-            </TransitionLink>
-            <a
-              href={mailtoHref}
-              className="inline-flex max-w-full items-center break-all rounded-full border border-[#FAF9F6]/12 px-4 py-3 text-[10px] uppercase tracking-[0.08em] text-[#FAF9F6]/70 transition-colors hover:border-[#FAF9F6]/25 hover:text-[#FAF9F6] sm:px-7 sm:text-xs sm:tracking-[0.18em]"
-            >
-              {helpEmail}
-            </a>
+                {page.ctaButton}
+              </TransitionLink>
+              <a
+                href={mailtoHref}
+                className="inline-flex min-h-11 max-w-full items-center break-all rounded-full border border-[#FAF9F6]/12 px-4 py-3 text-xs normal-case tracking-normal text-[#FAF9F6]/70 transition-colors hover:border-[#FAF9F6]/25 hover:text-[#FAF9F6] sm:px-7 sm:uppercase sm:tracking-[0.18em]"
+              >
+                {helpEmail}
+              </a>
+            </div>
           </div>
         </div>
       </div>
