@@ -67,13 +67,10 @@ export default function Model(props: ThreeElements["group"]) {
   useFrame(() => {
     const mesh = meshRef.current;
     if (!mesh) return;
-    const chest = mesh.getObjectByName("mixamorigSpine1");
     const waist = mesh.getObjectByName("mixamorigSpine");
-    if (chest && waist) {
-      chest.getWorldPosition(clipWorld);
-      waist.getWorldPosition(clipLocal);
-      // Show the chest and mid-back, stop above the waist and the seat.
-      clipWorld.lerp(clipLocal, 0.34);
+    if (waist) {
+      // Show the full torso down to the waist, and hide the hips.
+      waist.getWorldPosition(clipWorld);
     } else {
       clipLocal.set(0, MODEL_CONFIG.clipLocalY, 0);
       mesh.localToWorld(clipWorld.copy(clipLocal));

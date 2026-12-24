@@ -65,7 +65,7 @@ export function getModelBaseX(width: number, height: number = width) {
 
 /**
  * Rest Y. The bust sits high enough to show head, shoulders and torso.
- * The clip under the chest still hides the hips and lower body. Short phones get a
+ * The waist clip still hides the hips and lower body. Short phones get a
  * small extra drop so the head stays under the hero title.
  */
 export function getModelBaseY(width: number, height: number = width) {
