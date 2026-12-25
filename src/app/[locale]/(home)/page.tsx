@@ -196,8 +196,8 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* PURPOSE — only soft behind-pass for aesthetic weave */}
-      <section className="page-shell relative z-0 py-16 md:py-28">
+      {/* PURPOSE — above the bust so titles stay readable while scrolling */}
+      <section className="page-shell relative z-20 py-16 md:py-28">
         <Reveal className="mx-auto max-w-4xl text-center [text-shadow:0_2px_28px_rgba(42,28,21,0.85)]">
           <h2 className="mb-6 text-xs uppercase tracking-[0.22em] text-[#FAF9F6]/62 sm:mb-8 sm:tracking-[0.28em]">
             {t("Purpose.label")}
@@ -232,8 +232,8 @@ export default function Home() {
         </Reveal>
       </section>
 
-      {/* IMMERSION — soft behind-pass: bust slips in front briefly */}
-      <section className="page-shell relative z-0 py-16 md:py-28">
+      {/* IMMERSION — above the bust so titles stay readable while scrolling */}
+      <section className="page-shell relative z-20 py-16 md:py-28">
         <Reveal className="mx-auto max-w-4xl text-center [text-shadow:0_2px_28px_rgba(42,28,21,0.85)]">
           <h2 className="mb-6 text-xs uppercase tracking-[0.22em] text-[#FAF9F6]/60 sm:mb-8 sm:tracking-[0.28em]">
             {t("Immersion.label")}
