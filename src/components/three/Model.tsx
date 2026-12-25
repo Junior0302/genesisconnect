@@ -67,9 +67,10 @@ export default function Model(props: ThreeElements["group"]) {
   useFrame(() => {
     const mesh = meshRef.current;
     if (!mesh) return;
-    const chest = mesh.getObjectByName("mixamorigSpine1");
-    if (chest) {
-      chest.getWorldPosition(clipWorld);
+    const waist = mesh.getObjectByName("mixamorigSpine");
+    if (waist) {
+      // Show the full torso down to the waist, and hide the hips.
+      waist.getWorldPosition(clipWorld);
     } else {
       clipLocal.set(0, MODEL_CONFIG.clipLocalY, 0);
       mesh.localToWorld(clipWorld.copy(clipLocal));
