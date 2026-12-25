@@ -376,7 +376,7 @@
       "PersonalData": {
         "title": "04. Personal Data",
         "text1": "In accordance with the modified Data Protection Act of January 6, 1978, and the General Data Protection Regulation (GDPR), you have the right to access, rectify, delete, and oppose personal data concerning you.",
-        "text2": "To exercise this right, you can contact us by email at: <a href=\"mailto:contact@genesisconnectstudio.com\" class=\"hover:text-[#D4AF37] transition-colors\">contact@genesisconnectstudio.com</a>",
+        "text2": "To exercise this right, you can contact us by email at: <link>contact@genesisconnectstudio.com</link>",
         "text3": "No personal information of the site user is published without the user's knowledge, exchanged, transferred, assigned, or sold on any medium to third parties."
       },
       "Cookies": {

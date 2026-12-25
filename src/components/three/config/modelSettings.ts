@@ -3,8 +3,8 @@
  * so the bust follows the page-shell column instead of the viewport center.
  *
  * The Mixamo idle clip stands the figure with feet near y=0 and the head near
- * y=1.89. Scale/position keep the head in frame. The clip sits at the waist
- * and above the hips.
+ * y=1.89. Scale/position keep the head in frame. Desktop clips at the waist.
+ * Phones clip higher so the lifted bust does not show the lower back or hips.
  */
 export const MODEL_CONFIG = {
   scale: 13,
@@ -17,4 +17,6 @@ export const MODEL_CONFIG = {
 
   /** Local Y on the animated mesh: waist, safely above the hips. */
   clipLocalY: 1.21,
+  /** Local Y on phones: under the chest, above the lower back and hips. */
+  clipLocalYMobile: 1.34,
 } as const;
