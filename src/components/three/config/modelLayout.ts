@@ -65,8 +65,8 @@ export function getModelBaseX(width: number, height: number = width) {
 
 /**
  * Rest Y. Phones and tablets lift the bust so the head sits near the top,
- * like desktop. The waist clip still hides the hips and lower body.
- * Short screens stay a little lower so the crop remains under the fold.
+ * like desktop. Phones clip under the chest so the lower back and hips stay
+ * hidden. Short screens stay a little lower so the crop remains under the fold.
  */
 export function getModelBaseY(width: number, height: number = width) {
   if (width < 768) {
