@@ -144,7 +144,7 @@ export default function Home() {
     <div ref={containerRef} className="relative w-full max-w-full bg-transparent">
       {/* HERO — priorité lisibilité mobile */}
       {/* z-20 above canvas (z-10); z-0 sections stay behind the bust */}
-      <section className="page-shell relative z-20 flex min-h-[100svh] flex-col justify-start pb-[28svh] pt-[max(6rem,calc(5rem+env(safe-area-inset-top)))] sm:pb-[30svh] lg:justify-center lg:pb-20 lg:pt-28">
+      <section className="page-shell relative z-20 flex min-h-[100svh] flex-col justify-start pb-16 pt-[max(6rem,calc(5rem+env(safe-area-inset-top)))] sm:pb-20 lg:justify-center lg:pb-20 lg:pt-28">
         <motion.div
           className="relative z-20 grid w-full items-center gap-6 text-center lg:grid-cols-[minmax(0,1.15fr)_minmax(14rem,0.85fr)] lg:gap-8 lg:text-left"
           initial={reduceMotion ? false : "hidden"}

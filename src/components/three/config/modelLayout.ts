@@ -64,15 +64,21 @@ export function getModelBaseX(width: number, height: number = width) {
 }
 
 /**
- * Rest Y. The bust sits high enough to show head, shoulders and torso.
- * The waist clip still hides the hips and lower body. Short phones get a
- * small extra drop so the head stays under the hero title.
+ * Rest Y. Phones and tablets lift the bust so the head sits near the top,
+ * like desktop. The waist clip still hides the hips and lower body.
+ * Short screens stay a little lower so the crop remains under the fold.
  */
 export function getModelBaseY(width: number, height: number = width) {
-  const extra = height < 720 ? -0.35 : height < 800 ? -0.18 : 0;
-  if (width < 768) return -1.38 + extra;
-  // Tablet still uses the desktop mesh pose; keep the head below stacked copy.
-  if (width < 1024) return -3.05 + extra;
+  if (width < 768) {
+    if (height < 700) return 1.08;
+    if (height < 800) return 1.28;
+    return 1.52;
+  }
+  // Tablet uses the desktop mesh pose; lift it so the head is not sunk.
+  if (width < 1024) {
+    if (height < 800) return -1.05;
+    return -0.72;
+  }
   if (width >= 1800) return 0.28;
   return 0.18;
 }
