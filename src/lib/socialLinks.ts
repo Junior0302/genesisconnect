@@ -1,4 +1,4 @@
-export const whatsappUrl = "https://wa.me/message/75G4H3GURNPGP1";
+export const whatsappUrl = "https://wa.me/33776103157";
 
 export const socialLinks = [
   {

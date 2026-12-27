@@ -5,7 +5,7 @@ export type CityPage = {
   name: string;
   postalCode: string;
   department: string;
-  region: "idf" | "alsace";
+  region: "idf" | "alsace" | "hdf";
   nearby: string[];
   title: Record<SeoLocale, string>;
   description: Record<SeoLocale, string>;
@@ -759,6 +759,43 @@ export const cityPages: CityPage[] = [
       ],
       en: ["website Mulhouse", "web agency Mulhouse"],
       zh: ["米卢斯网站建设"],
+    },
+  },
+  {
+    slug: "lille",
+    name: "Lille",
+    postalCode: "59000",
+    department: "Nord",
+    region: "hdf",
+    nearby: ["aubervilliers", "paris", "strasbourg"],
+    title: {
+      fr: "Création de site internet à Lille | Genesis Connect Studio",
+      en: "Website creation in Lille | Genesis Connect Studio",
+      zh: "里尔网站建设 | Genesis Connect Studio",
+    },
+    description: {
+      fr: "Sites internet, SEO local et suivi à distance pour Lille. Un bureau lillois est prévu, sans adresse publiée tant qu’il n’est pas ouvert. Le studio reste à Aubervilliers.",
+      en: "Websites, local SEO and remote follow-up for Lille. A Lille office is planned, with no street address published until it opens. The studio stays in Aubervilliers.",
+      zh: "为里尔提供网站、本地SEO与远程跟进。里尔办公室即将设立，开业前不公布街道地址。工作室仍在欧贝维利耶。",
+    },
+    intro: {
+      fr: "Lille mêle commerces, services et entreprises de la métropole européenne. Le studio reste à Aubervilliers ; le travail se fait à distance, avec des points visio.",
+      en: "Lille mixes shops, services and firms across the European metropolis. The studio stays in Aubervilliers; work is remote, with video calls.",
+      zh: "里尔汇集商店、服务业与欧洲都会区企业。工作室仍在欧贝维利耶，以远程和视频会议协作。",
+    },
+    localFocus: {
+      fr: "À Lille, beaucoup d’entreprises ont besoin d’un site clair et d’un SEO local sur la métropole. Un bureau à Lille est prévu, sans adresse publiée tant qu’il n’est pas ouvert. En attendant, le studio reste à Aubervilliers. Nous livrons le site, la structure SEO et le suivi. Aucune rue lilloise n’est inventée.",
+      en: "In Lille, many firms need a clear site and local SEO across the metropolis. A Lille office is planned; no street address is published until it opens. Until then, the studio stays in Aubervilliers. We deliver the site, SEO structure and follow-up. No Lille street is invented.",
+      zh: "里尔许多企业需要清晰网站与都会区本地SEO。里尔办公室即将设立，开业前不公布街道地址。在此之前，工作室仍在欧贝维利耶。我们交付网站、SEO结构与跟进，不虚构里尔街道。",
+    },
+    searches: {
+      fr: [
+        "création site internet Lille",
+        "agence web Lille",
+        "SEO local Lille",
+      ],
+      en: ["website creation Lille", "web agency Lille"],
+      zh: ["里尔网站建设", "里尔网络代理"],
     },
   },
 ];

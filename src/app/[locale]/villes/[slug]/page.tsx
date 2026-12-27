@@ -51,7 +51,7 @@ export default async function CityDetailPage({
     name: copy.title.split(" | ")[0],
     url: pageUrl,
     provider: {
-      "@type": "ProfessionalService",
+      "@type": ["LocalBusiness", "ProfessionalService"],
       "@id": `${siteUrl.replace(/\/+$/, "")}#local-business`,
       name: businessNap.name,
       telephone: businessPhone,
@@ -132,11 +132,17 @@ export default async function CityDetailPage({
         : locale === "zh"
           ? `是。工作室位于${studioLocation}。这是唯一对外公布的地址。`
           : `Oui. Le studio est au ${studioLocation}. C’est la seule adresse publiée.`
-      : locale === "en"
-        ? `The studio is at ${studioLocation}. We serve ${city.name} from Aubervilliers, without inventing a local street address.`
-        : locale === "zh"
-          ? `工作室位于${studioLocation}。我们从欧贝维利耶服务${city.name}，不虚构当地街道地址。`
-          : `Le studio est au ${studioLocation}. Nous intervenons à ${city.name} depuis Aubervilliers, sans inventer une adresse locale.`;
+      : city.slug === "strasbourg" || city.slug === "lille"
+        ? locale === "en"
+          ? `A ${city.name} office is planned, with no street address published until it opens. Until then, the studio stays at ${studioLocation}. We serve ${city.name} from Aubervilliers, without inventing a local street address.`
+          : locale === "zh"
+            ? `${city.name}办公室即将设立，开业前不公布街道地址。在此之前，工作室位于${studioLocation}。我们从欧贝维利耶服务${city.name}，不虚构当地街道地址。`
+            : `Un bureau à ${city.name} est prévu, sans adresse publiée tant qu’il n’est pas ouvert. En attendant, le studio est au ${studioLocation}. Nous intervenons à ${city.name} depuis Aubervilliers, sans inventer une adresse locale.`
+        : locale === "en"
+          ? `The studio is at ${studioLocation}. We serve ${city.name} from Aubervilliers, without inventing a local street address.`
+          : locale === "zh"
+            ? `工作室位于${studioLocation}。我们从欧贝维利耶服务${city.name}，不虚构当地街道地址。`
+            : `Le studio est au ${studioLocation}. Nous intervenons à ${city.name} depuis Aubervilliers, sans inventer une adresse locale.`;
   const faqs = [
     {
       q:
