@@ -1,0 +1,295 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Reveal from "@/components/ui/Reveal";
+import { Link } from "@/i18n/routing";
+import { cityPages, citySlugs, getCityCopy, getCityPage } from "@/lib/cityPages";
+import { journalPosts, getJournalCopy } from "@/lib/journalPosts";
+import { buildPageMetadata } from "@/lib/pageMetadata";
+import {
+  businessEmail,
+  businessPhone,
+  businessPhoneHref,
+  siteUrl,
+  studioAddress,
+} from "@/lib/seo";
+import { socialLinks, whatsappUrl } from "@/lib/socialLinks";
+
+export function generateStaticParams() {
+  return citySlugs.map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const city = getCityPage(slug);
+  if (!city) notFound();
+  const copy = getCityCopy(city, locale);
+  return buildPageMetadata(locale, `/villes/${slug}`, copy.title, copy.description);
+}
+
+export default async function CityDetailPage({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
+  const { locale, slug } = await params;
+  const city = getCityPage(slug);
+  if (!city) notFound();
+  const copy = getCityCopy(city, locale);
+  const relatedPosts = journalPosts.filter((post) => post.citySlugs.includes(city.slug));
+  const instagramUrl = socialLinks.find((link) => link.label === "Instagram")?.href;
+  const cityJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: "Genesis Connect Studio",
+    url: `${siteUrl.replace(/\/+$/, "")}/${locale}/villes/${city.slug}`,
+    telephone: businessPhone,
+    email: businessEmail,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: studioAddress.streetAddress,
+      addressLocality: studioAddress.addressLocality,
+      postalCode: studioAddress.postalCode,
+      addressCountry: studioAddress.addressCountry,
+    },
+    areaServed: {
+      "@type": "City",
+      name: city.name,
+    },
+    sameAs: socialLinks.map((link) => link.href),
+  };
+  const studioLocation = `${studioAddress.streetAddress}, ${studioAddress.postalCode} ${studioAddress.addressLocality}`;
+  const hoursLabel =
+    locale === "en"
+      ? "Monday – Friday: 09:00–19:00"
+      : locale === "zh"
+        ? "周一至周五：09:00–19:00"
+        : "Lundi – vendredi : 09:00–19:00";
+  const labels =
+    locale === "en"
+      ? {
+          nearby: "Nearby cities",
+          searches: "Searches this page answers",
+          contact: "Contact",
+          journal: "Related notes",
+          call: "Call",
+          write: "WhatsApp",
+          faq: "Questions",
+        }
+      : locale === "zh"
+        ? {
+            nearby: "周边城市",
+            searches: "本页对应的搜索",
+            contact: "联系",
+            journal: "相关文章",
+            call: "电话",
+            write: "WhatsApp",
+            faq: "常见问题",
+          }
+        : {
+            nearby: "Villes proches",
+            searches: "Recherches auxquelles cette page répond",
+            contact: "Contact",
+            journal: "Notes liées",
+            call: "Appeler",
+            write: "WhatsApp",
+            faq: "Questions fréquentes",
+          };
+  const faqs =
+    locale === "en"
+      ? [
+          {
+            q: `Do you have an office in ${city.name}?`,
+            a: `The studio is at ${studioLocation}. We serve ${city.name} from Aubervilliers, without inventing a local street address.`,
+          },
+          {
+            q: `Can you create a website for a business in ${city.name}?`,
+            a: "Yes. We create or redesign showcase sites, then keep contact, hours and the Google listing aligned.",
+          },
+          {
+            q: "How can I reach you?",
+            a: `Call ${businessPhone}, write on WhatsApp, email ${businessEmail}, or use the contact form. Hours: ${hoursLabel}.`,
+          },
+        ]
+      : locale === "zh"
+        ? [
+            {
+              q: `你们在${city.name}有办公室吗？`,
+              a: `工作室位于${studioLocation}。我们从欧贝维利耶服务${city.name}，不虚构当地街道地址。`,
+            },
+            {
+              q: `可以为${city.name}的企业建站吗？`,
+              a: "可以。我们创建或改版展示网站，并保持联系方式、营业时间与Google商家一致。",
+            },
+            {
+              q: "如何联系你们？",
+              a: `电话 ${businessPhone}，WhatsApp，邮箱 ${businessEmail}，或使用联系表单。营业时间：${hoursLabel}。`,
+            },
+          ]
+        : [
+            {
+              q: `Avez-vous un bureau à ${city.name} ?`,
+              a: `Le studio est au ${studioLocation}. Nous intervenons à ${city.name} depuis Aubervilliers, sans inventer une adresse locale.`,
+            },
+            {
+              q: `Pouvez-vous créer un site internet pour une entreprise à ${city.name} ?`,
+              a: "Oui. Nous créons ou reprenons un site vitrine, puis nous alignons le contact, les horaires et la fiche Google.",
+            },
+            {
+              q: "Comment vous joindre ?",
+              a: `Par téléphone au ${businessPhone}, WhatsApp, e-mail ${businessEmail} ou formulaire. Horaires : ${hoursLabel}.`,
+            },
+          ];
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+
+  return (
+    <div className="max-w-full overflow-x-clip bg-[#2A1C15] pb-16 text-[#FAF9F6] sm:pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(cityJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <div className="page-shell py-12 sm:py-16 md:py-20">
+        <Reveal className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710]/70 p-5 sm:rounded-[40px] sm:p-8 md:p-12">
+          <p className="text-xs uppercase tracking-[0.2em] text-[#D7B07A]">
+            {city.postalCode} · {city.department}
+          </p>
+          <h1 className="mt-6 max-w-5xl break-words font-serif text-4xl leading-[1.05] sm:text-5xl md:text-7xl">
+            {copy.title.split(" | ")[0]}
+          </h1>
+          <p className="mt-6 max-w-3xl text-base leading-8 text-[#FAF9F6]/74 sm:text-lg">
+            {copy.intro}
+          </p>
+          <p className="mt-6 max-w-4xl text-base leading-8 text-[#FAF9F6]/68 md:text-lg">
+            {copy.localFocus}
+          </p>
+        </Reveal>
+
+        <div className="mt-8 grid gap-5 lg:grid-cols-2">
+          <Reveal className="rounded-[28px] border border-[#FAF9F6]/10 bg-[#20140f] p-5 sm:p-8">
+            <h2 className="font-serif text-2xl">{labels.searches}</h2>
+            <ul className="mt-6 space-y-3 text-sm leading-7 text-[#FAF9F6]/74 md:text-base">
+              {copy.searches.map((item) => (
+                <li key={item}>- {item}</li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={80} className="rounded-[28px] border border-[#FAF9F6]/10 bg-[#20140f] p-5 sm:p-8">
+            <h2 className="font-serif text-2xl">{labels.contact}</h2>
+            <p className="mt-4 text-sm leading-7 text-[#FAF9F6]/74">{studioLocation}</p>
+            <a href={businessPhoneHref} className="mt-3 flex min-h-11 items-center font-serif text-xl">
+              {businessPhone}
+            </a>
+            <a href={`mailto:${businessEmail}`} className="flex min-h-11 items-center break-all">
+              {businessEmail}
+            </a>
+            <p className="mt-4 text-sm leading-6 text-[#FAF9F6]/65">{hoursLabel}</p>
+            {instagramUrl ? (
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 inline-flex min-h-11 items-center text-sm text-[#FAF9F6]/74"
+              >
+                Instagram @genesisconnect_studio
+              </a>
+            ) : null}
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href={businessPhoneHref}
+                className="inline-flex min-h-11 items-center rounded-full border border-[#FAF9F6]/20 px-5 text-xs uppercase tracking-[0.18em]"
+              >
+                {labels.call}
+              </a>
+              <a
+                href={whatsappUrl}
+                className="inline-flex min-h-11 items-center rounded-full border border-[#FAF9F6]/20 px-5 text-xs uppercase tracking-[0.18em]"
+              >
+                {labels.write}
+              </a>
+              <Link
+                href="/contact"
+                className="inline-flex min-h-11 items-center rounded-full border border-[#FAF9F6]/20 px-5 text-xs uppercase tracking-[0.18em]"
+              >
+                Contact
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+
+        <Reveal className="mt-8 rounded-[28px] border border-[#FAF9F6]/10 bg-[#20140f] p-5 sm:p-8">
+          <h2 className="font-serif text-2xl">{labels.faq}</h2>
+          <div className="mt-6 space-y-5">
+            {faqs.map((item) => (
+              <div key={item.q}>
+                <h3 className="font-serif text-xl">{item.q}</h3>
+                <p className="mt-2 text-sm leading-7 text-[#FAF9F6]/72 md:text-base">{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        <Reveal className="mt-8 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710] p-5 sm:p-8">
+          <h2 className="font-serif text-2xl">{labels.nearby}</h2>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {city.nearby.map((nearbySlug) => {
+              const nearby = cityPages.find((item) => item.slug === nearbySlug);
+              if (!nearby) return null;
+              return (
+                <Link
+                  key={nearby.slug}
+                  href={`/villes/${nearby.slug}`}
+                  className="inline-flex min-h-11 items-center rounded-full border border-[#FAF9F6]/15 px-4 text-sm"
+                >
+                  {nearby.name}
+                </Link>
+              );
+            })}
+            <Link
+              href="/villes"
+              className="inline-flex min-h-11 items-center rounded-full border border-[#FAF9F6]/15 px-4 text-sm"
+            >
+              {locale === "en" ? "All cities" : locale === "zh" ? "全部城市" : "Toutes les villes"}
+            </Link>
+          </div>
+        </Reveal>
+
+        {relatedPosts.length > 0 ? (
+          <Reveal className="mt-8 rounded-[28px] border border-[#FAF9F6]/10 bg-[#20140f] p-5 sm:p-8">
+            <h2 className="font-serif text-2xl">{labels.journal}</h2>
+            <ul className="mt-6 space-y-4">
+              {relatedPosts.map((post) => {
+                const postCopy = getJournalCopy(post, locale);
+                return (
+                  <li key={post.slug}>
+                    <Link href={`/journal/${post.slug}`} className="font-serif text-xl hover:text-[#D7B07A]">
+                      {postCopy.title}
+                    </Link>
+                    <p className="mt-2 text-sm leading-7 text-[#FAF9F6]/68">{postCopy.description}</p>
+                  </li>
+                );
+              })}
+            </ul>
+          </Reveal>
+        ) : null}
+      </div>
+    </div>
+  );
+}

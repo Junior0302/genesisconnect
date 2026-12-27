@@ -23,6 +23,8 @@ import {
 } from "@/lib/seo";
 import { socialProfileUrls } from "@/lib/socialLinks";
 import { serviceSlugs } from "@/lib/servicesSiteContent";
+import { getCityPage } from "@/lib/cityPages";
+import { getJournalCopy, getJournalPost } from "@/lib/journalPosts";
 
 type FaqItem = {
   question: string;
@@ -49,6 +51,8 @@ const pageLabels: Record<SeoLocale, Record<string, string>> = {
     "/legal": "Mentions légales",
     "/privacy": "Confidentialité",
     "/cookies": "Cookies",
+    "/villes": "Villes",
+    "/journal": "Journal",
   },
   en: {
     "/": "Home",
@@ -69,6 +73,8 @@ const pageLabels: Record<SeoLocale, Record<string, string>> = {
     "/legal": "Legal",
     "/privacy": "Privacy",
     "/cookies": "Cookies",
+    "/villes": "Cities",
+    "/journal": "Journal",
   },
   zh: {
     "/": "首页",
@@ -89,6 +95,8 @@ const pageLabels: Record<SeoLocale, Record<string, string>> = {
     "/legal": "法律信息",
     "/privacy": "隐私",
     "/cookies": "Cookies",
+    "/villes": "城市",
+    "/journal": "日志",
   },
 };
 
@@ -352,8 +360,18 @@ function buildBreadcrumbs(locale: SeoLocale, pathname: string) {
           { name: pageLabels[locale]["/"], item: absoluteUrl(`/${locale}`) },
           ...segments.map((segment, index) => {
             const fullPath = `/${segments.slice(0, index + 1).join("/")}`;
+            const citySlug = fullPath.startsWith("/villes/")
+              ? fullPath.slice("/villes/".length)
+              : "";
+            const journalSlug = fullPath.startsWith("/journal/")
+              ? fullPath.slice("/journal/".length)
+              : "";
+            const city = citySlug ? getCityPage(citySlug) : undefined;
+            const post = journalSlug ? getJournalPost(journalSlug) : undefined;
             return {
               name:
+                city?.name ??
+                (post ? getJournalCopy(post, locale).title : undefined) ??
                 pageLabels[locale][fullPath] ??
                 segment.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
               item: absoluteUrl(`/${locale}${fullPath}`),

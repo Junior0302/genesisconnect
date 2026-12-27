@@ -172,6 +172,12 @@ export default async function ServicesHomePage({
               >
                 {site.nav.about}
               </Link>
+              <Link
+                href="/villes"
+                className="inline-flex max-w-full items-center rounded-full border border-[#FAF9F6]/10 px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#FAF9F6]/65 transition-colors hover:border-[#FAF9F6]/28 hover:text-[#FAF9F6] sm:px-7 sm:tracking-[0.24em]"
+              >
+                {locale === "en" ? "Cities" : locale === "zh" ? "城市" : "Villes"}
+              </Link>
             </div>
           </Reveal>
         </section>

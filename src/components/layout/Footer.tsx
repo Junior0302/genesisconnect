@@ -65,6 +65,12 @@ export default function Footer() {
             <TransitionLink href="/services" className="inline-flex min-h-11 items-center transition-colors hover:text-[#FAF9F6]">
               {t("services")}
             </TransitionLink>
+            <TransitionLink href="/villes" className="inline-flex min-h-11 items-center transition-colors hover:text-[#FAF9F6]">
+              {t("cities")}
+            </TransitionLink>
+            <TransitionLink href="/journal" className="inline-flex min-h-11 items-center transition-colors hover:text-[#FAF9F6]">
+              {t("journal")}
+            </TransitionLink>
             <TransitionLink href="/privacy" className="inline-flex min-h-11 items-center transition-colors hover:text-[#FAF9F6]">
               {t("privacy")}
             </TransitionLink>

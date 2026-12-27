@@ -103,15 +103,26 @@ export const alsaceCities: ServedLocation[] = [
 
 export const ileDeFranceCities: ServedLocation[] = [
   { name: "Paris", type: "City", countryCode: "FR" },
+  { name: "Aubervilliers", type: "City", countryCode: "FR" },
   { name: "Boulogne-Billancourt", type: "City", countryCode: "FR" },
   { name: "Nanterre", type: "City", countryCode: "FR" },
   { name: "Versailles", type: "City", countryCode: "FR" },
   { name: "Saint-Denis", type: "City", countryCode: "FR" },
+  { name: "Pantin", type: "City", countryCode: "FR" },
+  { name: "Saint-Ouen-sur-Seine", type: "City", countryCode: "FR" },
+  { name: "La Courneuve", type: "City", countryCode: "FR" },
+  { name: "Bobigny", type: "City", countryCode: "FR" },
+  { name: "Noisy-le-Sec", type: "City", countryCode: "FR" },
   { name: "Créteil", type: "City", countryCode: "FR" },
   { name: "Argenteuil", type: "City", countryCode: "FR" },
   { name: "Montreuil", type: "City", countryCode: "FR" },
   { name: "Vitry-sur-Seine", type: "City", countryCode: "FR" },
   { name: "Asnières-sur-Seine", type: "City", countryCode: "FR" },
+  { name: "Bondy", type: "City", countryCode: "FR" },
+  { name: "Romainville", type: "City", countryCode: "FR" },
+  { name: "Drancy", type: "City", countryCode: "FR" },
+  { name: "Vincennes", type: "City", countryCode: "FR" },
+  { name: "Rosny-sous-Bois", type: "City", countryCode: "FR" },
 ];
 
 export const aiSearchPlatforms = [
