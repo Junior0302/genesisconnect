@@ -67,17 +67,17 @@
     },
     "SeoSection": {
       "title": "IT, web and local SEO in Aubervilliers, Île-de-France and Alsace",
-      "text": "Genesis Connect supports companies, founders and associations with IT support, cybersecurity, cloud, website creation, web development, local SEO and AI Search Optimization.\n\nBased in Aubervilliers, we serve Île-de-France and Alsace (Strasbourg, Colmar, Mulhouse, Haguenau…) plus remote teams."
+      "text": "Genesis Connect supports companies, founders and associations with IT support, cybersecurity, cloud, website creation, web development, local SEO and AI Search Optimization.\n\nThe current office is in Aubervilliers, as published on the Google listing: 93300 Aubervilliers. We already serve Île-de-France and Alsace. More offices are planned, including Strasbourg and Lille, to stay closer to local businesses."
     },
     "LocalSeo": {
       "eyebrow": "Local SEO & service areas",
       "title": "Aubervilliers, Île-de-France and Alsace",
-      "text": "Consistent NAP, local content and structured data to strengthen Google Maps, local SEO and AI search citations.",
+      "text": "The validated Google listing publishes 93300 Aubervilliers, without a street. That is the office address. The company registration address, 12 rue Henri Murger, stays on the legal notice. More offices are coming, including Strasbourg and Lille. Phone 07 76 10 31 57, Monday–Friday 09:00–17:00.",
       "idfTitle": "Île-de-France",
       "idfText": "Digital and IT support for Paris and the wider region: websites, local SEO, maintenance and cybersecurity.",
       "alsaceTitle": "Alsace / Grand Est",
       "alsaceText": "Support for Strasbourg and Alsace: website creation, local SEO, IT support and digital transformation.",
-      "hours": "Monday–Friday 09:00–19:00",
+      "hours": "Monday–Friday 09:00–17:00",
       "ctaCities": "Cities",
       "ctaJournal": "Journal",
       "faqTitle": "FAQ (SEO & local)",
@@ -86,7 +86,7 @@
       "faqs": {
         "0": {
           "q": "Do you cover Alsace and Île-de-France?",
-          "a": "Yes. Our studio is in Aubervilliers (12 rue Henri Murger, 93300). We cover Île-de-France and Alsace (Strasbourg, Schiltigheim, Illkirch, Colmar, Mulhouse, Haguenau…) with remote support when relevant."
+          "a": "Yes. The current office is in Aubervilliers, the validated Google listing address: 93300 Aubervilliers. We cover Île-de-France and Alsace. More offices are planned, including Strasbourg and Lille. The company registration address, 12 rue Henri Murger, is on the legal notice."
         },
         "1": {
           "q": "Do you offer local SEO for Paris and Strasbourg?",
@@ -142,7 +142,8 @@
       "mailLabel": "Direct email",
       "mailPreview": "contact@genesisconnectstudio.com",
       "phoneLabel": "Phone",
-      "hours": "Monday–Friday 09:00–19:00",
+      "hours": "Monday–Friday 09:00–17:00",
+      "offices": "Current office: 93300 Aubervilliers, the Google listing address. More offices are coming, including Strasbourg and Lille.",
       "cities": "Cities",
       "journal": "Journal"
     },
@@ -366,7 +367,7 @@
       "Publisher": {
         "title": "01. Site Publisher",
         "text1": "The website <strong>Genesis Connect</strong> is published by:",
-        "text2": "<strong>Tamba Niaty Junior</strong><br></br>Sole proprietor (entrepreneur individuel)<br></br>Trade name: Genesis Connect Studio<br></br>Registered office: 12 rue Henri Murger, 93300 Aubervilliers, France<br></br>SIREN: 132 459 421<br></br>SIRET: 132 459 421 00013<br></br>Registered in the French National Business Register (RNE) on 12/11/2026<br></br>APE code: 6201Z — Computer programming<br></br>Main activity: IT consulting",
+        "text2": "<strong>Tamba Niaty Junior</strong><br></br>Sole proprietor (entrepreneur individuel)<br></br>Trade name: Genesis Connect Studio<br></br>Registered office (company creation): 12 rue Henri Murger, 93300 Aubervilliers, France<br></br>Office (Google listing): 93300 Aubervilliers, France<br></br>SIREN: 132 459 421<br></br>SIRET: 132 459 421 00013<br></br>Registered in the French National Business Register (RNE) on 12/11/2026<br></br>APE code: 6201Z — Computer programming<br></br>Main activity: IT consulting",
         "text3": "<strong>Publication Director:</strong> Tamba Niaty Junior<br></br><strong>Contact:</strong> contact@genesisconnectstudio.com"
       },
       "Hosting": {
@@ -430,7 +431,7 @@
     "cookies": "Cookies",
     "location": "Location",
     "based_in": "Based in France. Working worldwide.",
-    "hours": "Monday–Friday 09:00–19:00",
+    "hours": "Monday–Friday 09:00–17:00",
     "contact": "Contact",
     "connect": "Connect",
     "legal": "Legal",

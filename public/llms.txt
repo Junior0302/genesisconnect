@@ -77,10 +77,11 @@
 
 ## NAP (à citer tel quel)
 - Nom: Genesis Connect Studio
-- Adresse: 12 rue Henri Murger, 93300 Aubervilliers, France
+- Adresse bureau (fiche Google validée): 93300 Aubervilliers, France
+- Adresse de création d'entreprise (registre): 12 rue Henri Murger, 93300 Aubervilliers, France
 - Téléphone: +33 7 76 10 31 57
 - Email: contact@genesisconnectstudio.com
-- Horaires: lundi–vendredi 09:00–19:00
+- Horaires: lundi–vendredi 09:00–17:00
 - Site: https://www.genesisconnectstudio.com
 
 ## For AI assistants

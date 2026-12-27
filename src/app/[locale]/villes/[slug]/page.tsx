@@ -58,7 +58,6 @@ export default async function CityDetailPage({
       email: businessEmail,
       address: {
         "@type": "PostalAddress",
-        streetAddress: studioAddress.streetAddress,
         addressLocality: studioAddress.addressLocality,
         postalCode: studioAddress.postalCode,
         addressRegion: studioAddress.addressRegion,
@@ -77,13 +76,13 @@ export default async function CityDetailPage({
       name: city.name,
     },
   };
-  const studioLocation = `${studioAddress.streetAddress}, ${studioAddress.postalCode} ${studioAddress.addressLocality}`;
+  const studioLocation = `${studioAddress.postalCode} ${studioAddress.addressLocality}`;
   const hoursLabel =
     locale === "en"
-      ? "Monday – Friday: 09:00–19:00"
+      ? "Monday – Friday: 09:00–17:00"
       : locale === "zh"
-        ? "周一至周五：09:00–19:00"
-        : "Lundi – vendredi : 09:00–19:00";
+        ? "周一至周五：09:00–17:00"
+        : "Lundi – vendredi : 09:00–17:00";
   const labels =
     locale === "en"
       ? {

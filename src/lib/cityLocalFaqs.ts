@@ -13,9 +13,9 @@ export const cityLocalFaqs: Record<string, CityLocalFaq> = {
       zh: "你们是否在欧贝维利耶现场服务？Google商家是否使用93300？",
     },
     a: {
-      fr: "Oui. Le studio est au 12 rue Henri Murger, 93300 Aubervilliers. Les briefs et le suivi informatique peuvent se faire au studio ; la fiche Google reprend cette adresse, le 07 76 10 31 57 et les horaires lundi–vendredi 09:00–19:00.",
-      en: "Yes. The studio is at 12 rue Henri Murger, 93300 Aubervilliers. Briefs and IT follow-up can happen at the studio; the Google listing uses this address, 07 76 10 31 57 and Monday–Friday 09:00–19:00.",
-      zh: "可以。工作室位于12 rue Henri Murger, 93300 Aubervilliers。需求沟通与IT跟进可在工作室进行；Google商家使用该地址、07 76 10 31 57，以及周一至周五09:00–19:00。",
+      fr: "Oui. Le studio est au 93300 Aubervilliers. Les briefs et le suivi informatique peuvent se faire au studio ; la fiche Google reprend cette adresse, le 07 76 10 31 57 et les horaires lundi–vendredi 09:00–17:00.",
+      en: "Yes. The studio is at 93300 Aubervilliers. Briefs and IT follow-up can happen at the studio; the Google listing uses this address, 07 76 10 31 57 and Monday–Friday 09:00–17:00.",
+      zh: "可以。工作室位于93300 Aubervilliers。需求沟通与IT跟进可在工作室进行；Google商家使用该地址、07 76 10 31 57，以及周一至周五09:00–17:00。",
     },
   },
   paris: {
@@ -109,9 +109,9 @@ export const cityLocalFaqs: Record<string, CityLocalFaq> = {
       zh: "努瓦西勒塞克市中心的商店能否有一个写明车站、营业时间和简单表单的网站？",
     },
     a: {
-      fr: "Oui. Nous créons ou reprenons un site vitrine avec horaires, itinéraire depuis la gare et un formulaire court. Le contact publié reste 12 rue Henri Murger, 93300 Aubervilliers, 07 76 10 31 57.",
-      en: "Yes. We create or take over a showcase site with hours, directions from the station and a short form. The published contact stays 12 rue Henri Murger, 93300 Aubervilliers, 07 76 10 31 57.",
-      zh: "可以。我们创建或接手展示网站，写明营业时间、从车站出发的路线和简短表单。对外公布的联系方式仍是12 rue Henri Murger, 93300 Aubervilliers，07 76 10 31 57。",
+      fr: "Oui. Nous créons ou reprenons un site vitrine avec horaires, itinéraire depuis la gare et un formulaire court. Le contact publié reste 93300 Aubervilliers, 07 76 10 31 57.",
+      en: "Yes. We create or take over a showcase site with hours, directions from the station and a short form. The published contact stays 93300 Aubervilliers, 07 76 10 31 57.",
+      zh: "可以。我们创建或接手展示网站，写明营业时间、从车站出发的路线和简短表单。对外公布的联系方式仍是93300 Aubervilliers，07 76 10 31 57。",
     },
   },
   strasbourg: {
@@ -157,9 +157,9 @@ export const cityLocalFaqs: Record<string, CityLocalFaq> = {
       zh: "德朗西的小型机构能否在不设当地办公室的情况下更新Google商家信息？",
     },
     a: {
-      fr: "Oui. Nous créons les pages utiles — horaires, zone et contact — et pouvons reprendre un ancien site trop lent. Le téléphone et les horaires restent ceux du studio : 07 76 10 31 57, lundi–vendredi 09:00–19:00.",
-      en: "Yes. We create the useful pages — hours, area and contact — and can take over a slow older site. Phone and hours stay those of the studio: 07 76 10 31 57, Monday–Friday 09:00–19:00.",
-      zh: "可以。我们创建有用页面——营业时间、服务范围与联系方式——也可接手过慢的旧站。电话与营业时间仍是工作室的：07 76 10 31 57，周一至周五09:00–19:00。",
+      fr: "Oui. Nous créons les pages utiles — horaires, zone et contact — et pouvons reprendre un ancien site trop lent. Le téléphone et les horaires restent ceux du studio : 07 76 10 31 57, lundi–vendredi 09:00–17:00.",
+      en: "Yes. We create the useful pages — hours, area and contact — and can take over a slow older site. Phone and hours stay those of the studio: 07 76 10 31 57, Monday–Friday 09:00–17:00.",
+      zh: "可以。我们创建有用页面——营业时间、服务范围与联系方式——也可接手过慢的旧站。电话与营业时间仍是工作室的：07 76 10 31 57，周一至周五09:00–17:00。",
     },
   },
   vincennes: {
@@ -229,9 +229,9 @@ export const cityLocalFaqs: Record<string, CityLocalFaq> = {
       zh: "Rosny 2或RER E站附近的商店，能否在网站上写明营业时间与交通？",
     },
     a: {
-      fr: "Oui. Nous créons le site, affichons les horaires et l’accès, et pouvons suivre un petit parc informatique. Le contact publié reste 12 rue Henri Murger, 93300 Aubervilliers, 07 76 10 31 57.",
-      en: "Yes. We create the site, show hours and access, and can follow a small IT setup. The published contact stays 12 rue Henri Murger, 93300 Aubervilliers, 07 76 10 31 57.",
-      zh: "可以。我们创建网站，写明营业时间与交通，也可跟进小型IT设备。对外公布的联系方式仍是12 rue Henri Murger, 93300 Aubervilliers，07 76 10 31 57。",
+      fr: "Oui. Nous créons le site, affichons les horaires et l’accès, et pouvons suivre un petit parc informatique. Le contact publié reste 93300 Aubervilliers, 07 76 10 31 57.",
+      en: "Yes. We create the site, show hours and access, and can follow a small IT setup. The published contact stays 93300 Aubervilliers, 07 76 10 31 57.",
+      zh: "可以。我们创建网站，写明营业时间与交通，也可跟进小型IT设备。对外公布的联系方式仍是93300 Aubervilliers，07 76 10 31 57。",
     },
   },
   mulhouse: {
