@@ -77,6 +77,9 @@
       "idfText": "为巴黎及周边提供数字与 IT 支持：网站、本地 SEO、维护与网络安全。",
       "alsaceTitle": "阿尔萨斯 / 大东部",
       "alsaceText": "覆盖斯特拉斯堡与阿尔萨斯：网站建设、本地 SEO、IT 支持与数字化转型。",
+      "hours": "周一至周五 09:00–19:00",
+      "ctaCities": "城市",
+      "ctaJournal": "日志",
       "faqTitle": "常见问题（SEO 与本地）",
       "ctaServices": "查看服务",
       "ctaContact": "联系我们",
@@ -138,7 +141,10 @@
       "button": "联系我们",
       "mailLabel": "直接邮箱",
       "mailPreview": "contact@genesisconnectstudio.com",
-      "phoneLabel": "电话"
+      "phoneLabel": "电话",
+      "hours": "周一至周五 09:00–19:00",
+      "cities": "城市",
+      "journal": "日志"
     },
     "Form": {
       "eyebrow": "需求",
@@ -411,16 +417,20 @@
     "help": "帮助",
     "projects": "项目",
     "about": "关于",
-    "services": "服务"
+    "services": "服务",
+    "cities": "城市"
   },
   "Footer": {
     "pages": "页面",
     "about": "关于",
     "services": "服务",
+    "cities": "城市",
+    "journal": "日志",
     "privacy": "隐私",
     "cookies": "Cookies",
     "location": "位置",
     "based_in": "总部位于法国。服务全球。",
+    "hours": "周一至周五 09:00–19:00",
     "contact": "联系",
     "connect": "连接",
     "legal": "法律信息",

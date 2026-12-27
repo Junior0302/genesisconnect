@@ -32,11 +32,38 @@ const serviceAliasToSlug = {
 
 const contactAliases = ["google-ads-paris"] as const;
 
+const cityAliasToSlug = {
+  "creation-site-internet-aubervilliers": "aubervilliers",
+  "agence-web-aubervilliers": "aubervilliers",
+  "creation-site-internet-saint-denis": "saint-denis",
+  "creation-site-internet-pantin": "pantin",
+  "creation-site-internet-montreuil": "montreuil",
+  "creation-site-internet-saint-ouen": "saint-ouen",
+  "creation-site-internet-bobigny": "bobigny",
+  "creation-site-internet-strasbourg": "strasbourg",
+  "agence-web-strasbourg": "strasbourg",
+  "agence-web-paris": "paris",
+  "creation-site-internet-bondy": "bondy",
+  "creation-site-internet-drancy": "drancy",
+  "creation-site-internet-vincennes": "vincennes",
+  "creation-site-internet-boulogne-billancourt": "boulogne-billancourt",
+  "creation-site-internet-creteil": "creteil",
+  "creation-site-internet-nanterre": "nanterre",
+  "creation-site-internet-colmar": "colmar",
+  "creation-site-internet-mulhouse": "mulhouse",
+  "creation-site-internet-romainville": "romainville",
+  "creation-site-internet-rosny-sous-bois": "rosny-sous-bois",
+  "creation-site-internet-la-courneuve": "la-courneuve",
+  "creation-site-internet-noisy-le-sec": "noisy-le-sec",
+  "agence-web-la-courneuve": "la-courneuve",
+  "agence-web-noisy-le-sec": "noisy-le-sec",
+} as const;
+
 const retiredPages: Array<{ source: string; destination: string }> = [
   { source: "/a-propos", destination: "/services/a-propos" },
   { source: "/faq", destination: "/services/faq" },
   { source: "/formation", destination: "/help" },
-  { source: "/blog", destination: "" },
+  { source: "/blog", destination: "/journal" },
   { source: "/abonnement", destination: "/contact" },
   { source: "/terrain", destination: "" },
   { source: "/other", destination: "" },
@@ -105,6 +132,14 @@ const nextConfig: NextConfig = {
       ]
     );
 
+    const cityRedirects = Object.entries(cityAliasToSlug).flatMap(([alias, slug]) =>
+      withLocales(
+        `/${alias}`,
+        (locale) => `/${locale}/villes/${slug}`,
+        `/fr/villes/${slug}`
+      )
+    );
+
     const contactRedirects = contactAliases.flatMap((alias) => [
       ...withLocales(
         `/services/${alias}`,
@@ -166,6 +201,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       ...contactRedirects,
+      ...cityRedirects,
       ...retiredRedirects,
     ];
   },

@@ -77,6 +77,9 @@
       "idfText": "Digital and IT support for Paris and the wider region: websites, local SEO, maintenance and cybersecurity.",
       "alsaceTitle": "Alsace / Grand Est",
       "alsaceText": "Support for Strasbourg and Alsace: website creation, local SEO, IT support and digital transformation.",
+      "hours": "Monday–Friday 09:00–19:00",
+      "ctaCities": "Cities",
+      "ctaJournal": "Journal",
       "faqTitle": "FAQ (SEO & local)",
       "ctaServices": "View services",
       "ctaContact": "Contact us",
@@ -138,7 +141,10 @@
       "button": "Contact us",
       "mailLabel": "Direct email",
       "mailPreview": "contact@genesisconnectstudio.com",
-      "phoneLabel": "Phone"
+      "phoneLabel": "Phone",
+      "hours": "Monday–Friday 09:00–19:00",
+      "cities": "Cities",
+      "journal": "Journal"
     },
     "Form": {
       "eyebrow": "Brief",
@@ -411,16 +417,20 @@
     "help": "Help",
     "projects": "Projects",
     "about": "About",
-    "services": "Services"
+    "services": "Services",
+    "cities": "Cities"
   },
   "Footer": {
     "pages": "Pages",
     "about": "About",
     "services": "Services",
+    "cities": "Cities",
+    "journal": "Journal",
     "privacy": "Privacy",
     "cookies": "Cookies",
     "location": "Location",
     "based_in": "Based in France. Working worldwide.",
+    "hours": "Monday–Friday 09:00–19:00",
     "contact": "Contact",
     "connect": "Connect",
     "legal": "Legal",

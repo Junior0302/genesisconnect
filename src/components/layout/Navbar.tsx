@@ -28,6 +28,7 @@ export default function Navbar() {
     () => [
       { name: t("home"), href: "/" },
       { name: t("services"), href: "/services" },
+      { name: t("cities"), href: "/villes" },
       { name: t("work"), href: "/work" },
       { name: t("help"), href: "/help" },
       { name: t("contact"), href: "/contact" },

@@ -20,3 +20,7 @@ export const socialLinks = [
 ] as const;
 
 export const socialProfileUrls = socialLinks.map((link) => link.href);
+
+export const socialSameAsUrls = socialLinks
+  .filter((link) => link.label !== "WhatsApp")
+  .map((link) => link.href);

@@ -1,6 +1,8 @@
 "use client";
 
-import { businessEmail, businessPhone, businessPhoneHref } from "@/lib/seo";
+import { businessEmail, businessPhone, businessPhoneHref, studioAddress } from "@/lib/seo";
+import { whatsappUrl } from "@/lib/socialLinks";
+import { Link } from "@/i18n/routing";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { useSoundContext } from "@/context/SoundContext";
@@ -77,6 +79,27 @@ export default function ContactPage() {
               >
                 {businessPhone}
               </a>
+              <a
+                href={whatsappUrl}
+                className="font-serif text-lg text-[#FAF9F6]/85 transition-colors hover:text-[#D4AF37] md:text-xl"
+                onMouseEnter={() => playSound("focus_grain")}
+              >
+                WhatsApp
+              </a>
+            </div>
+            <p className="mt-6 max-w-md text-sm font-light leading-relaxed text-[#FAF9F6]/70 md:text-base">
+              {studioAddress.streetAddress}, {studioAddress.postalCode} {studioAddress.addressLocality}
+            </p>
+            <p className="mt-2 max-w-md text-sm font-light leading-relaxed text-[#FAF9F6]/70 md:text-base">
+              {t("Hero.hours")}
+            </p>
+            <div className="mt-5 flex flex-wrap gap-4 text-xs uppercase tracking-[0.16em] text-[#FAF9F6]/70">
+              <Link href="/villes" className="inline-flex min-h-11 items-center hover:text-[#FAF9F6]">
+                {t("Hero.cities")}
+              </Link>
+              <Link href="/journal" className="inline-flex min-h-11 items-center hover:text-[#FAF9F6]">
+                {t("Hero.journal")}
+              </Link>
             </div>
           </div>
         </div>

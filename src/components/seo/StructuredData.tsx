@@ -21,8 +21,10 @@ import {
   studioAddress,
   type SeoLocale,
 } from "@/lib/seo";
-import { socialProfileUrls } from "@/lib/socialLinks";
+import { socialSameAsUrls } from "@/lib/socialLinks";
 import { serviceSlugs } from "@/lib/servicesSiteContent";
+import { getCityCopy, getCityPage } from "@/lib/cityPages";
+import { getJournalCopy, getJournalPost } from "@/lib/journalPosts";
 
 type FaqItem = {
   question: string;
@@ -45,10 +47,12 @@ const pageLabels: Record<SeoLocale, Record<string, string>> = {
     "/services/domaines/experiences-3d": "Expériences 3D",
     "/work": "Projets",
     "/contact": "Contact",
-    "/help": "Help",
+    "/help": "Aide",
     "/legal": "Mentions légales",
     "/privacy": "Confidentialité",
     "/cookies": "Cookies",
+    "/villes": "Villes",
+    "/journal": "Journal",
   },
   en: {
     "/": "Home",
@@ -69,6 +73,8 @@ const pageLabels: Record<SeoLocale, Record<string, string>> = {
     "/legal": "Legal",
     "/privacy": "Privacy",
     "/cookies": "Cookies",
+    "/villes": "Cities",
+    "/journal": "Journal",
   },
   zh: {
     "/": "首页",
@@ -89,6 +95,8 @@ const pageLabels: Record<SeoLocale, Record<string, string>> = {
     "/legal": "法律信息",
     "/privacy": "隐私",
     "/cookies": "Cookies",
+    "/villes": "城市",
+    "/journal": "日志",
   },
 };
 
@@ -352,8 +360,18 @@ function buildBreadcrumbs(locale: SeoLocale, pathname: string) {
           { name: pageLabels[locale]["/"], item: absoluteUrl(`/${locale}`) },
           ...segments.map((segment, index) => {
             const fullPath = `/${segments.slice(0, index + 1).join("/")}`;
+            const citySlug = fullPath.startsWith("/villes/")
+              ? fullPath.slice("/villes/".length)
+              : "";
+            const journalSlug = fullPath.startsWith("/journal/")
+              ? fullPath.slice("/journal/".length)
+              : "";
+            const city = citySlug ? getCityPage(citySlug) : undefined;
+            const post = journalSlug ? getJournalPost(journalSlug) : undefined;
             return {
               name:
+                city?.name ??
+                (post ? getJournalCopy(post, locale).title : undefined) ??
                 pageLabels[locale][fullPath] ??
                 segment.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
               item: absoluteUrl(`/${locale}${fullPath}`),
@@ -402,7 +420,15 @@ export default function StructuredData() {
     "@type": "WebPage",
     "@id": `${absoluteUrl(`/${locale}${pathname === "/" ? "" : pathname}`)}#webpage`,
     url: absoluteUrl(`/${locale}${pathname === "/" ? "" : pathname}`),
-    name: pageLabels[locale][pathname] ?? siteName,
+    name: (() => {
+      const citySlug = pathname.startsWith("/villes/") ? pathname.slice("/villes/".length) : "";
+      const journalSlug = pathname.startsWith("/journal/") ? pathname.slice("/journal/".length) : "";
+      const city = citySlug ? getCityPage(citySlug) : undefined;
+      const post = journalSlug ? getJournalPost(journalSlug) : undefined;
+      if (city) return getCityCopy(city, locale).title;
+      if (post) return getJournalCopy(post, locale).title;
+      return pageLabels[locale][pathname] ?? siteName;
+    })(),
     isPartOf: { "@id": `${siteUrl}#website` },
     about: { "@id": `${siteUrl}#organization` },
     inLanguage: locale === "en" ? "en-US" : locale === "zh" ? "zh-CN" : "fr-FR",
@@ -428,7 +454,7 @@ export default function StructuredData() {
       url: absoluteUrl("/images/favicon/10.png"),
     },
     image: absoluteUrl("/opengraph-image"),
-    sameAs: socialProfileUrls,
+    sameAs: socialSameAsUrls,
     address: {
       "@type": "PostalAddress",
       streetAddress: studioAddress.streetAddress,
@@ -476,6 +502,7 @@ export default function StructuredData() {
     "@type": ["LocalBusiness", "ProfessionalService"],
     "@id": `${siteUrl}#local-business`,
     name: businessNap.name,
+    parentOrganization: { "@id": `${siteUrl}#organization` },
     image: [
       absoluteUrl("/images/favicon/10.png"),
       absoluteUrl("/opengraph-image"),
@@ -484,7 +511,7 @@ export default function StructuredData() {
     email: businessNap.email,
     telephone: businessNap.phone,
     priceRange: businessNap.priceRange,
-    sameAs: socialProfileUrls,
+    sameAs: socialSameAsUrls,
     address: {
       "@type": "PostalAddress",
       streetAddress: businessNap.streetAddress,
