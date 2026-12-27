@@ -84,11 +84,11 @@ gtag('config', '${GA_ID}', { page_path: window.location.pathname });`}
           aria-modal="false"
           aria-labelledby="analytics-consent-title"
           aria-describedby="analytics-consent-desc"
-          className="fixed inset-x-0 bottom-0 z-[60] pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
+          className="fixed inset-x-0 bottom-0 z-[80] pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
           style={{ backgroundColor: "#2A1C15", color: "#FAF9F6" }}
         >
-          <div className="page-shell flex flex-wrap items-center justify-between gap-4">
-          <p id="analytics-consent-desc" className="m-0 max-w-3xl text-sm leading-relaxed">
+          <div className="page-shell flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
+          <p id="analytics-consent-desc" className="m-0 max-w-3xl pr-14 text-sm leading-relaxed sm:pr-0">
             <strong id="analytics-consent-title" className="font-medium">
               {text.title}
             </strong>{" "}
@@ -100,18 +100,18 @@ gtag('config', '${GA_ID}', { page_path: window.location.pathname });`}
               {locale === "en" ? "Privacy" : locale === "zh" ? "隐私" : "Confidentialité"}
             </a>
           </p>
-          <div className="flex shrink-0 flex-wrap gap-3">
+          <div className="flex w-full shrink-0 gap-3 pl-14 sm:w-auto sm:pl-0">
             <button
               type="button"
               onClick={() => persist("denied")}
-              className="min-h-11 shrink-0 cursor-pointer whitespace-nowrap border border-[#FAF9F6] bg-transparent px-4 py-2 text-sm text-[#FAF9F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF9F6]"
+              className="min-h-11 min-w-[5.5rem] flex-1 cursor-pointer whitespace-nowrap border border-[#FAF9F6] bg-transparent px-4 py-2 text-sm text-[#FAF9F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF9F6] sm:flex-none"
             >
               {text.refuse}
             </button>
             <button
               type="button"
               onClick={() => persist("granted")}
-              className="min-h-11 shrink-0 cursor-pointer whitespace-nowrap border border-[#FAF9F6] bg-[#FAF9F6] px-4 py-2 text-sm text-[#2A1C15] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF9F6]"
+              className="min-h-11 min-w-[5.5rem] flex-1 cursor-pointer whitespace-nowrap border border-[#FAF9F6] bg-[#FAF9F6] px-4 py-2 text-sm text-[#2A1C15] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF9F6] sm:flex-none"
             >
               {text.accept}
             </button>

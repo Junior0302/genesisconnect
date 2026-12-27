@@ -67,12 +67,24 @@ export default function Model(props: ThreeElements["group"]) {
   useFrame(() => {
     const mesh = meshRef.current;
     if (!mesh) return;
+    const isMobile = window.innerWidth < 768;
+    const chest = mesh.getObjectByName("mixamorigSpine1");
     const waist = mesh.getObjectByName("mixamorigSpine");
-    if (waist) {
+    if (isMobile && chest && waist) {
+      chest.getWorldPosition(clipWorld);
+      waist.getWorldPosition(clipLocal);
+      // Phones lift the bust, so a waist clip would show the lower back and hips.
+      // Stop under the chest and keep the head in frame.
+      clipWorld.lerp(clipLocal, 0.18);
+    } else if (waist) {
       // Show the full torso down to the waist, and hide the hips.
       waist.getWorldPosition(clipWorld);
     } else {
-      clipLocal.set(0, MODEL_CONFIG.clipLocalY, 0);
+      clipLocal.set(
+        0,
+        isMobile ? MODEL_CONFIG.clipLocalYMobile : MODEL_CONFIG.clipLocalY,
+        0
+      );
       mesh.localToWorld(clipWorld.copy(clipLocal));
     }
     clipPlane.normal.set(0, 1, 0);

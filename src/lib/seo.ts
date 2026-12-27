@@ -35,13 +35,15 @@ export const studioAddress = {
   longitude: 2.3668,
 };
 
-/** NAP unique (doit rester identique partout : site, schema, GBP) */
+/** Adresse publique de la fiche Google validée : rue masquée, code postal et ville visibles. */
+export const publicStudioLocation = `${studioAddress.postalCode} ${studioAddress.addressLocality}, France`;
+
+/** NAP public aligné sur la fiche Google validée (adresse de rue non publiée). */
 export const businessNap = {
   name: siteName,
   email: businessEmail,
   phone: businessPhone,
   phoneHref: businessPhoneHref,
-  streetAddress: studioAddress.streetAddress,
   addressLocality: studioAddress.addressLocality,
   postalCode: studioAddress.postalCode,
   addressRegion: studioAddress.addressRegion,
@@ -51,9 +53,19 @@ export const businessNap = {
   priceRange: "€€",
   openingHours: [
     {
-      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "09:00",
-      closes: "19:00",
+      days: ["Monday", "Tuesday", "Wednesday", "Thursday"],
+      opens: "08:00",
+      closes: "18:00",
+    },
+    {
+      days: ["Friday"],
+      opens: "08:00",
+      closes: "17:00",
+    },
+    {
+      days: ["Saturday"],
+      opens: "08:00",
+      closes: "15:00",
     },
   ],
 } as const;
@@ -368,13 +380,13 @@ export const pageSeo: Record<
       title:
         "Genesis Connect Aubervilliers | Informatique, site internet, SEO local",
       description:
-        "Studio à Aubervilliers et interventions en Île-de-France et en Alsace : dépannage informatique, maintenance, cybersécurité, création de site internet, SEO local Strasbourg et Paris, GEO SEO et AI Search Optimization.",
+        "Studio à Aubervilliers (93300) et interventions à Paris, en Île-de-France et en Alsace : dépannage informatique, maintenance, cybersécurité, création de site internet, SEO local Strasbourg et Paris, GEO SEO et AI Search Optimization.",
     },
     en: {
       title:
         "Genesis Connect Aubervilliers | IT, websites, local SEO",
       description:
-        "Aubervilliers studio covering Île-de-France and Alsace: IT support, cybersecurity, website creation, local SEO for Paris & Strasbourg, GEO SEO and AI Search Optimization.",
+        "Aubervilliers studio (93300 Aubervilliers, France) covering Paris, Île-de-France and Alsace: IT support, cybersecurity, website creation, local SEO for Paris & Strasbourg, GEO SEO and AI Search Optimization.",
     },
     zh: {
       title:

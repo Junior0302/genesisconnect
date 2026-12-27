@@ -118,7 +118,7 @@ const faqByPage: Record<SeoLocale, Partial<Record<string, FaqItem[]>>> = {
       {
         question: "Êtes-vous présents en Alsace et en Île-de-France ?",
         answer:
-          "Oui. Le studio est à Aubervilliers (12 rue Henri Murger). Nous couvrons l'Île-de-France et l'Alsace : Strasbourg, Schiltigheim, Illkirch-Graffenstaden, Lingolsheim, Haguenau, Obernai, Colmar, Mulhouse, ainsi que le suivi à distance.",
+          "Oui. Le studio est à Aubervilliers (93300 Aubervilliers, France). Nous couvrons Paris, l'Île-de-France et l'Alsace : Strasbourg, Schiltigheim, Illkirch-Graffenstaden, Lingolsheim, Haguenau, Obernai, Colmar, Mulhouse, ainsi que le suivi à distance.",
       },
       {
         question: "Dans quelles zones Genesis Connect intervient-il ?",
@@ -431,7 +431,6 @@ export default function StructuredData() {
     sameAs: socialProfileUrls,
     address: {
       "@type": "PostalAddress",
-      streetAddress: studioAddress.streetAddress,
       addressLocality: studioAddress.addressLocality,
       postalCode: studioAddress.postalCode,
       addressRegion: studioAddress.addressRegion,
@@ -487,7 +486,6 @@ export default function StructuredData() {
     sameAs: socialProfileUrls,
     address: {
       "@type": "PostalAddress",
-      streetAddress: businessNap.streetAddress,
       addressLocality: businessNap.addressLocality,
       postalCode: businessNap.postalCode,
       addressRegion: businessNap.addressRegion,

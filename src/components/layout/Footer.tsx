@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { businessEmail, businessPhone, businessPhoneHref, studioAddress } from "@/lib/seo";
+import { businessEmail, businessPhone, businessPhoneHref, publicStudioLocation } from "@/lib/seo";
 import { socialLinks } from "@/lib/socialLinks";
 import TransitionLink from "../ui/TransitionLink";
 import SoundToggle from "../ui/SoundToggle";
@@ -27,9 +27,7 @@ export default function Footer() {
             {t("location")}
           </h4>
           <p className="font-serif text-base leading-snug sm:text-lg md:text-xl">
-            {studioAddress.streetAddress},
-            <br />
-            {studioAddress.postalCode} {studioAddress.addressLocality}
+            {publicStudioLocation}
           </p>
           <p className="text-xs font-light text-[#FAF9F6]/65 sm:text-sm">
             {t("based_in")}
