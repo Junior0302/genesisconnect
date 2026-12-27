@@ -70,9 +70,9 @@ export function getModelBaseX(width: number, height: number = width) {
  */
 export function getModelBaseY(width: number, height: number = width) {
   if (width < 768) {
-    if (height < 700) return 1.08;
-    if (height < 800) return 1.28;
-    return 1.52;
+    if (height < 700) return 0.18;
+    if (height < 800) return 0.28;
+    return 0.38;
   }
   // Tablet uses the desktop mesh pose; lift it so the head is not sunk.
   if (width < 1024) {

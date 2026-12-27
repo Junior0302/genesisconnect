@@ -40,7 +40,7 @@ export const publicStudioLocation = `${studioAddress.postalCode} ${studioAddress
 
 /** NAP public aligné sur la fiche Google validée (adresse de rue non publiée). */
 export const businessNap = {
-  name: siteName,
+  name: companyTradeName,
   email: businessEmail,
   phone: businessPhone,
   phoneHref: businessPhoneHref,
@@ -69,6 +69,30 @@ export const businessNap = {
     },
   ],
 } as const;
+
+/** Horaires publics alignés sur la fiche Google validée. */
+export const publicOpeningHours = [
+  {
+    fr: "Lundi – jeudi : 08:00–18:00",
+    en: "Monday – Thursday: 08:00–18:00",
+    zh: "周一至周四：08:00–18:00",
+  },
+  {
+    fr: "Vendredi : 08:00–17:00",
+    en: "Friday: 08:00–17:00",
+    zh: "周五：08:00–17:00",
+  },
+  {
+    fr: "Samedi : 08:00–15:00",
+    en: "Saturday: 08:00–15:00",
+    zh: "周六：08:00–15:00",
+  },
+  {
+    fr: "Dimanche : fermé",
+    en: "Sunday: closed",
+    zh: "周日：休息",
+  },
+] as const;
 
 /** Zones prioritaires SEO local */
 export const priorityRegions = [

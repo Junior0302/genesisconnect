@@ -1,14 +1,16 @@
 "use client";
 
-import { businessEmail, businessPhone, businessPhoneHref } from "@/lib/seo";
+import { businessEmail, businessPhone, businessPhoneHref, companyTradeName, publicOpeningHours, publicStudioLocation } from "@/lib/seo";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { useSoundContext } from "@/context/SoundContext";
-import { useTranslations } from "next-intl";
 import ContactForm from "@/components/contact/ContactForm";
 
 export default function ContactPage() {
   const t = useTranslations("ContactPage");
+  const locale = useLocale();
+  const hoursLocale = locale === "en" || locale === "zh" ? locale : "fr";
   const containerRef = useRef<HTMLDivElement>(null);
   const { playSound } = useSoundContext();
 
@@ -78,6 +80,13 @@ export default function ContactPage() {
                 {businessPhone}
               </a>
             </div>
+            <address className="mt-6 not-italic text-sm font-light leading-relaxed text-[#FAF9F6]/75 md:text-base">
+              <p className="font-serif text-base text-[#FAF9F6] md:text-lg">{companyTradeName}</p>
+              <p>{publicStudioLocation}</p>
+              {publicOpeningHours.map((slot) => (
+                <p key={slot.fr}>{slot[hoursLocale]}</p>
+              ))}
+            </address>
           </div>
         </div>
       </section>

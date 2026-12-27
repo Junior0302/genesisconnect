@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Reveal from "@/components/ui/Reveal";
 import TransitionLink from "@/components/ui/TransitionLink";
 import {
@@ -8,12 +8,16 @@ import {
   businessEmail,
   businessPhone,
   businessPhoneHref,
+  companyTradeName,
   ileDeFranceCities,
+  publicOpeningHours,
   publicStudioLocation,
 } from "@/lib/seo";
 
 export default function LocalSeoSection() {
   const t = useTranslations("HomePage.LocalSeo");
+  const locale = useLocale();
+  const hoursLocale = locale === "en" || locale === "zh" ? locale : "fr";
 
   const idf = ileDeFranceCities.map((c) => c.name).join(", ");
   const alsace = alsaceCities.map((c) => c.name).join(", ");
@@ -69,10 +73,15 @@ export default function LocalSeoSection() {
         </div>
 
         <address className="mb-10 not-italic border border-[#FAF9F6]/10 bg-[#2A1C15]/40 px-6 py-5 text-center text-sm text-[#FAF9F6]/80 md:text-base">
-          <p className="font-serif text-lg text-[#FAF9F6]">Genesis Connect</p>
+          <p className="font-serif text-lg text-[#FAF9F6]">{companyTradeName}</p>
           <p className="mt-2">
             {publicStudioLocation}
           </p>
+          <div className="mt-3 text-xs leading-5 text-[#FAF9F6]/70 md:text-sm">
+            {publicOpeningHours.map((slot) => (
+              <p key={slot.fr}>{slot[hoursLocale]}</p>
+            ))}
+          </div>
           <p className="mt-1 flex flex-col items-center gap-1 sm:flex-row sm:justify-center sm:gap-2">
             <a
               href={businessPhoneHref}

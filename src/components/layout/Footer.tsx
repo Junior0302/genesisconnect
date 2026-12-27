@@ -1,6 +1,6 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
-import { businessEmail, businessPhone, businessPhoneHref, publicStudioLocation } from "@/lib/seo";
+import { businessEmail, businessPhone, businessPhoneHref, companyTradeName, publicOpeningHours, publicStudioLocation } from "@/lib/seo";
 import { socialLinks } from "@/lib/socialLinks";
 import TransitionLink from "../ui/TransitionLink";
 import SoundToggle from "../ui/SoundToggle";
@@ -8,6 +8,8 @@ import Logo from "../ui/Logo";
 
 export default function Footer() {
   const t = useTranslations("Footer");
+  const locale = useLocale();
+  const hoursLocale = locale === "en" || locale === "zh" ? locale : "fr";
 
   return (
     <footer className="relative z-10 w-full max-w-full overflow-x-clip border-t border-[#FAF9F6]/10 bg-[#2A1C15] py-10 pb-[max(2.5rem,calc(env(safe-area-inset-bottom,0px)+1.5rem))] text-[#FAF9F6] md:py-14 md:pb-[max(3.5rem,calc(env(safe-area-inset-bottom,0px)+1.5rem))]">
@@ -27,11 +29,20 @@ export default function Footer() {
             {t("location")}
           </h4>
           <p className="font-serif text-base leading-snug sm:text-lg md:text-xl">
+            {companyTradeName}
+          </p>
+          <p className="font-serif text-base leading-snug sm:text-lg md:text-xl">
             {publicStudioLocation}
           </p>
           <p className="text-xs font-light text-[#FAF9F6]/65 sm:text-sm">
             {t("based_in")}
           </p>
+          <div className="mt-1 text-xs font-light leading-5 text-[#FAF9F6]/65 sm:text-sm">
+            <p>{t("hours")}</p>
+            {publicOpeningHours.map((slot) => (
+              <p key={slot.fr}>{slot[hoursLocale]}</p>
+            ))}
+          </div>
         </div>
 
         <div className="flex flex-col gap-2 sm:gap-3">
