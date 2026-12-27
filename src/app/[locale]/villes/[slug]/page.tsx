@@ -7,12 +7,14 @@ import { journalPosts, getJournalCopy } from "@/lib/journalPosts";
 import { buildPageMetadata } from "@/lib/pageMetadata";
 import {
   businessEmail,
+  businessNap,
   businessPhone,
   businessPhoneHref,
+  companyTradeName,
   siteUrl,
   studioAddress,
 } from "@/lib/seo";
-import { socialLinks, whatsappUrl } from "@/lib/socialLinks";
+import { socialLinks, socialSameAsUrls, whatsappUrl } from "@/lib/socialLinks";
 
 export function generateStaticParams() {
   return citySlugs.map((slug) => ({ slug }));
@@ -41,25 +43,38 @@ export default async function CityDetailPage({
   const copy = getCityCopy(city, locale);
   const relatedPosts = journalPosts.filter((post) => post.citySlugs.includes(city.slug));
   const instagramUrl = socialLinks.find((link) => link.label === "Instagram")?.href;
+  const pageUrl = `${siteUrl.replace(/\/+$/, "")}/${locale}/villes/${city.slug}`;
   const cityJsonLd = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: "Genesis Connect Studio",
-    url: `${siteUrl.replace(/\/+$/, "")}/${locale}/villes/${city.slug}`,
-    telephone: businessPhone,
-    email: businessEmail,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: studioAddress.streetAddress,
-      addressLocality: studioAddress.addressLocality,
-      postalCode: studioAddress.postalCode,
-      addressCountry: studioAddress.addressCountry,
+    "@type": "Service",
+    "@id": `${pageUrl}#service`,
+    name: copy.title.split(" | ")[0],
+    url: pageUrl,
+    provider: {
+      "@type": "ProfessionalService",
+      "@id": `${siteUrl.replace(/\/+$/, "")}#local-business`,
+      name: companyTradeName,
+      telephone: businessPhone,
+      email: businessEmail,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: studioAddress.streetAddress,
+        addressLocality: studioAddress.addressLocality,
+        postalCode: studioAddress.postalCode,
+        addressCountry: studioAddress.addressCountry,
+      },
+      openingHoursSpecification: businessNap.openingHours.map((slot) => ({
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: slot.days,
+        opens: slot.opens,
+        closes: slot.closes,
+      })),
+      sameAs: socialSameAsUrls,
     },
     areaServed: {
       "@type": "City",
       name: city.name,
     },
-    sameAs: socialLinks.map((link) => link.href),
   };
   const studioLocation = `${studioAddress.streetAddress}, ${studioAddress.postalCode} ${studioAddress.addressLocality}`;
   const hoursLabel =
@@ -78,6 +93,10 @@ export default async function CityDetailPage({
           call: "Call",
           write: "WhatsApp",
           faq: "Questions",
+          services: "What we do here",
+          servicesText:
+            "Website creation or redesign, local SEO, and IT follow-up. The studio stays in Aubervilliers.",
+          servicesCta: "See services",
         }
       : locale === "zh"
         ? {
@@ -88,6 +107,9 @@ export default async function CityDetailPage({
             call: "电话",
             write: "WhatsApp",
             faq: "常见问题",
+            services: "我们在这里做什么",
+            servicesText: "网站建设或改版、本地SEO与IT跟进。工作室仍在欧贝维利耶。",
+            servicesCta: "查看服务",
           }
         : {
             nearby: "Villes proches",
@@ -97,6 +119,10 @@ export default async function CityDetailPage({
             call: "Appeler",
             write: "WhatsApp",
             faq: "Questions fréquentes",
+            services: "Ce que nous faisons ici",
+            servicesText:
+              "Création ou refonte de site, SEO local et suivi informatique. Le studio reste à Aubervilliers.",
+            servicesCta: "Voir les services",
           };
   const faqs =
     locale === "en"
@@ -167,9 +193,26 @@ export default async function CityDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <div className="page-shell py-12 sm:py-16 md:py-20">
+        <nav aria-label={locale === "en" ? "Breadcrumb" : locale === "zh" ? "面包屑" : "Fil d’Ariane"} className="mb-6 text-xs uppercase tracking-[0.16em] text-[#FAF9F6]/55">
+          <ol className="flex flex-wrap items-center gap-2">
+            <li>
+              <Link href="/" className="hover:text-[#FAF9F6]">
+                {locale === "en" ? "Home" : locale === "zh" ? "首页" : "Accueil"}
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <Link href="/villes" className="hover:text-[#FAF9F6]">
+                {locale === "en" ? "Cities" : locale === "zh" ? "城市" : "Villes"}
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li className="text-[#FAF9F6]/80">{city.name}</li>
+          </ol>
+        </nav>
         <Reveal className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710]/70 p-5 sm:rounded-[40px] sm:p-8 md:p-12">
           <p className="text-xs uppercase tracking-[0.2em] text-[#D7B07A]">
-            {city.postalCode} · {city.department}
+            {city.slug === "paris" ? city.department : `${city.postalCode} · ${city.department}`}
           </p>
           <h1 className="mt-6 max-w-5xl break-words font-serif text-4xl leading-[1.05] sm:text-5xl md:text-7xl">
             {copy.title.split(" | ")[0]}
@@ -184,12 +227,14 @@ export default async function CityDetailPage({
 
         <div className="mt-8 grid gap-5 lg:grid-cols-2">
           <Reveal className="rounded-[28px] border border-[#FAF9F6]/10 bg-[#20140f] p-5 sm:p-8">
-            <h2 className="font-serif text-2xl">{labels.searches}</h2>
-            <ul className="mt-6 space-y-3 text-sm leading-7 text-[#FAF9F6]/74 md:text-base">
-              {copy.searches.map((item) => (
-                <li key={item}>- {item}</li>
-              ))}
-            </ul>
+            <h2 className="font-serif text-2xl">{labels.services}</h2>
+            <p className="mt-6 text-sm leading-7 text-[#FAF9F6]/74 md:text-base">{labels.servicesText}</p>
+            <Link
+              href="/services"
+              className="mt-6 inline-flex min-h-11 items-center text-xs uppercase tracking-[0.18em] text-[#FAF9F6]/80"
+            >
+              {labels.servicesCta}
+            </Link>
           </Reveal>
           <Reveal delay={80} className="rounded-[28px] border border-[#FAF9F6]/10 bg-[#20140f] p-5 sm:p-8">
             <h2 className="font-serif text-2xl">{labels.contact}</h2>

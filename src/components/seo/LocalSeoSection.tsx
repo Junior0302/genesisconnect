@@ -92,9 +92,15 @@ export default function LocalSeoSection() {
         <address className="mb-10 not-italic border border-[#FAF9F6]/10 bg-[#2A1C15]/40 px-6 py-5 text-center text-sm text-[#FAF9F6]/80 md:text-base">
           <p className="font-serif text-lg text-[#FAF9F6]">Genesis Connect</p>
           <p className="mt-2">
-            {studioAddress.streetAddress}, {studioAddress.postalCode}{" "}
-            {studioAddress.addressLocality}
+            <TransitionLink
+              href="/villes/aubervilliers"
+              className="underline decoration-[#FAF9F6]/25 underline-offset-4 transition-colors hover:text-[#FAF9F6]"
+            >
+              {studioAddress.streetAddress}, {studioAddress.postalCode}{" "}
+              {studioAddress.addressLocality}
+            </TransitionLink>
           </p>
+          <p className="mt-2 text-[#FAF9F6]/70">{t("hours")}</p>
           <p className="mt-1 flex flex-col items-center gap-1 sm:flex-row sm:justify-center sm:gap-2">
             <a
               href={businessPhoneHref}
@@ -151,7 +157,13 @@ export default function LocalSeoSection() {
             href="/villes"
             className="border border-[#FAF9F6]/25 px-5 py-2.5 text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6] transition-colors hover:bg-[#FAF9F6] hover:text-[#2A1C15]"
           >
-            Villes
+            {t("ctaCities")}
+          </TransitionLink>
+          <TransitionLink
+            href="/journal"
+            className="border border-[#FAF9F6]/25 px-5 py-2.5 text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6] transition-colors hover:bg-[#FAF9F6] hover:text-[#2A1C15]"
+          >
+            {t("ctaJournal")}
           </TransitionLink>
         </div>
       </Reveal>

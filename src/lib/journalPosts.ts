@@ -130,17 +130,17 @@ export const journalPosts: JournalPost[] = [
       fr: [
         "Sur les recherches locales, Google montre souvent trois fiches avant les sites. Si le nom, le téléphone ou les horaires diffèrent entre le site, PagesJaunes et la fiche Google, la confiance baisse.",
         "Genesis Connect Studio publie le même contact partout : 12 rue Henri Murger, 93300 Aubervilliers, 07 76 10 31 57, contact@genesisconnectstudio.com, lundi–vendredi 09:00–19:00. Les pages ville servent à relier chaque commune à cette fiche, sans créer une fausse adresse.",
-        "Le SEO local avance en semaines, pas en heures. Les communes du 93, avec moins de concurrence nommée, peuvent entrer plus vite dans le top 3 que « agence web Paris ».",
+        "Le SEO local avance en semaines, pas en heures. Les communes du 93, avec moins de concurrence nommée, se travaillent souvent plus clairement que « agence web Paris ».",
       ],
       en: [
         "On local searches, Google often shows three listings before websites. If name, phone or hours differ across the site, directories and Google, trust drops.",
         "Genesis Connect Studio publishes the same contact everywhere: 12 rue Henri Murger, 93300 Aubervilliers, 07 76 10 31 57, Monday–Friday 09:00–19:00. City pages connect each town to that listing, without inventing an address.",
-        "Local SEO moves in weeks, not hours. Towns in the 93 can enter the top 3 faster than “agence web Paris”.",
+        "Local SEO moves in weeks, not hours. Towns in the 93 are often clearer to work on than “agence web Paris”.",
       ],
       zh: [
         "本地搜索中，Google常先显示三家商家。如果网站、黄页与Google上的名称、电话或营业时间不一致，信任会下降。",
         "Genesis Connect Studio在各处公布同一联系方式：93300 Aubervilliers，07 76 10 31 57。城市页把各市镇连到这一商家，不虚构地址。",
-        "本地SEO以周计，不以小时计。93省城市比“agence web Paris”更容易更快进入前三。",
+        "本地SEO以周计，不以小时计。93省城市通常比“agence web Paris”更容易讲清楚。",
       ],
     },
   },
@@ -269,6 +269,198 @@ export const journalPosts: JournalPost[] = [
         "万塞讷与克雷泰伊的搜索比巴黎更具体。独立页面比过宽的巴黎页更清楚。",
         "工作室仍在欧贝维利耶12 rue Henri Murger。虚构94省地址会破坏NAP一致性。",
         "联系方式仍是07 76 10 31 57、WhatsApp、Instagram与表单。",
+      ],
+    },
+  },
+  {
+    slug: "creation-site-internet-saint-denis-plaine",
+    date: "2026-12-27",
+    citySlugs: ["saint-denis", "aubervilliers", "paris"],
+    title: {
+      fr: "Créer un site internet à Saint-Denis et à la Plaine",
+      en: "Building a website in Saint-Denis and La Plaine",
+      zh: "在圣但尼与平原区创建网站",
+    },
+    description: {
+      fr: "Ce qu’un commerce du centre ou une PME de la Plaine doit trouver sur un site, depuis le studio d’Aubervilliers.",
+      en: "What a town-centre shop or a La Plaine SME needs on a website, from the Aubervilliers studio.",
+      zh: "市中心商户或平原区中小企业需要在网站上看到什么，工作室位于欧贝维利耶。",
+    },
+    body: {
+      fr: [
+        "Saint-Denis réunit un centre commerçant autour de la basilique et un quartier d’affaires à la Plaine. Un commerce du centre a besoin d’un site qui montre l’adresse, les horaires, l’itinéraire depuis Pleyel ou la ligne 13, et un téléphone visible. Une PME de la Plaine a plutôt besoin de présenter son offre, ses références et un formulaire clair.",
+        "Genesis Connect Studio travaille depuis le 12 rue Henri Murger, 93300 Aubervilliers, à quelques minutes de Saint-Denis. Un brief peut se faire au studio ou sur place. Nous créons ou reprenons des sites pour commerces, cabinets et PME, puis nous alignons la fiche Google, les pages locales et le contact.",
+        "La page Saint-Denis se relie à Aubervilliers et à Paris, pour montrer la zone réelle d’intervention. Premier échange : 07 76 10 31 57 ou contact@genesisconnectstudio.com, lundi–vendredi 09:00–19:00.",
+      ],
+      en: [
+        "Saint-Denis combines a trading centre around the basilica and a business district at La Plaine. A town-centre shop needs a site that shows the address, hours, how to arrive from Pleyel or line 13, and a visible phone number. A La Plaine SME more often needs to present its offer, references and a clear form.",
+        "Genesis Connect Studio works from 12 rue Henri Murger, 93300 Aubervilliers, a few minutes from Saint-Denis. A brief can happen at the studio or on site. We create or take over sites for shops, practices and SMEs, then keep the Google listing, local pages and contact aligned.",
+        "The Saint-Denis page links to Aubervilliers and Paris, so the real service area is clear. First contact: 07 76 10 31 57 or contact@genesisconnectstudio.com, Monday–Friday 09:00–19:00.",
+      ],
+      zh: [
+        "圣但尼既有大教堂周边的商业中心，也有平原商务区。市中心商户需要网站写清地址、营业时间、从Pleyel或13号线如何到达，以及可见电话。平原区中小企业更需要展示业务、案例与清晰表单。",
+        "Genesis Connect Studio位于93300 Aubervilliers的12 rue Henri Murger，距圣但尼几分钟。需求沟通可在工作室或现场进行。我们为商户、事务所与中小企业创建或接手网站，并保持Google商家、本地页面与联系方式一致。",
+        "圣但尼页连接到欧贝维利耶与巴黎，说明真实服务范围。首次联系：07 76 10 31 57 或 contact@genesisconnectstudio.com，周一至周五 09:00–19:00。",
+      ],
+    },
+  },
+  {
+    slug: "site-internet-boulogne-billancourt",
+    date: "2026-12-27",
+    citySlugs: ["boulogne-billancourt", "paris", "aubervilliers"],
+    title: {
+      fr: "Site internet à Boulogne-Billancourt : travail à distance depuis Aubervilliers",
+      en: "A website in Boulogne-Billancourt: remote work from Aubervilliers",
+      zh: "布洛涅-比扬古网站：从欧贝维利耶远程完成",
+    },
+    description: {
+      fr: "Création, refonte et SEO pour Boulogne-Billancourt, avec le contact unique du studio d’Aubervilliers.",
+      en: "Creation, redesign and SEO for Boulogne-Billancourt, with the single Aubervilliers studio contact.",
+      zh: "为布洛涅-比扬古提供建站、改版与SEO，联系方式仍是欧贝维利耶工作室。",
+    },
+    body: {
+      fr: [
+        "Boulogne-Billancourt concentre sièges, commerces et professions libérales. La concurrence web y est plus forte qu’en Seine-Saint-Denis, donc la page doit être précise : type de site, délai, budget réaliste et contact joignable.",
+        "Le studio reste au 12 rue Henri Murger, 93300 Aubervilliers. Pour une entreprise de Boulogne, le travail se fait à distance : brief, maquette, mise en ligne, SEO local et suivi. Un rendez-vous en visio suffit souvent. Un déplacement en Île-de-France reste possible selon le projet.",
+        "Quand un site existe, il faut garder les URLs qui reçoivent encore des visites, et reconstruire ce qui bloque le contact. Téléphone, e-mail et adresse restent ceux du studio : 07 76 10 31 57, contact@genesisconnectstudio.com.",
+      ],
+      en: [
+        "Boulogne-Billancourt concentrates headquarters, shops and practices. Web competition is stronger than in Seine-Saint-Denis, so the page must be precise: site type, timeline, realistic budget and a reachable contact.",
+        "The studio stays at 12 rue Henri Murger, 93300 Aubervilliers. For a Boulogne business, the work is remote: brief, design, launch, local SEO and follow-up. A video call is often enough.",
+        "When a site exists, keep the URLs that still get visits, and rebuild what blocks contact. Phone, email and address stay those of the studio: 07 76 10 31 57, contact@genesisconnectstudio.com.",
+      ],
+      zh: [
+        "布洛涅-比扬古有总部、商店与专业机构。网站竞争强于塞纳-圣但尼，页面必须具体：网站类型、周期、合理预算与可联系方式。",
+        "工作室仍在93300 Aubervilliers的12 rue Henri Murger。对布洛涅企业，工作远程完成：需求、设计、上线、本地SEO与跟进。视频会议通常足够。",
+        "若已有网站，应保留仍有访问的网址，并重建阻碍联系的部分。电话、邮箱与地址仍是工作室的：07 76 10 31 57，contact@genesisconnectstudio.com。",
+      ],
+    },
+  },
+  {
+    slug: "maintenance-informatique-aubervilliers-93300",
+    date: "2026-12-27",
+    citySlugs: ["aubervilliers", "saint-denis"],
+    title: {
+      fr: "Maintenance informatique à Aubervilliers (93300) pour les PME",
+      en: "IT maintenance in Aubervilliers (93300) for SMEs",
+      zh: "欧贝维利耶（93300）中小企业IT维护",
+    },
+    description: {
+      fr: "Postes, sauvegardes, messagerie et suivi sur site depuis le studio du 12 rue Henri Murger.",
+      en: "Computers, backups, email and on-site follow-up from the studio at 12 rue Henri Murger.",
+      zh: "电脑、备份、邮箱与现场跟进，工作室位于12 rue Henri Murger。",
+    },
+    body: {
+      fr: [
+        "À Aubervilliers, la maintenance informatique utile pour une PME couvre les postes, les mises à jour, les sauvegardes, la messagerie Microsoft 365 ou Google Workspace, et un délai de rappel. Le dépannage d’un ordinateur personnel relève d’un autre métier.",
+        "Le studio est au 12 rue Henri Murger, 93300. Beaucoup d’entreprises locales travaillent autour des Quatre-Chemins, du commerce de gros et du Campus Condorcet. Un suivi de proximité permet d’intervenir sur site quand le problème se règle mal à distance.",
+        "Le premier échange sert à lister le parc, les accès, les sauvegardes existantes et les urgences. Contact : 07 76 10 31 57, contact@genesisconnectstudio.com, lundi–vendredi 09:00–19:00.",
+      ],
+      en: [
+        "In Aubervilliers, useful IT maintenance for an SME covers computers, updates, backups, Microsoft 365 or Google Workspace email, and a callback delay. Repairing a personal computer is a different trade.",
+        "The studio is at 12 rue Henri Murger, 93300. Many local firms work around Quatre-Chemins, wholesale trade and Campus Condorcet. Nearby follow-up makes an on-site visit possible when a problem is hard to fix remotely.",
+        "The first conversation lists the computers, access, existing backups and urgent issues. Contact: 07 76 10 31 57, contact@genesisconnectstudio.com, Monday–Friday 09:00–19:00.",
+      ],
+      zh: [
+        "在欧贝维利耶，对中小企业有用的IT维护包括电脑、更新、备份、Microsoft 365或Google Workspace邮箱，以及回电时限。修理个人电脑属于另一类服务。",
+        "工作室位于93300的12 rue Henri Murger。许多本地企业围绕Quatre-Chemins、批发贸易与Campus Condorcet运转。就近跟进可在远程难以处理时上门。",
+        "首次沟通用于列出设备、权限、现有备份与紧急事项。联系：07 76 10 31 57，contact@genesisconnectstudio.com，周一至周五 09:00–19:00。",
+      ],
+    },
+  },
+  {
+    slug: "site-internet-colmar-mulhouse-distance",
+    date: "2026-12-27",
+    citySlugs: ["colmar", "mulhouse", "aubervilliers"],
+    title: {
+      fr: "Site internet à Colmar et Mulhouse : livraison à distance",
+      en: "Websites in Colmar and Mulhouse: remote delivery",
+      zh: "科尔马与米卢斯网站：远程交付",
+    },
+    description: {
+      fr: "Création de site et SEO local pour le Haut-Rhin, depuis Aubervilliers, avec un seul contact studio.",
+      en: "Website creation and local SEO for Haut-Rhin, from Aubervilliers, with one studio contact.",
+      zh: "为上莱茵省提供建站与本地SEO，工作室在欧贝维利耶，联系方式统一。",
+    },
+    body: {
+      fr: [
+        "Colmar et Mulhouse ont une demande réelle en création de site, distincte de Strasbourg. Des entreprises du Haut-Rhin ont besoin d’un site clair, d’une fiche Google tenue à jour, et parfois d’une version bilingue français-allemand.",
+        "Le studio reste au 12 rue Henri Murger, 93300 Aubervilliers. Brief, maquette, mise en ligne et SEO se font à distance. Les pages Colmar et Mulhouse indiquent ce mode de travail, avec le même contact que le reste du site.",
+        "Les besoins fréquents : un site vitrine pour un commerce ou un cabinet, la reprise d’un ancien site, et la cohérence entre le site, la fiche Google et les pages locales. Contact : 07 76 10 31 57, contact@genesisconnectstudio.com.",
+      ],
+      en: [
+        "Colmar and Mulhouse have real website demand, distinct from Strasbourg. Haut-Rhin businesses need a clear site, an up-to-date Google listing, and sometimes a French-German bilingual version.",
+        "The studio stays at 12 rue Henri Murger, 93300 Aubervilliers. Brief, design, launch and SEO are remote. The Colmar and Mulhouse pages state this way of working, with the same contact as the rest of the site.",
+        "Frequent needs: a showcase site for a shop or practice, taking over an old site, and consistency between the site, the Google listing and the local pages. Contact: 07 76 10 31 57, contact@genesisconnectstudio.com.",
+      ],
+      zh: [
+        "科尔马与米卢斯有真实建站需求，与斯特拉斯堡不同。上莱茵省企业需要清晰网站、及时更新的Google商家，有时还需要法德双语版本。",
+        "工作室仍在93300 Aubervilliers的12 rue Henri Murger。需求、设计、上线与SEO远程完成。科尔马与米卢斯页写明这一工作方式，联系方式与网站其他页面相同。",
+        "常见需求：商户或事务所展示网站、接手旧站，以及网站、Google商家与本地页面保持一致。联系：07 76 10 31 57，contact@genesisconnectstudio.com。",
+      ],
+    },
+  },
+  {
+    slug: "site-internet-saint-ouen-bondy-noisy",
+    date: "2026-12-27",
+    citySlugs: ["saint-ouen", "bondy", "noisy-le-sec"],
+    title: {
+      fr: "Site internet à Saint-Ouen, Bondy et Noisy-le-Sec",
+      en: "Websites in Saint-Ouen, Bondy and Noisy-le-Sec",
+      zh: "圣旺、邦迪与努瓦西勒塞克网站",
+    },
+    description: {
+      fr: "Trois communes du 93, trois besoins locaux, un seul studio à Aubervilliers.",
+      en: "Three Seine-Saint-Denis towns, three local needs, one Aubervilliers studio.",
+      zh: "93省三座城市、三种本地需求，工作室统一在欧贝维利耶。",
+    },
+    body: {
+      fr: [
+        "Saint-Ouen mêle le marché aux puces, de nouveaux bureaux et des commerces de proximité. Un site y doit montrer les horaires, l’offre et le contact tout de suite, pour le client de passage comme pour une recherche « près de chez moi ».",
+        "Bondy s’organise autour du canal de l’Ourcq et des gares. Noisy-le-Sec a des commerces de centre, des ateliers et une gare vers Paris, Bobigny et Rosny. Dans les deux cas, le téléphone visible et le suivi après la mise en ligne comptent autant que la maquette.",
+        "Le studio reste au 12 rue Henri Murger, 93300 Aubervilliers. Les pages Saint-Ouen, Bondy et Noisy-le-Sec le disent clairement. Contact : 07 76 10 31 57, WhatsApp ou formulaire, lundi–vendredi 09:00–19:00.",
+      ],
+      en: [
+        "Saint-Ouen mixes the flea market, new offices and local shops. A site there must show hours, offer and contact immediately, for walk-in clients and “near me” searches.",
+        "Bondy is organised around the Ourcq canal and the stations. Noisy-le-Sec has town-centre shops, workshops and a station toward Paris, Bobigny and Rosny. In both cases, a visible phone and follow-up after launch matter as much as the design.",
+        "The studio stays at 12 rue Henri Murger, 93300 Aubervilliers. The Saint-Ouen, Bondy and Noisy-le-Sec pages say so. Contact: 07 76 10 31 57, WhatsApp or form, Monday–Friday 09:00–19:00.",
+      ],
+      zh: [
+        "圣旺结合跳蚤市场、新办公区与社区商业。网站需立刻写清营业时间、服务与联系方式，服务到店客户与“附近”搜索。",
+        "邦迪围绕乌尔克运河与车站运转。努瓦西勒塞克有市中心商店、作坊，以及通往巴黎、博比尼与罗尼的车站。可见电话与上线后跟进同样重要。",
+        "工作室仍在93300 Aubervilliers的12 rue Henri Murger。圣旺、邦迪与努瓦西勒塞克页写明这一点。联系：07 76 10 31 57、WhatsApp或表单，周一至周五 09:00–19:00。",
+      ],
+    },
+  },
+  {
+    slug: "site-internet-drancy-romainville-rosny-nanterre",
+    date: "2026-12-27",
+    citySlugs: ["drancy", "romainville", "rosny-sous-bois", "nanterre"],
+    title: {
+      fr: "Site internet à Drancy, Romainville, Rosny-sous-Bois et Nanterre",
+      en: "Websites in Drancy, Romainville, Rosny-sous-Bois and Nanterre",
+      zh: "德朗西、罗曼维尔、罗尼苏布瓦与楠泰尔网站",
+    },
+    description: {
+      fr: "Pages locales distinctes, contact unique à Aubervilliers, sans adresse inventée dans le 93 ou le 92.",
+      en: "Distinct local pages, one Aubervilliers contact, no invented address in the 93 or 92.",
+      zh: "独立本地页面，联系方式统一在欧贝维利耶，不在93或92省虚构地址。",
+    },
+    body: {
+      fr: [
+        "Drancy a surtout besoin d’un site vitrine, d’une fiche Google à jour et d’un rappel rapide. Romainville compte des ateliers et des commerces entre Pantin, Noisy-le-Sec et Les Lilas : photos, prestations et formulaire court y sont souvent plus utiles qu’un long discours.",
+        "Rosny-sous-Bois s’organise autour de Rosny 2 et de la gare RER E Rosny-Bois-Perrier. Nanterre mélange habitat, université et proximité de La Défense : les recherches nomment souvent le métier plus la ville, ou un prestataire capable de reprendre un site déjà en ligne.",
+        "Le studio reste au 12 rue Henri Murger, 93300 Aubervilliers. Inventer une adresse à Drancy, Romainville, Rosny ou Nanterre casserait le NAP. Contact : 07 76 10 31 57, contact@genesisconnectstudio.com.",
+      ],
+      en: [
+        "Drancy mainly needs a showcase site, an up-to-date Google listing and a quick callback. Romainville has workshops and shops between Pantin, Noisy-le-Sec and Les Lilas: photos, services and a short form are often more useful than a long pitch.",
+        "Rosny-sous-Bois is organised around Rosny 2 and Rosny-Bois-Perrier RER E. Nanterre mixes housing, the university and proximity to La Défense: searches often name a trade plus the city, or a provider who can take over an existing site.",
+        "The studio stays at 12 rue Henri Murger, 93300 Aubervilliers. Inventing an address in Drancy, Romainville, Rosny or Nanterre would break the NAP. Contact: 07 76 10 31 57, contact@genesisconnectstudio.com.",
+      ],
+      zh: [
+        "德朗西主要需要展示网站、及时更新的Google商家与快速回电。罗曼维尔在庞坦、努瓦西勒塞克与Lilas之间有作坊与商店：照片、服务与简短表单通常更有用。",
+        "罗尼苏布瓦围绕Rosny 2与RER E Rosny-Bois-Perrier站运转。楠泰尔靠近拉德芳斯：搜索通常是行业加城市，或接手已上线网站的服务商。",
+        "工作室仍在93300 Aubervilliers的12 rue Henri Murger。在德朗西、罗曼维尔、罗尼或楠泰尔虚构地址会破坏NAP。联系：07 76 10 31 57，contact@genesisconnectstudio.com。",
       ],
     },
   },

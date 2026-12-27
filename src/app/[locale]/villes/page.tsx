@@ -24,10 +24,10 @@ const hubCopy = {
   zh: {
     title: "服务城市 | Genesis Connect Studio",
     description:
-      "Genesis Connect Studio本地页面：欧贝维利耶、巴黎、93省、斯特拉斯堡、科尔马与米卢斯。",
+      "Genesis Connect Studio本地页面：欧贝维利耶、巴黎、93省、万塞讷、布洛涅、楠泰尔、克雷泰伊、斯特拉斯堡、科尔马与米卢斯。",
     eyebrow: "区域",
     heading: "我们服务的城市",
-    lead: "每个页面说明从欧贝维利耶工作室出发的真实服务范围。93省城市通常比巴黎更容易进入前列。",
+    lead: "每个页面说明从欧贝维利耶工作室出发的真实服务范围。93省城市通常比巴黎更容易讲清楚。",
   },
 } as const;
 
@@ -74,7 +74,7 @@ export default async function CitiesHubPage({
                 className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#20140f] p-5 sm:p-7"
               >
                 <p className="text-xs uppercase tracking-[0.18em] text-[#D7B07A]">
-                  {city.postalCode} · {city.department}
+                  {city.slug === "paris" ? city.department : `${city.postalCode} · ${city.department}`}
                 </p>
                 <h2 className="mt-4 break-words font-serif text-2xl sm:text-3xl">
                   {city.name}

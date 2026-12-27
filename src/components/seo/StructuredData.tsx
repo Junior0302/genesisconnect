@@ -21,7 +21,7 @@ import {
   studioAddress,
   type SeoLocale,
 } from "@/lib/seo";
-import { socialProfileUrls } from "@/lib/socialLinks";
+import { socialSameAsUrls } from "@/lib/socialLinks";
 import { serviceSlugs } from "@/lib/servicesSiteContent";
 import { getCityPage } from "@/lib/cityPages";
 import { getJournalCopy, getJournalPost } from "@/lib/journalPosts";
@@ -446,7 +446,7 @@ export default function StructuredData() {
       url: absoluteUrl("/images/favicon/10.png"),
     },
     image: absoluteUrl("/opengraph-image"),
-    sameAs: socialProfileUrls,
+    sameAs: socialSameAsUrls,
     address: {
       "@type": "PostalAddress",
       streetAddress: studioAddress.streetAddress,
@@ -502,7 +502,7 @@ export default function StructuredData() {
     email: businessNap.email,
     telephone: businessNap.phone,
     priceRange: businessNap.priceRange,
-    sameAs: socialProfileUrls,
+    sameAs: socialSameAsUrls,
     address: {
       "@type": "PostalAddress",
       streetAddress: businessNap.streetAddress,

@@ -38,7 +38,7 @@ export const cityPages: CityPage[] = [
       zh: "Genesis Connect Studio位于欧贝维利耶。我们在此对接需求、维护网站，并为本地企业提供IT支持。",
     },
     localFocus: {
-      fr: "À Aubervilliers, beaucoup d’entreprises travaillent autour des Quatre-Chemins, du commerce de gros et du Campus Condorcet. Un site utile ici doit montrer le contact rapide, les horaires, la zone d’intervention et une fiche Google alignée sur le 93300. Nous construisons des pages qui répondent à « création site internet Aubervilliers », « agence web Aubervilliers » et « maintenance informatique Aubervilliers », sans copier une page Paris.",
+      fr: "À Aubervilliers, beaucoup d’entreprises travaillent autour des Quatre-Chemins, du commerce de gros et du Campus Condorcet. Un site utile ici doit montrer le contact rapide, les horaires, la zone d’intervention et une fiche Google alignée sur le 93300. Nous créons ou reprenons ces sites, et nous suivons aussi le parc informatique local, sans copier une page Paris.",
       en: "In Aubervilliers, many firms work around Quatre-Chemins, wholesale trade and Campus Condorcet. A useful site here shows fast contact, hours, service area and a Google listing aligned with 93300. We build pages for local queries without copying a Paris page.",
       zh: "在欧贝维利耶，许多企业围绕Quatre-Chemins、批发贸易与Campus Condorcet运转。实用网站需要清晰联系方式、营业时间、服务范围，以及与93300一致的Google商家信息。",
     },
@@ -60,7 +60,7 @@ export const cityPages: CityPage[] = [
   {
     slug: "paris",
     name: "Paris",
-    postalCode: "75000",
+    postalCode: "Paris",
     department: "Paris",
     region: "idf",
     nearby: ["aubervilliers", "saint-denis", "pantin", "montreuil"],
@@ -140,8 +140,8 @@ export const cityPages: CityPage[] = [
     region: "idf",
     nearby: ["aubervilliers", "paris", "montreuil", "bobigny"],
     title: {
-      fr: "Agence web à Pantin | Site internet, SEO et informatique",
-      en: "Web studio in Pantin | Websites, SEO and IT",
+      fr: "Site internet et SEO pour les entreprises de Pantin | Genesis Connect Studio",
+      en: "Websites and SEO for Pantin businesses | Genesis Connect Studio",
       zh: "庞坦网站、SEO与IT | Genesis Connect Studio",
     },
     description: {
@@ -251,9 +251,9 @@ export const cityPages: CityPage[] = [
     region: "idf",
     nearby: ["aubervilliers", "saint-denis", "bobigny"],
     title: {
-      fr: "Informatique et site internet à La Courneuve | Genesis Connect",
-      en: "IT support and websites in La Courneuve | Genesis Connect",
-      zh: "拉库尔讷沃IT与网站 | Genesis Connect",
+      fr: "Informatique et site internet à La Courneuve | Genesis Connect Studio",
+      en: "IT support and websites in La Courneuve | Genesis Connect Studio",
+      zh: "拉库尔讷沃IT与网站 | Genesis Connect Studio",
     },
     description: {
       fr: "Maintenance informatique, création de site et SEO local pour les entreprises de La Courneuve, à côté du studio d’Aubervilliers.",
@@ -325,9 +325,9 @@ export const cityPages: CityPage[] = [
     region: "idf",
     nearby: ["bobigny", "montreuil", "pantin"],
     title: {
-      fr: "Création de site et informatique à Noisy-le-Sec | Genesis Connect",
-      en: "Websites and IT in Noisy-le-Sec | Genesis Connect",
-      zh: "努瓦西勒塞克网站与IT | Genesis Connect",
+      fr: "Site internet et informatique pour Noisy-le-Sec | Genesis Connect Studio",
+      en: "Websites and IT for Noisy-le-Sec | Genesis Connect Studio",
+      zh: "努瓦西勒塞克网站与IT | Genesis Connect Studio",
     },
     description: {
       fr: "Sites internet, SEO local et maintenance informatique pour les entreprises de Noisy-le-Sec et des communes voisines.",
@@ -335,14 +335,14 @@ export const cityPages: CityPage[] = [
       zh: "为努瓦西勒塞克及周边企业提供网站、本地SEO与IT维护。",
     },
     intro: {
-      fr: "Noisy-le-Sec est une commune de proximité, avec des commerces, des artisans et des petites entreprises qui cherchent un prestataire joignable.",
-      en: "Noisy-le-Sec is a local town with shops, craftsmen and small firms looking for a reachable provider.",
-      zh: "努瓦西勒塞克有商店、手工业者与小企业，他们需要能联系上的服务商。",
+      fr: "À Noisy-le-Sec, les commerces du centre, les ateliers et les petites entreprises ont surtout besoin d’un site clair, d’un téléphone visible et d’un suivi après la mise en ligne. La gare et les axes vers Paris, Bobigny et Rosny structurent les déplacements.",
+      en: "In Noisy-le-Sec, town-centre shops, workshops and small firms mainly need a clear site, a visible phone number and follow-up after launch. The station and routes toward Paris, Bobigny and Rosny shape local travel.",
+      zh: "在努瓦西勒塞克，市中心商店、作坊与小企业主要需要清晰网站、可见电话与上线后跟进。车站以及通往巴黎、博比尼与罗尼的路线构成当地出行。",
     },
     localFocus: {
-      fr: "Les recherches locales restent modestes, donc plus accessibles qu’à Paris. Une page claire, une fiche Google et des avis suffisent souvent à entrer dans le top 3 local plus vite. Nous créons le site, nous le relions aux communes voisines, et nous assurons la maintenance. Romainville, Bobigny et Bondy font partie du même bassin.",
-      en: "Local searches stay modest, so they are more reachable than Paris. A clear page, a Google listing and reviews are often enough to enter the local top 3 faster.",
-      zh: "本地搜索量较小，因此比巴黎更容易进入前列。清晰页面、Google商家与评价通常就能更快进入本地前三。",
+      fr: "Nous créons un site vitrine, nous reprenons un site trop lent, et nous pouvons suivre un petit parc informatique. Un commerce de centre-ville a besoin d’horaires, d’itinéraire et d’un formulaire simple. Le studio reste à Aubervilliers ; un rendez-vous peut se faire sur place ou à distance.",
+      en: "We create a showcase site, take over a slow site, and can follow a small IT setup. A town-centre shop needs hours, directions and a simple form. The studio stays in Aubervilliers; a meeting can be on site or remote.",
+      zh: "我们创建展示网站、接手过慢的网站，也可跟进小型IT设备。市中心商店需要营业时间、路线与简单表单。工作室仍在欧贝维利耶，可现场或远程会面。",
     },
     searches: {
       fr: [
@@ -409,14 +409,14 @@ export const cityPages: CityPage[] = [
       zh: "为邦迪商店、手工业者与中小企业提供网站、本地SEO与IT维护。",
     },
     intro: {
-      fr: "Bondy est une commune du 93 où les recherches restent locales : métier + ville, rarement « agence web 93 ». Une page dédiée sert ces requêtes sans renvoyer vers Paris.",
-      en: "Bondy is a 93 town where searches stay local: trade plus city name. A dedicated page answers those queries without sending people to Paris.",
-      zh: "邦迪的搜索通常是行业加城市名。独立页面回应这些查询，而不是把人导向巴黎。",
+      fr: "Bondy s’organise autour du canal de l’Ourcq, des gares et de zones d’activité où travaillent commerces, artisans et petites entreprises. Un client local veut surtout savoir qui intervient, en combien de temps, et comment joindre quelqu’un.",
+      en: "Bondy is organised around the Ourcq canal, the stations and business areas where shops, craftsmen and small firms work. A local client mainly wants to know who comes, how quickly, and how to reach someone.",
+      zh: "邦迪围绕乌尔克运河、车站与商务区运转，商店、手工业者与小企业在此工作。本地客户主要想知道谁来处理、多久能到、如何联系。",
     },
     localFocus: {
-      fr: "À Bondy, le besoin fréquent est un site clair pour un commerce ou un artisan, plus un contact immédiat. Nous créons ou reprenons le site, nous l’alignons avec la fiche Google d’Aubervilliers, et nous pouvons suivre le parc informatique. Noisy-le-Sec, Bobigny et Rosny-sous-Bois sont dans le même bassin.",
-      en: "In Bondy, the usual need is a clear site for a shop or craftsman, plus immediate contact. We create or take over the site and keep it aligned with the Aubervilliers Google listing.",
-      zh: "在邦迪，常见需求是商店或手工业者的清晰网站，以及即时联系。我们创建或接手网站，并与欧贝维利耶的Google商家保持一致。",
+      fr: "Pour un commerce ou un artisan à Bondy, nous créons ou reprenons le site, nous affichons horaires et zone, et nous pouvons suivre le parc informatique. Le studio est à Aubervilliers, à quelques minutes. Un brief peut se faire au studio ou sur place.",
+      en: "For a Bondy shop or craftsman, we create or take over the site, show hours and area, and can follow the IT setup. The studio is in Aubervilliers, a few minutes away. A brief can happen at the studio or on site.",
+      zh: "对邦迪商店或手工业者，我们创建或接手网站，写清营业时间与服务范围，也可跟进IT设备。工作室在欧贝维利耶，几分钟可达。需求沟通可在工作室或现场进行。",
     },
     searches: {
       fr: [
@@ -446,14 +446,14 @@ export const cityPages: CityPage[] = [
       zh: "为罗曼维尔企业提供网站、改版与本地SEO，位于庞坦、努瓦西勒塞克与Lilas之间。",
     },
     intro: {
-      fr: "Romainville mélange ateliers, commerces et petites entreprises. Les clients cherchent souvent un prestataire joignable, pas une agence parisienne trop large.",
-      en: "Romainville mixes workshops, shops and small firms. Clients often look for a reachable provider, not a broad Paris agency.",
-      zh: "罗曼维尔有工作室、商店与小企业。客户常找能联系上的服务商。",
+      fr: "Romainville compte des ateliers, des commerces de centre-ville et de petites entreprises, entre Pantin, Noisy-le-Sec et Les Lilas. Un site utile y montre le métier, le quartier et un moyen de contact immédiat.",
+      en: "Romainville has workshops, town-centre shops and small firms, between Pantin, Noisy-le-Sec and Les Lilas. A useful site shows the trade, the neighbourhood and an immediate contact path.",
+      zh: "罗曼维尔有作坊、市中心商店与小企业，位于庞坦、努瓦西勒塞克与Lilas之间。实用网站展示行业、街区与即时联系方式。",
     },
     localFocus: {
-      fr: "Un site à Romainville doit montrer le métier, le quartier et un téléphone visible. Nous travaillons la création, la reprise d’anciens sites, et le SEO local vers Pantin, Noisy-le-Sec et Montreuil. Le studio d’Aubervilliers reste le point de contact unique.",
-      en: "A Romainville site should show the trade, the neighbourhood and a visible phone number. We handle creation, redesigns and local SEO toward nearby towns.",
-      zh: "罗曼维尔网站应展示行业、街区与可见电话。我们处理建站、改版与周边本地SEO。",
+      fr: "Nous créons le site, nous reprenons une ancienne version trop lente, et nous tenons la fiche Google alignée sur le contact d’Aubervilliers. Un atelier a souvent besoin de photos, de prestations et d’un formulaire court. Le brief peut se faire à distance ou sur rendez-vous.",
+      en: "We create the site, take over a slow older version, and keep the Google listing aligned with the Aubervilliers contact. A workshop often needs photos, services and a short form. The brief can be remote or by appointment.",
+      zh: "我们创建网站、接手过慢的旧版，并让Google商家与欧贝维利耶联系方式一致。作坊通常需要照片、服务与简短表单。需求沟通可远程或预约。",
     },
     searches: {
       fr: [
@@ -483,14 +483,14 @@ export const cityPages: CityPage[] = [
       zh: "为德朗西商店与中小企业提供网站、IT维护与本地曝光。",
     },
     intro: {
-      fr: "Drancy est proche du studio. Les demandes y portent souvent sur un site vitrine, une fiche Google, ou un suivi informatique simple pour une petite structure.",
-      en: "Drancy is close to the studio. Requests often concern a showcase site, a Google listing, or simple IT follow-up.",
-      zh: "德朗西靠近工作室。需求通常是展示网站、Google商家或小型IT跟进。",
+      fr: "Drancy a des commerces de proximité, des petites structures et des besoins simples : un site vitrine, une fiche Google à jour, ou un suivi informatique sans délai inutile. Le studio d’Aubervilliers est tout proche.",
+      en: "Drancy has local shops, small organisations and simple needs: a showcase site, an up-to-date Google listing, or IT follow-up without unnecessary delay. The Aubervilliers studio is nearby.",
+      zh: "德朗西有社区商店、小型机构与简单需求：展示网站、及时更新的Google商家，或不拖延的IT跟进。欧贝维利耶工作室很近。",
     },
     localFocus: {
-      fr: "À Drancy, un site utile affiche horaires, zone et contact. Nous créons ces pages, nous les relions à Bobigny, La Courneuve et Aubervilliers, et nous pouvons maintenir un ancien site trop lent. Le téléphone reste le 07 76 10 31 57.",
-      en: "In Drancy, a useful site shows hours, area and contact. We build these pages and link them to nearby towns.",
-      zh: "在德朗西，实用网站展示营业时间、服务范围与联系方式，并连接到周边城市。",
+      fr: "Nous créons les pages utiles, horaires, zone et contact, et nous pouvons reprendre un ancien site trop lent. Une petite structure à Drancy a surtout besoin d’être jointe rapidement. Le contact, le téléphone et les horaires restent ceux du studio d’Aubervilliers.",
+      en: "We create the useful pages, hours, area and contact, and can take over a slow older site. A small Drancy organisation mainly needs to be reached quickly. Contact, phone and hours stay those of the Aubervilliers studio.",
+      zh: "我们创建有用页面、营业时间、服务范围与联系方式，也可接手过慢的旧站。德朗西小型机构主要需要能被快速联系。联系方式、电话与营业时间仍是欧贝维利耶工作室的。",
     },
     searches: {
       fr: [
@@ -510,8 +510,8 @@ export const cityPages: CityPage[] = [
     region: "idf",
     nearby: ["montreuil", "paris", "creteil"],
     title: {
-      fr: "Agence web à Vincennes | Site internet et SEO | Genesis Connect Studio",
-      en: "Web studio in Vincennes | Websites and SEO | Genesis Connect Studio",
+      fr: "Site internet et SEO pour les entreprises de Vincennes | Genesis Connect Studio",
+      en: "Websites and SEO for Vincennes businesses | Genesis Connect Studio",
       zh: "万塞讷网站与SEO | Genesis Connect Studio",
     },
     description: {
@@ -594,14 +594,14 @@ export const cityPages: CityPage[] = [
       zh: "为克雷泰伊事务所、商店与中小企业提供网站、本地SEO与IT维护。",
     },
     intro: {
-      fr: "Créteil concentre la préfecture, le lac et de nombreuses professions. Un site y sert surtout à expliquer l’activité et à prendre rendez-vous.",
-      en: "Créteil concentrates the prefecture, the lake and many practices. A site mainly explains the activity and captures appointments.",
-      zh: "克雷泰伊集中了省政府、湖泊与许多专业机构。网站主要用于说明业务并获取预约。",
+      fr: "À Créteil, le lac, le centre commercial et le pôle de santé attirent des cabinets, des commerces et des patients ou clients qui cherchent d’abord un accès, des horaires et un rendez-vous.",
+      en: "In Créteil, the lake, the shopping centre and the health hub draw practices, shops and clients who first look for access, hours and an appointment.",
+      zh: "在克雷泰伊，湖泊、商业中心与医疗区吸引事务所、商店，以及先查找交通、营业时间与预约的客户。",
     },
     localFocus: {
-      fr: "Pour une structure à Créteil, les pages utiles sont services, accès, horaires et contact. Nous créons ces sites depuis Aubervilliers, nous les relions à la fiche Google, et nous pouvons suivre un parc informatique. Aucune adresse n’est inventée dans le 94.",
-      en: "For a Créteil organisation, useful pages are services, access, hours and contact. We build these sites from Aubervilliers, without inventing a Val-de-Marne address.",
-      zh: "对克雷泰伊机构，有用页面是业务、交通、营业时间与联系。我们从欧贝维利耶建站，不虚构94省地址。",
+      fr: "Pour un cabinet ou un commerce à Créteil, nous créons un site qui explique l’activité, l’accès et la prise de contact. Le travail part d’Aubervilliers. Nous ne publions pas d’adresse dans le Val-de-Marne.",
+      en: "For a Créteil practice or shop, we create a site that explains the activity, access and how to get in touch. Work starts from Aubervilliers. We do not publish a Val-de-Marne street address.",
+      zh: "对克雷泰伊事务所或商店，我们创建说明业务、交通与联系方式的网站。工作从欧贝维利耶开始。我们不公布马恩河谷省街道地址。",
     },
     searches: {
       fr: [
@@ -621,8 +621,8 @@ export const cityPages: CityPage[] = [
     region: "idf",
     nearby: ["paris", "boulogne-billancourt"],
     title: {
-      fr: "Agence web à Nanterre | Site internet, SEO et informatique",
-      en: "Web studio in Nanterre | Websites, SEO and IT",
+      fr: "Site internet et SEO pour les entreprises de Nanterre | Genesis Connect Studio",
+      en: "Websites and SEO for Nanterre businesses | Genesis Connect Studio",
       zh: "楠泰尔网站、SEO与IT | Genesis Connect Studio",
     },
     description: {
@@ -705,14 +705,14 @@ export const cityPages: CityPage[] = [
       zh: "为罗尼苏布瓦商店与中小企业提供网站、本地SEO与维护。",
     },
     intro: {
-      fr: "Rosny-sous-Bois est une commune de proximité, avec des commerces et des petites entreprises qui cherchent un prestataire joignable dans le 93.",
-      en: "Rosny-sous-Bois is a nearby town with shops and small firms looking for a reachable provider in the 93.",
-      zh: "罗尼苏布瓦有商店与小企业，他们需要93省能联系上的服务商。",
+      fr: "Rosny-sous-Bois s’organise autour du centre commercial Rosny 2, de la gare RER E Rosny-Bois-Perrier et des commerces de centre-ville. Artisans et petites entreprises y ont besoin d’un site clair et d’un contact joignable.",
+      en: "Rosny-sous-Bois is organised around Rosny 2 shopping centre, Rosny-Bois-Perrier RER E station and town-centre shops. Craftsmen and small firms need a clear site and a reachable contact.",
+      zh: "罗尼苏布瓦围绕Rosny 2商业中心、RER E Rosny-Bois-Perrier站与市中心商店运转。手工业者与小企业需要清晰网站与可联系方式。",
     },
     localFocus: {
-      fr: "Une page Rosny évite de renvoyer ces recherches vers Paris. Nous créons le site, nous le relions à Bondy, Noisy-le-Sec et Montreuil, et nous gardons le même contact : 12 rue Henri Murger, Aubervilliers, 07 76 10 31 57.",
-      en: "A Rosny page avoids sending these searches to Paris. The contact stays the Aubervilliers studio.",
-      zh: "罗尼页面避免把这些搜索导向巴黎。联系方式仍是欧贝维利耶工作室。",
+      fr: "Depuis Aubervilliers, un rendez-vous à Rosny reste simple, sur place ou à distance. Nous créons le site, nous affichons horaires et accès, et nous pouvons suivre un petit parc informatique. Le contact reste celui du studio.",
+      en: "From Aubervilliers, a meeting in Rosny stays simple, on site or remote. We create the site, show hours and access, and can follow a small IT setup. Contact stays that of the studio.",
+      zh: "从欧贝维利耶出发，在罗尼会面仍然简单，可现场或远程。我们创建网站，写清营业时间与交通，也可跟进小型IT设备。联系方式仍是工作室的。",
     },
     searches: {
       fr: [

@@ -53,6 +53,10 @@ const cityAliasToSlug = {
   "creation-site-internet-mulhouse": "mulhouse",
   "creation-site-internet-romainville": "romainville",
   "creation-site-internet-rosny-sous-bois": "rosny-sous-bois",
+  "creation-site-internet-la-courneuve": "la-courneuve",
+  "creation-site-internet-noisy-le-sec": "noisy-le-sec",
+  "agence-web-la-courneuve": "la-courneuve",
+  "agence-web-noisy-le-sec": "noisy-le-sec",
 } as const;
 
 const retiredPages: Array<{ source: string; destination: string }> = [

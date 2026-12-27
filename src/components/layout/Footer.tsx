@@ -26,10 +26,16 @@ export default function Footer() {
           <h4 className="text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/75 sm:text-xs">
             {t("location")}
           </h4>
-          <p className="font-serif text-base leading-snug sm:text-lg md:text-xl">
+          <TransitionLink
+            href="/villes/aubervilliers"
+            className="font-serif text-base leading-snug transition-colors hover:text-[#D4AF37] sm:text-lg md:text-xl"
+          >
             {studioAddress.streetAddress},
             <br />
             {studioAddress.postalCode} {studioAddress.addressLocality}
+          </TransitionLink>
+          <p className="text-xs font-light text-[#FAF9F6]/65 sm:text-sm">
+            {t("hours")}
           </p>
           <p className="text-xs font-light text-[#FAF9F6]/65 sm:text-sm">
             {t("based_in")}

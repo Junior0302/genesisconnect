@@ -77,6 +77,9 @@
       "idfText": "Accompagnement digital et informatique pour Paris et la petite/grande couronne : sites, SEO local, maintenance et cybersécurité.",
       "alsaceTitle": "Alsace / Grand Est",
       "alsaceText": "Intervention et suivi pour Strasbourg et l'Alsace : création de site, référencement local, support IT et transformation numérique.",
+      "hours": "Lundi–vendredi 09:00–19:00",
+      "ctaCities": "Villes",
+      "ctaJournal": "Journal",
       "faqTitle": "Questions fréquentes (SEO & local)",
       "ctaServices": "Voir les services",
       "ctaContact": "Nous contacter",
@@ -138,7 +141,10 @@
       "button": "Contactez-nous",
       "mailLabel": "Adresse directe",
       "mailPreview": "contact@genesisconnectstudio.com",
-      "phoneLabel": "Téléphone"
+      "phoneLabel": "Téléphone",
+      "hours": "Lundi–vendredi 09:00–19:00",
+      "cities": "Villes",
+      "journal": "Journal"
     },
     "Form": {
       "eyebrow": "Brief",
@@ -411,7 +417,8 @@
     "projects": "Projets",
     "help": "Aide",
     "about": "À propos",
-    "services": "Services"
+    "services": "Services",
+    "cities": "Villes"
   },
   "Footer": {
     "pages": "Pages",
@@ -423,6 +430,7 @@
     "cookies": "Cookies",
     "location": "Localisation",
     "based_in": "Basé en France. Opère dans le monde entier.",
+    "hours": "Lundi–vendredi 09:00–19:00",
     "contact": "Contact",
     "connect": "Suivez-nous",
     "legal": "Mentions légales",

@@ -60,6 +60,23 @@ export default async function JournalPostPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
       <article className="page-shell py-12 sm:py-16 md:py-20">
+        <nav aria-label={locale === "en" ? "Breadcrumb" : locale === "zh" ? "面包屑" : "Fil d’Ariane"} className="mb-6 text-xs uppercase tracking-[0.16em] text-[#FAF9F6]/55">
+          <ol className="flex flex-wrap items-center gap-2">
+            <li>
+              <Link href="/" className="hover:text-[#FAF9F6]">
+                {locale === "en" ? "Home" : locale === "zh" ? "首页" : "Accueil"}
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <Link href="/journal" className="hover:text-[#FAF9F6]">
+                Journal
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li className="max-w-full truncate text-[#FAF9F6]/80">{copy.title}</li>
+          </ol>
+        </nav>
         <Reveal className="max-w-4xl">
           <p className="text-xs uppercase tracking-[0.2em] text-[#D7B07A]">{post.date}</p>
           <h1 className="mt-6 break-words font-serif text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
