@@ -23,7 +23,7 @@ import {
 } from "@/lib/seo";
 import { socialSameAsUrls } from "@/lib/socialLinks";
 import { serviceSlugs } from "@/lib/servicesSiteContent";
-import { getCityPage } from "@/lib/cityPages";
+import { getCityCopy, getCityPage } from "@/lib/cityPages";
 import { getJournalCopy, getJournalPost } from "@/lib/journalPosts";
 
 type FaqItem = {
@@ -47,7 +47,7 @@ const pageLabels: Record<SeoLocale, Record<string, string>> = {
     "/services/domaines/experiences-3d": "Expériences 3D",
     "/work": "Projets",
     "/contact": "Contact",
-    "/help": "Help",
+    "/help": "Aide",
     "/legal": "Mentions légales",
     "/privacy": "Confidentialité",
     "/cookies": "Cookies",
@@ -420,7 +420,15 @@ export default function StructuredData() {
     "@type": "WebPage",
     "@id": `${absoluteUrl(`/${locale}${pathname === "/" ? "" : pathname}`)}#webpage`,
     url: absoluteUrl(`/${locale}${pathname === "/" ? "" : pathname}`),
-    name: pageLabels[locale][pathname] ?? siteName,
+    name: (() => {
+      const citySlug = pathname.startsWith("/villes/") ? pathname.slice("/villes/".length) : "";
+      const journalSlug = pathname.startsWith("/journal/") ? pathname.slice("/journal/".length) : "";
+      const city = citySlug ? getCityPage(citySlug) : undefined;
+      const post = journalSlug ? getJournalPost(journalSlug) : undefined;
+      if (city) return getCityCopy(city, locale).title;
+      if (post) return getJournalCopy(post, locale).title;
+      return pageLabels[locale][pathname] ?? siteName;
+    })(),
     isPartOf: { "@id": `${siteUrl}#website` },
     about: { "@id": `${siteUrl}#organization` },
     inLanguage: locale === "en" ? "en-US" : locale === "zh" ? "zh-CN" : "fr-FR",
@@ -494,6 +502,7 @@ export default function StructuredData() {
     "@type": ["LocalBusiness", "ProfessionalService"],
     "@id": `${siteUrl}#local-business`,
     name: businessNap.name,
+    parentOrganization: { "@id": `${siteUrl}#organization` },
     image: [
       absoluteUrl("/images/favicon/10.png"),
       absoluteUrl("/opengraph-image"),

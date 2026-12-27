@@ -5,7 +5,8 @@ import { Link } from "@/i18n/routing";
 import { getCityPage } from "@/lib/cityPages";
 import { getJournalCopy, getJournalPost, journalSlugs } from "@/lib/journalPosts";
 import { buildPageMetadata } from "@/lib/pageMetadata";
-import { absoluteUrl, siteName, siteUrl } from "@/lib/seo";
+import { absoluteUrl, businessPhone, businessPhoneHref, siteName, siteUrl } from "@/lib/seo";
+import { whatsappUrl } from "@/lib/socialLinks";
 
 export function generateStaticParams() {
   return journalSlugs.map((slug) => ({ slug }));
@@ -35,21 +36,26 @@ export default async function JournalPostPage({
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${absoluteUrl(`/${locale}/journal/${post.slug}`)}#article`,
+    url: absoluteUrl(`/${locale}/journal/${post.slug}`),
     headline: copy.title,
     description: copy.description,
     datePublished: post.date,
     dateModified: post.date,
     inLanguage: locale === "en" ? "en-US" : locale === "zh" ? "zh-CN" : "fr-FR",
-    mainEntityOfPage: absoluteUrl(`/${locale}/journal/${post.slug}`),
-    author: {
-      "@type": "Organization",
-      name: siteName,
-      url: siteUrl,
+    image: absoluteUrl("/opengraph-image"),
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${absoluteUrl(`/${locale}/journal/${post.slug}`)}#webpage`,
     },
+    author: { "@id": `${siteUrl.replace(/\/+$/, "")}#organization` },
     publisher: {
-      "@type": "Organization",
+      "@id": `${siteUrl.replace(/\/+$/, "")}#organization`,
       name: siteName,
-      url: siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteUrl("/images/favicon/10.png"),
+      },
     },
   };
 
@@ -115,8 +121,20 @@ export default async function JournalPostPage({
             href="/contact"
             className="inline-flex min-h-11 items-center rounded-full border border-[#FAF9F6]/15 px-4 text-sm"
           >
-            Contact
+            {locale === "en" ? "Contact" : locale === "zh" ? "联系" : "Contact"}
           </Link>
+          <a
+            href={businessPhoneHref}
+            className="inline-flex min-h-11 items-center rounded-full border border-[#FAF9F6]/15 px-4 text-sm"
+          >
+            {businessPhone}
+          </a>
+          <a
+            href={whatsappUrl}
+            className="inline-flex min-h-11 items-center rounded-full border border-[#FAF9F6]/15 px-4 text-sm"
+          >
+            WhatsApp
+          </a>
         </div>
       </article>
     </div>

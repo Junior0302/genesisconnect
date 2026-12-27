@@ -3,6 +3,8 @@ import Reveal from "@/components/ui/Reveal";
 import { Link } from "@/i18n/routing";
 import { cityPages, getCityCopy } from "@/lib/cityPages";
 import { buildPageMetadata } from "@/lib/pageMetadata";
+import { businessPhone, businessPhoneHref } from "@/lib/seo";
+import { whatsappUrl } from "@/lib/socialLinks";
 
 const hubCopy = {
   fr: {
@@ -11,7 +13,7 @@ const hubCopy = {
       "Pages locales Genesis Connect Studio : Aubervilliers, Paris, 93, Vincennes, Boulogne, Nanterre, Créteil, Strasbourg, Colmar et Mulhouse.",
     eyebrow: "Zones",
     heading: "Villes où nous intervenons",
-    lead: "Chaque page décrit une zone réelle, depuis le studio d’Aubervilliers. Les communes du 93 sont souvent plus accessibles que Paris.",
+    lead: "Chaque page décrit une zone réelle, depuis le studio d’Aubervilliers. Les communes du 93 sont souvent plus simples à suivre depuis le studio que Paris.",
   },
   en: {
     title: "Service cities | Genesis Connect Studio",
@@ -19,7 +21,7 @@ const hubCopy = {
       "Local Genesis Connect Studio pages: Aubervilliers, Paris, Seine-Saint-Denis, Vincennes, Boulogne, Nanterre, Créteil, Strasbourg, Colmar and Mulhouse.",
     eyebrow: "Areas",
     heading: "Cities we serve",
-    lead: "Each page describes a real service area from the Aubervilliers studio. Towns in the 93 are often more reachable than Paris.",
+    lead: "Each page describes a real service area from the Aubervilliers studio. Towns in the 93 are often simpler to follow from the studio than Paris.",
   },
   zh: {
     title: "服务城市 | Genesis Connect Studio",
@@ -62,6 +64,20 @@ export default async function CitiesHubPage({
           <p className="mt-6 max-w-3xl text-base leading-8 text-[#FAF9F6]/72 md:text-lg">
             {copy.lead}
           </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href={businessPhoneHref}
+              className="inline-flex min-h-11 items-center rounded-full border border-[#FAF9F6]/20 px-5 text-xs uppercase tracking-[0.18em]"
+            >
+              {businessPhone}
+            </a>
+            <a
+              href={whatsappUrl}
+              className="inline-flex min-h-11 items-center rounded-full border border-[#FAF9F6]/20 px-5 text-xs uppercase tracking-[0.18em]"
+            >
+              WhatsApp
+            </a>
+          </div>
         </Reveal>
 
         <div className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2 xl:grid-cols-3">
@@ -74,7 +90,7 @@ export default async function CitiesHubPage({
                 className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#20140f] p-5 sm:p-7"
               >
                 <p className="text-xs uppercase tracking-[0.18em] text-[#D7B07A]">
-                  {city.slug === "paris" ? city.department : `${city.postalCode} · ${city.department}`}
+                  {city.department}
                 </p>
                 <h2 className="mt-4 break-words font-serif text-2xl sm:text-3xl">
                   {city.name}

@@ -75,9 +75,9 @@ export const cityPages: CityPage[] = [
       zh: "为巴黎企业提供网站建设、改版、本地SEO与维护，工作室位于巴黎门口的欧贝维利耶。",
     },
     intro: {
-      fr: "Paris concentre la demande : « agence web Paris » représente environ 390 recherches par mois, avec un clic publicitaire autour de 5,92 €. Nous intervenons pour des structures parisiennes depuis Aubervilliers, sans inventer une adresse parisienne.",
-      en: "Paris concentrates demand: “agence web Paris” is about 390 searches a month. We serve Paris businesses from Aubervilliers, without inventing a Paris street address.",
-      zh: "巴黎需求集中：“agence web Paris”每月约390次搜索。我们从欧贝维利耶服务巴黎企业，不虚构巴黎街道地址。",
+      fr: "Paris concentre la demande de création, de refonte et de SEO local. Nous intervenons pour des structures parisiennes depuis Aubervilliers, sans inventer une adresse parisienne. Les arrondissements du nord et de l’est, proches du studio, sont les plus simples à suivre.",
+      en: "Paris concentrates demand for website creation, redesigns and local SEO. We serve Paris businesses from Aubervilliers, without inventing a Paris street address. Northern and eastern arrondissements, close to the studio, are the easiest to follow.",
+      zh: "巴黎集中了建站、改版与本地SEO需求。我们从欧贝维利耶服务巴黎企业，不虚构巴黎街道地址。靠近工作室的北部与东部城区最便于跟进。",
     },
     localFocus: {
       fr: "À Paris, le pack Maps sort avant le reste, et les fiches concurrentes ont souvent des dizaines d’avis. Une page Paris doit donc être précise : type de site, délai, budget réaliste, et lien vers le contact. Nous ciblons aussi la refonte d’anciens sites, le SEO local et la maintenance, pas seulement la création. Les arrondissements du nord et de l’est, proches du studio, sont les plus simples à suivre.",
@@ -155,7 +155,7 @@ export const cityPages: CityPage[] = [
       zh: "庞坦运河周边有许多代理公司、工作室与商店。网站形象与本地搜索同样重要。",
     },
     localFocus: {
-      fr: "À Pantin, un site trop générique se noie. Nous travaillons l’identité, les pages services, le contact mobile et le SEO local vers Paris 19, Aubervilliers et Montreuil. Pour un ancien site WordPress ou Wix, la refonte commence par l’existant : contenus, URLs, fiche Google. L’objectif est d’être trouvable sur « création site internet Pantin » et « agence web Pantin ».",
+      fr: "À Pantin, un site trop générique se noie. Nous travaillons l’identité, les pages services, le contact mobile et le SEO local vers Paris 19, Aubervilliers et Montreuil. Pour un ancien site WordPress ou Wix, la refonte commence par l’existant : contenus, URLs, fiche Google. L’objectif est d’être trouvé par un client de Pantin qui cherche un site clair et un contact réel.",
       en: "In Pantin, a generic site disappears. We work on identity, service pages, mobile contact and local SEO toward Paris 19, Aubervilliers and Montreuil. Redesigns start from the existing URLs and Google listing.",
       zh: "在庞坦，过于普通的网站很难被看见。我们处理品牌形象、服务页、移动联系与本地SEO，改版从现有网址和Google商家开始。",
     },
@@ -182,14 +182,14 @@ export const cityPages: CityPage[] = [
       zh: "蒙特勒伊网站建设 | Genesis Connect Studio",
     },
     description: {
-      fr: "Sites vitrines, refonte et SEO local pour artisans, commerces et studios de Montreuil. Environ 50 recherches par mois sur « création site internet Montreuil ».",
+      fr: "Sites vitrines, refonte et SEO local pour artisans, commerces et studios de Montreuil, du Bas-Montreuil à Croix-de-Chavaux.",
       en: "Showcase sites, redesigns and local SEO for Montreuil craftsmen, shops and studios.",
       zh: "为蒙特勒伊手工业者、商店与工作室提供展示网站、改版与本地SEO。",
     },
     intro: {
-      fr: "Montreuil est l’une des communes du 93 où la requête ville est mesurable : environ 50 recherches par mois pour « création site internet Montreuil ». Les clients cherchent souvent un prestataire de proximité, quartier par quartier.",
-      en: "Montreuil is one of the 93 cities where the city query is measurable: about 50 monthly searches for website creation. Clients often look neighbourhood by neighbourhood.",
-      zh: "蒙特勒伊是93省中城市搜索可测量的城市之一：“création site internet Montreuil”每月约50次。",
+      fr: "À Montreuil, les clients cherchent souvent un prestataire de proximité, quartier par quartier : Bas-Montreuil, Croix-de-Chavaux, ateliers d’artisans.",
+      en: "In Montreuil, clients often look for a nearby provider, neighbourhood by neighbourhood: Bas-Montreuil, Croix-de-Chavaux, craft workshops.",
+      zh: "在蒙特勒伊，客户常按街区寻找附近服务商：下蒙特勒伊、Croix-de-Chavaux与手工作坊。",
     },
     localFocus: {
       fr: "À Montreuil, le Bas-Montreuil, Croix-de-Chavaux et les ateliers d’artisans n’ont pas le même besoin. Un site local doit montrer le métier, le quartier, les avis et un contact immédiat. Nous créons des sites, reprenons d’anciennes versions, et travaillons la fiche Google. Paris 20 et Vincennes sont dans le même bassin de recherche.",
@@ -266,9 +266,9 @@ export const cityPages: CityPage[] = [
       zh: "拉库尔讷沃与欧贝维利耶相邻。需求通常是简单网站、企业邮箱或需要维护的IT设备。",
     },
     localFocus: {
-      fr: "Ici, le besoin est concret : être joignable, avoir un site clair, et dépanner un poste ou un réseau sans attendre. Nous intervenons pour les TPE, commerces et associations. Une page dédiée évite de renvoyer tout le monde vers une page Paris trop large. Le contact reste le 07 76 10 31 57, WhatsApp et le formulaire.",
-      en: "The need here is concrete: be reachable, have a clear site, and fix a computer or network without delay. A dedicated page avoids sending everyone to a broad Paris page.",
-      zh: "这里的需求很具体：能联系上、网站清楚、电脑或网络能及时处理。独立页面避免把所有人导向过宽的巴黎页。",
+      fr: "Ici, le besoin est concret : être joignable, avoir un site clair, et dépanner un poste ou un réseau sans attendre. Nous intervenons pour les TPE, commerces et associations. Les TPE, commerces et associations peuvent décrire leur besoin sans passer par une offre Paris trop large. Le contact reste le 07 76 10 31 57, WhatsApp et le formulaire.",
+      en: "The need here is concrete: be reachable, have a clear site, and fix a computer or network without delay. Small firms, shops and associations can describe their need without a broad Paris offer.",
+      zh: "这里的需求很具体：能联系上、网站清楚、电脑或网络能及时处理。小企业、商店与协会可以直接说明需求，不必经过过宽的巴黎方案。",
     },
     searches: {
       fr: [
@@ -299,13 +299,13 @@ export const cityPages: CityPage[] = [
     },
     intro: {
       fr: "Bobigny concentre la préfecture, le tribunal et de nombreuses professions. Un site y sert surtout à expliquer l’activité et à prendre contact.",
-      en: "Bobigny concentrates the prefecture, the court and many professional practices. A site mainly explains the activity and captures contact.",
-      zh: "博比尼集中了省政府、法院与许多专业机构。网站主要用于说明业务并获取联系。",
+      en: "Bobigny hosts the Seine-Saint-Denis prefecture, the courts, and professional offices near MC93 and Pablo-Picasso. A site mainly explains the activity and captures contact.",
+      zh: "博比尼有塞纳-圣但尼省政府、法院，以及MC93与Pablo-Picasso附近的专业办公室。网站主要用于说明业务并获取联系。",
     },
     localFocus: {
       fr: "Pour un cabinet ou une PME à Bobigny, les pages utiles sont : domaines d’intervention, accès, horaires, formulaire et téléphone. Nous créons ces sites, nous les relions à la fiche Google, et nous pouvons maintenir un ancien site. Les recherches se font par métier + Bobigny, plus rarement par « 93 ».",
-      en: "For a Bobigny practice or SME, useful pages are services, access, hours, form and phone. We build these sites, connect them to the Google listing, and can maintain an older site.",
-      zh: "对博比尼事务所或中小企业，有用页面是业务范围、交通、营业时间、表单与电话。",
+      en: "Useful pages show services, access by metro line 5 and the A86, hours, form and phone. We connect them to the Google listing of the Aubervilliers studio. No Bobigny office is claimed.",
+      zh: "有用页面写明业务、地铁5号线与A86交通、营业时间、表单与电话，并与欧贝维利耶工作室的Google商家一致。不宣称在博比尼设有办公室。",
     },
     searches: {
       fr: [
@@ -367,14 +367,14 @@ export const cityPages: CityPage[] = [
       zh: "斯特拉斯堡网站建设 | Genesis Connect Studio",
     },
     description: {
-      fr: "Sites internet, SEO local et suivi à distance pour Strasbourg et l’Eurométropole. Environ 880 recherches par mois sur « création site internet Strasbourg ».",
+      fr: "Sites internet, SEO local et suivi à distance pour Strasbourg et l’Eurométropole, depuis le studio d’Aubervilliers.",
       en: "Websites, local SEO and remote follow-up for Strasbourg and the Eurometropolis.",
       zh: "为斯特拉斯堡及欧洲都会区提供网站、本地SEO与远程跟进。",
     },
     intro: {
-      fr: "Strasbourg a un vrai volume web : environ 880 recherches par mois pour « création site internet Strasbourg », et 500 à 1 300 pour « agence web Strasbourg ». Le studio reste à Aubervilliers ; le travail se fait à distance, avec des points visio.",
-      en: "Strasbourg has real web demand: about 880 monthly searches for website creation. The studio stays in Aubervilliers; work is remote, with video calls.",
-      zh: "斯特拉斯堡有真实网站需求：“création site internet Strasbourg”每月约880次。工作室仍在欧贝维利耶，以远程和视频会议协作。",
+      fr: "Strasbourg et l’Eurométropole ont besoin de sites clairs, parfois bilingues. Le studio reste à Aubervilliers ; le travail se fait à distance, avec des points visio.",
+      en: "Strasbourg and the Eurometropolis need clear sites, sometimes bilingual. The studio stays in Aubervilliers; work is remote, with video calls.",
+      zh: "斯特拉斯堡与欧洲都会区需要清晰网站，有时需要双语。工作室仍在欧贝维利耶，以远程和视频会议协作。",
     },
     localFocus: {
       fr: "À Strasbourg, beaucoup d’entreprises ont besoin d’un site clair, parfois bilingue français-allemand, et d’un SEO local sur l’Eurométropole. Nous ne prétendons pas avoir un bureau strasbourgeois. Nous livrons le site, la structure SEO et le suivi. Schiltigheim, Illkirch-Graffenstaden et Haguenau font partie de la même zone de travail à distance.",
@@ -451,7 +451,7 @@ export const cityPages: CityPage[] = [
       zh: "罗曼维尔有作坊、市中心商店与小企业，位于庞坦、努瓦西勒塞克与Lilas之间。实用网站展示行业、街区与即时联系方式。",
     },
     localFocus: {
-      fr: "Nous créons le site, nous reprenons une ancienne version trop lente, et nous tenons la fiche Google alignée sur le contact d’Aubervilliers. Un atelier a souvent besoin de photos, de prestations et d’un formulaire court. Le brief peut se faire à distance ou sur rendez-vous.",
+      fr: "À Romainville, un atelier a souvent besoin de photos de prestations, d’une liste claire des services et d’un formulaire court. Nous reprenons une ancienne version trop lente, puis nous tenons la fiche Google alignée sur le contact d’Aubervilliers. La page relie le 93230 à Pantin, Noisy-le-Sec et Les Lilas.",
       en: "We create the site, take over a slow older version, and keep the Google listing aligned with the Aubervilliers contact. A workshop often needs photos, services and a short form. The brief can be remote or by appointment.",
       zh: "我们创建网站、接手过慢的旧版，并让Google商家与欧贝维利耶联系方式一致。作坊通常需要照片、服务与简短表单。需求沟通可远程或预约。",
     },
@@ -483,7 +483,7 @@ export const cityPages: CityPage[] = [
       zh: "为德朗西商店与中小企业提供网站、IT维护与本地曝光。",
     },
     intro: {
-      fr: "Drancy a des commerces de proximité, des petites structures et des besoins simples : un site vitrine, une fiche Google à jour, ou un suivi informatique sans délai inutile. Le studio d’Aubervilliers est tout proche.",
+      fr: "Drancy a un centre-ville commerçant, la gare et des accès vers La Courneuve et Bobigny. Un commerce a surtout besoin d’horaires lisibles, d’un site à jour, ou d’un suivi informatique sans délai inutile. Le studio d’Aubervilliers est tout proche.",
       en: "Drancy has local shops, small organisations and simple needs: a showcase site, an up-to-date Google listing, or IT follow-up without unnecessary delay. The Aubervilliers studio is nearby.",
       zh: "德朗西有社区商店、小型机构与简单需求：展示网站、及时更新的Google商家，或不拖延的IT跟进。欧贝维利耶工作室很近。",
     },
@@ -520,9 +520,9 @@ export const cityPages: CityPage[] = [
       zh: "为万塞讷事务所、商店与独立从业者提供网站、改版与本地SEO。",
     },
     intro: {
-      fr: "Vincennes a un tissu de cabinets, commerces et indépendants. La recherche locale y est plus qualitative que « agence web Paris », donc une page précise peut remonter plus vite.",
-      en: "Vincennes has practices, shops and independents. Local search is more specific than “agence web Paris”, so a precise page can rise faster.",
-      zh: "万塞讷有事务所、商店与独立从业者。本地搜索比巴黎更具体，独立页面可能更快上升。",
+      fr: "Vincennes a un tissu de cabinets, commerces et indépendants. Une page précise aide un cabinet à comprendre l’offre avant d’appeler.",
+      en: "Vincennes has practices, shops and independents. A precise page helps a practice understand the offer before calling.",
+      zh: "万塞讷有事务所、商店与独立从业者。独立页面帮助事务所在致电前理解服务内容。",
     },
     localFocus: {
       fr: "Pour un cabinet à Vincennes, le site doit expliquer l’activité, l’accès depuis le RER A, et le moyen de prendre contact. Nous créons ou reprenons ces sites, puis nous travaillons le SEO local vers Montreuil et Paris 12. Le studio reste à Aubervilliers, sans adresse inventée dans le 94.",
@@ -557,14 +557,14 @@ export const cityPages: CityPage[] = [
       zh: "为布洛涅-比扬古企业提供网站、改版与本地SEO。工作室在欧贝维利耶，不虚构92省地址。",
     },
     intro: {
-      fr: "Boulogne-Billancourt concentre sièges, commerces et professions libérales. La concurrence web y est plus forte qu’en Seine-Saint-Denis, donc la page doit être précise.",
-      en: "Boulogne-Billancourt concentrates headquarters, shops and practices. Web competition is stronger than in Seine-Saint-Denis, so the page must be precise.",
-      zh: "布洛涅-比扬古有总部、商店与专业机构。网站竞争强于塞纳-圣但尼，页面必须具体。",
+      fr: "Boulogne-Billancourt concentre des sièges et des médias près de la Seine, avec des indépendants vers Marcel-Sembat et le parc de Billancourt. Nous travaillons depuis Aubervilliers, sans adresse inventée dans le 92100.",
+      en: "Boulogne-Billancourt packs media and corporate offices near the Seine, with independents along Marcel-Sembat and around Parc de Billancourt. We work from Aubervilliers, without an invented 92100 address.",
+      zh: "布洛涅-比扬古塞纳河畔有媒体与企业总部，马塞尔·桑巴沿线与比扬古公园周边有独立从业者。我们从欧贝维利耶工作，不虚构92100地址。",
     },
     localFocus: {
-      fr: "Nous intervenons pour des entreprises de Boulogne depuis Aubervilliers : brief, site, SEO, suivi. Nous ne publions pas d’adresse à Boulogne. La page sert les recherches « création site internet Boulogne-Billancourt » et relie Paris, Issy et le contact réel du studio.",
-      en: "We serve Boulogne businesses from Aubervilliers: brief, site, SEO, follow-up. We do not publish a Boulogne street address.",
-      zh: "我们从欧贝维利耶服务布洛涅企业：需求、网站、SEO与跟进。我们不公布布洛涅街道地址。",
+      fr: "Nous intervenons pour des entreprises de Boulogne depuis Aubervilliers : brief, site, SEO, suivi. Nous ne publions pas d’adresse à Boulogne. Nous relions le brief au contact réel du studio, vers Paris et Issy si le client y travaille déjà.",
+      en: "A Boulogne site should spell out the offer, the audience and how to book. Meetings are usually by video; a trip in Île-de-France remains possible. We do not publish a Boulogne street address.",
+      zh: "布洛涅网站应写清业务、服务对象与预约方式。沟通通常通过视频；必要时可在法兰西岛出行。我们不公布布洛涅街道地址。",
     },
     searches: {
       fr: [
@@ -632,13 +632,13 @@ export const cityPages: CityPage[] = [
     },
     intro: {
       fr: "Nanterre mélange habitat, université et proximité de La Défense. Les recherches portent souvent sur un métier plus la ville, ou sur un prestataire capable de suivre un site déjà en ligne.",
-      en: "Nanterre mixes housing, the university and proximity to La Défense. Searches often name a trade plus the city, or a provider who can take over an existing site.",
-      zh: "楠泰尔靠近拉德芳斯。搜索通常是行业加城市，或接手已上线网站的服务商。",
+      en: "Nanterre blends the Université Paris Nanterre campus, prefecture traffic and La Défense commuters. Firms often need a provider who can take over an existing site.",
+      zh: "楠泰尔有巴黎楠泰尔大学、省政府人流与拉德芳斯通勤圈。企业常寻找能接手旧站的服务方。",
     },
     localFocus: {
-      fr: "Nous créons ou reprenons des sites pour des structures de Nanterre, avec un contact unique à Aubervilliers. La page évite de tout renvoyer vers « agence web Paris ». Le travail peut se faire à distance ou sur rendez-vous.",
-      en: "We create or take over sites for Nanterre organisations, with a single contact in Aubervilliers. Work can be remote or by appointment.",
-      zh: "我们为楠泰尔机构创建或接手网站，统一联系点在欧贝维利耶。可远程或预约。",
+      fr: "Nous créons ou reprenons des sites pour des structures de Nanterre, avec un contact unique à Aubervilliers. Un client de Nanterre doit voir tout de suite le type de site, le délai et le contact Aubervilliers. Le travail peut se faire à distance ou sur rendez-vous.",
+      en: "Pages should mention access by RER A, the prefecture and tram lines, hours, and a simple enquiry flow. Work is remote by default. We do not publish a Nanterre street address.",
+      zh: "页面建议写明RER A、省政府与电车到达方式、营业时间与咨询入口。默认远程协作，不公布楠泰尔街道地址。",
     },
     searches: {
       fr: [
@@ -668,14 +668,14 @@ export const cityPages: CityPage[] = [
       zh: "为科尔马与上莱茵省提供网站、本地SEO与远程跟进。工作室仍在欧贝维利耶。",
     },
     intro: {
-      fr: "Colmar a une demande réelle en création de site, plus faible que Strasbourg mais plus accessible. Le travail se fait à distance depuis Aubervilliers.",
-      en: "Colmar has real website demand, lower than Strasbourg but more reachable. Work is remote from Aubervilliers.",
-      zh: "科尔马有真实建站需求，低于斯特拉斯堡但更容易进入前列。工作从欧贝维利耶远程完成。",
+      fr: "Colmar mêle tourisme, négoce du vin et PME qui ont besoin d’un site clair, parfois bilingue. Le travail se fait à distance depuis Aubervilliers.",
+      en: "Colmar mixes tourism, wine trade and SMEs that need a clear site, sometimes bilingual. Work is remote from Aubervilliers.",
+      zh: "科尔马有旅游、酒业与需要清晰网站的中小企业，有时需要双语。工作从欧贝维利耶远程完成。",
     },
     localFocus: {
       fr: "À Colmar, beaucoup d’entreprises ont besoin d’un site clair, parfois bilingue, et d’une fiche Google tenue à jour. Nous ne prétendons pas avoir un bureau à Colmar. Nous livrons le site, la structure SEO et le suivi, en lien avec Strasbourg et Mulhouse.",
-      en: "In Colmar, many firms need a clear site, sometimes bilingual, and an up-to-date Google listing. We do not claim a Colmar office.",
-      zh: "科尔马许多企业需要清晰网站，有时双语，以及及时更新的Google商家。我们不宣称在科尔马设有办公室。",
+      en: "For a Colmar shop or office, we focus on services, hours, contact and honest directions, not a Colmar street listing. We do not claim a Colmar office.",
+      zh: "对科尔马商户或办公室，我们整理服务、营业时间、联系方式与真实到达说明，不公布科尔马街道地址。我们不宣称在科尔马设有办公室。",
     },
     searches: {
       fr: [
@@ -742,9 +742,9 @@ export const cityPages: CityPage[] = [
       zh: "为米卢斯提供网站、本地SEO与远程跟进，工作室在欧贝维利耶。",
     },
     intro: {
-      fr: "Mulhouse a une demande web réelle, distincte de Strasbourg. Le studio n’y est pas installé : brief, site et SEO se font à distance.",
-      en: "Mulhouse has real web demand, distinct from Strasbourg. The studio is not based there: brief, site and SEO are remote.",
-      zh: "米卢斯有真实网站需求，与斯特拉斯堡不同。工作室不在当地，需求、网站与SEO远程完成。",
+      fr: "Mulhouse s’appuie sur l’industrie, la logistique et des entreprises autour du tram, un marché distinct de Strasbourg. Le studio n’y est pas installé : brief, site et SEO se font à distance.",
+      en: "Mulhouse leans on industry, logistics and firms around the tram, a market distinct from Strasbourg. The studio is not based there: brief, site and SEO are remote.",
+      zh: "米卢斯以工业、物流与电车沿线企业为主，需求与斯特拉斯堡不同。工作室不在当地，需求、网站与SEO远程完成。",
     },
     localFocus: {
       fr: "À Mulhouse, un site utile montre l’activité, le contact et parfois une version bilingue. Nous livrons le site et le SEO local, puis nous relions la page à Colmar et Strasbourg. Aucune adresse mulhousienne n’est publiée.",

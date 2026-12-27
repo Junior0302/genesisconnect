@@ -90,7 +90,7 @@ export default function LocalSeoSection() {
         </div>
 
         <address className="mb-10 not-italic border border-[#FAF9F6]/10 bg-[#2A1C15]/40 px-6 py-5 text-center text-sm text-[#FAF9F6]/80 md:text-base">
-          <p className="font-serif text-lg text-[#FAF9F6]">Genesis Connect</p>
+          <p className="font-serif text-lg text-[#FAF9F6]">Genesis Connect Studio</p>
           <p className="mt-2">
             <TransitionLink
               href="/villes/aubervilliers"

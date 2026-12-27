@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Reveal from "@/components/ui/Reveal";
 import { Link } from "@/i18n/routing";
+import { getCityPage } from "@/lib/cityPages";
 import { getJournalCopy, journalPosts } from "@/lib/journalPosts";
 import { buildPageMetadata } from "@/lib/pageMetadata";
+import { businessPhone, businessPhoneHref } from "@/lib/seo";
+import { whatsappUrl } from "@/lib/socialLinks";
 
 const hubCopy = {
   fr: {
@@ -55,6 +58,26 @@ export default async function JournalHubPage({
           <p className="mt-6 max-w-3xl text-base leading-8 text-[#FAF9F6]/72 md:text-lg">
             {copy.lead}
           </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href={businessPhoneHref}
+              className="inline-flex min-h-11 items-center rounded-full border border-[#FAF9F6]/20 px-5 text-xs uppercase tracking-[0.18em]"
+            >
+              {businessPhone}
+            </a>
+            <a
+              href={whatsappUrl}
+              className="inline-flex min-h-11 items-center rounded-full border border-[#FAF9F6]/20 px-5 text-xs uppercase tracking-[0.18em]"
+            >
+              WhatsApp
+            </a>
+            <Link
+              href="/villes"
+              className="inline-flex min-h-11 items-center rounded-full border border-[#FAF9F6]/20 px-5 text-xs uppercase tracking-[0.18em]"
+            >
+              {locale === "en" ? "Cities" : locale === "zh" ? "城市" : "Villes"}
+            </Link>
+          </div>
         </Reveal>
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {journalPosts.map((post, index) => {
@@ -68,6 +91,21 @@ export default async function JournalHubPage({
                 <p className="text-xs uppercase tracking-[0.18em] text-[#D7B07A]">{post.date}</p>
                 <h2 className="mt-4 break-words font-serif text-2xl sm:text-3xl">{postCopy.title}</h2>
                 <p className="mt-4 text-sm leading-7 text-[#FAF9F6]/72">{postCopy.description}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {post.citySlugs.map((citySlug) => {
+                    const city = getCityPage(citySlug);
+                    if (!city) return null;
+                    return (
+                      <Link
+                        key={city.slug}
+                        href={`/villes/${city.slug}`}
+                        className="inline-flex min-h-11 items-center rounded-full border border-[#FAF9F6]/15 px-3 text-xs"
+                      >
+                        {city.name}
+                      </Link>
+                    );
+                  })}
+                </div>
                 <Link
                   href={`/journal/${post.slug}`}
                   className="mt-6 inline-flex min-h-11 items-center text-xs uppercase tracking-[0.18em]"

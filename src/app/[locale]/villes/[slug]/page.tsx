@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Reveal from "@/components/ui/Reveal";
 import { Link } from "@/i18n/routing";
 import { cityPages, citySlugs, getCityCopy, getCityPage } from "@/lib/cityPages";
+import { getCityLocalFaq } from "@/lib/cityLocalFaqs";
 import { journalPosts, getJournalCopy } from "@/lib/journalPosts";
 import { buildPageMetadata } from "@/lib/pageMetadata";
 import {
@@ -10,7 +11,6 @@ import {
   businessNap,
   businessPhone,
   businessPhoneHref,
-  companyTradeName,
   siteUrl,
   studioAddress,
 } from "@/lib/seo";
@@ -53,7 +53,7 @@ export default async function CityDetailPage({
     provider: {
       "@type": "ProfessionalService",
       "@id": `${siteUrl.replace(/\/+$/, "")}#local-business`,
-      name: companyTradeName,
+      name: businessNap.name,
       telephone: businessPhone,
       email: businessEmail,
       address: {
@@ -61,6 +61,7 @@ export default async function CityDetailPage({
         streetAddress: studioAddress.streetAddress,
         addressLocality: studioAddress.addressLocality,
         postalCode: studioAddress.postalCode,
+        addressRegion: studioAddress.addressRegion,
         addressCountry: studioAddress.addressCountry,
       },
       openingHoursSpecification: businessNap.openingHours.map((slot) => ({
@@ -124,51 +125,53 @@ export default async function CityDetailPage({
               "Création ou refonte de site, SEO local et suivi informatique. Le studio reste à Aubervilliers.",
             servicesCta: "Voir les services",
           };
-  const faqs =
-    locale === "en"
-      ? [
-          {
-            q: `Do you have an office in ${city.name}?`,
-            a: `The studio is at ${studioLocation}. We serve ${city.name} from Aubervilliers, without inventing a local street address.`,
-          },
-          {
-            q: `Can you create a website for a business in ${city.name}?`,
-            a: "Yes. We create or redesign showcase sites, then keep contact, hours and the Google listing aligned.",
-          },
-          {
-            q: "How can I reach you?",
-            a: `Call ${businessPhone}, write on WhatsApp, email ${businessEmail}, or use the contact form. Hours: ${hoursLabel}.`,
-          },
-        ]
-      : locale === "zh"
-        ? [
-            {
-              q: `你们在${city.name}有办公室吗？`,
-              a: `工作室位于${studioLocation}。我们从欧贝维利耶服务${city.name}，不虚构当地街道地址。`,
-            },
-            {
-              q: `可以为${city.name}的企业建站吗？`,
-              a: "可以。我们创建或改版展示网站，并保持联系方式、营业时间与Google商家一致。",
-            },
-            {
-              q: "如何联系你们？",
-              a: `电话 ${businessPhone}，WhatsApp，邮箱 ${businessEmail}，或使用联系表单。营业时间：${hoursLabel}。`,
-            },
-          ]
-        : [
-            {
-              q: `Avez-vous un bureau à ${city.name} ?`,
-              a: `Le studio est au ${studioLocation}. Nous intervenons à ${city.name} depuis Aubervilliers, sans inventer une adresse locale.`,
-            },
-            {
-              q: `Pouvez-vous créer un site internet pour une entreprise à ${city.name} ?`,
-              a: "Oui. Nous créons ou reprenons un site vitrine, puis nous alignons le contact, les horaires et la fiche Google.",
-            },
-            {
-              q: "Comment vous joindre ?",
-              a: `Par téléphone au ${businessPhone}, WhatsApp, e-mail ${businessEmail} ou formulaire. Horaires : ${hoursLabel}.`,
-            },
-          ];
+  const localFaq = getCityLocalFaq(city.slug, locale);
+  const officeAnswer =
+    city.slug === "aubervilliers"
+      ? locale === "en"
+        ? `Yes. The studio is at ${studioLocation}. This is the only published address.`
+        : locale === "zh"
+          ? `是。工作室位于${studioLocation}。这是唯一对外公布的地址。`
+          : `Oui. Le studio est au ${studioLocation}. C’est la seule adresse publiée.`
+      : locale === "en"
+        ? `The studio is at ${studioLocation}. We serve ${city.name} from Aubervilliers, without inventing a local street address.`
+        : locale === "zh"
+          ? `工作室位于${studioLocation}。我们从欧贝维利耶服务${city.name}，不虚构当地街道地址。`
+          : `Le studio est au ${studioLocation}. Nous intervenons à ${city.name} depuis Aubervilliers, sans inventer une adresse locale.`;
+  const faqs = [
+    {
+      q:
+        locale === "en"
+          ? `Do you have an office in ${city.name}?`
+          : locale === "zh"
+            ? `你们在${city.name}有办公室吗？`
+            : `Avez-vous un bureau à ${city.name} ?`,
+      a: officeAnswer,
+    },
+    localFaq ?? {
+      q:
+        locale === "en"
+          ? `Can you create a website for a business in ${city.name}?`
+          : locale === "zh"
+            ? `可以为${city.name}的企业建站吗？`
+            : `Pouvez-vous créer un site internet pour une entreprise à ${city.name} ?`,
+      a:
+        locale === "en"
+          ? "Yes. We create or redesign showcase sites, then keep contact, hours and the Google listing aligned."
+          : locale === "zh"
+            ? "可以。我们创建或改版展示网站，并保持联系方式、营业时间与Google商家一致。"
+            : "Oui. Nous créons ou reprenons un site vitrine, puis nous alignons le contact, les horaires et la fiche Google.",
+    },
+    {
+      q: locale === "en" ? "How can I reach you?" : locale === "zh" ? "如何联系你们？" : "Comment vous joindre ?",
+      a:
+        locale === "en"
+          ? `Call ${businessPhone}, write on WhatsApp, email ${businessEmail}, or use the contact form. Hours: ${hoursLabel}.`
+          : locale === "zh"
+            ? `电话 ${businessPhone}，WhatsApp，邮箱 ${businessEmail}，或使用联系表单。营业时间：${hoursLabel}。`
+            : `Par téléphone au ${businessPhone}, WhatsApp, e-mail ${businessEmail} ou formulaire. Horaires : ${hoursLabel}.`,
+    },
+  ];
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -212,7 +215,7 @@ export default async function CityDetailPage({
         </nav>
         <Reveal className="min-w-0 rounded-[28px] border border-[#FAF9F6]/10 bg-[#241710]/70 p-5 sm:rounded-[40px] sm:p-8 md:p-12">
           <p className="text-xs uppercase tracking-[0.2em] text-[#D7B07A]">
-            {city.slug === "paris" ? city.department : `${city.postalCode} · ${city.department}`}
+            {city.department}
           </p>
           <h1 className="mt-6 max-w-5xl break-words font-serif text-4xl leading-[1.05] sm:text-5xl md:text-7xl">
             {copy.title.split(" | ")[0]}
@@ -250,7 +253,7 @@ export default async function CityDetailPage({
               <a
                 href={instagramUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="mt-2 inline-flex min-h-11 items-center text-sm text-[#FAF9F6]/74"
               >
                 Instagram @genesisconnect_studio
@@ -273,7 +276,7 @@ export default async function CityDetailPage({
                 href="/contact"
                 className="inline-flex min-h-11 items-center rounded-full border border-[#FAF9F6]/20 px-5 text-xs uppercase tracking-[0.18em]"
               >
-                Contact
+                {locale === "en" ? "Contact" : locale === "zh" ? "联系" : "Contact"}
               </Link>
             </div>
           </Reveal>
@@ -324,7 +327,7 @@ export default async function CityDetailPage({
                 const postCopy = getJournalCopy(post, locale);
                 return (
                   <li key={post.slug}>
-                    <Link href={`/journal/${post.slug}`} className="font-serif text-xl hover:text-[#D7B07A]">
+                    <Link href={`/journal/${post.slug}`} className="inline-flex min-h-11 items-center font-serif text-xl hover:text-[#D7B07A]">
                       {postCopy.title}
                     </Link>
                     <p className="mt-2 text-sm leading-7 text-[#FAF9F6]/68">{postCopy.description}</p>
