@@ -20,25 +20,25 @@ export const journalPosts: JournalPost[] = [
       zh: "如何在巴黎选择网络代理并避免预算错配",
     },
     description: {
-      fr: "Volumes de recherche, prix médians et questions à poser avant de signer un devis de site internet à Paris.",
-      en: "Search demand, median prices and questions to ask before signing a Paris website quote.",
-      zh: "签约巴黎网站报价前，需要了解的搜索需求、中位价格与关键问题。",
+      fr: "Prix, questions à poser et points à vérifier avant de signer un devis de site internet à Paris.",
+      en: "Prices, questions to ask and checks to make before signing a Paris website quote.",
+      zh: "签约巴黎网站报价前，需要核对的价格、问题与要点。",
     },
     body: {
       fr: [
-        "À Paris, « agence web Paris » représente environ 390 recherches par mois. Le pack Maps apparaît souvent avant les sites. Une entreprise qui cherche un prestataire compare donc la fiche Google, les avis, puis la page d’offre.",
+        "À Paris, le pack Maps apparaît souvent avant les sites. Une entreprise qui cherche un prestataire compare donc la fiche Google, les avis, puis la page d’offre.",
         "Les prix publics ne racontent pas tous la même chose. Un site vitrine affiché tourne autour de 1 200 € en médiane. En agence, le prix facturé médian observé est plutôt 3 500 €, et 7 500 € pour un projet en Île-de-France. Un développement sur mesure monte beaucoup plus haut.",
         "Avant de signer, demandez ce qui est livré : pages, textes, SEO de départ, propriété du nom de domaine, maintenance. Un devis trop bas sans maintenance laisse souvent un site figé au bout d’un an.",
         "Genesis Connect Studio travaille depuis Aubervilliers pour des entreprises parisiennes. Le contact se fait par téléphone, WhatsApp ou formulaire, avec un budget projet clarifié dès le premier échange.",
       ],
       en: [
-        "In Paris, “agence web Paris” is about 390 searches a month. The Maps pack often appears first, so buyers compare the Google listing, reviews, then the offer page.",
+        "In Paris, the Maps pack often appears first, so buyers compare the Google listing, reviews, then the offer page.",
         "Public prices do not all describe the same market. Displayed showcase-site medians sit near €1,200. Agency billed medians are closer to €3,500, and €7,500 for an Île-de-France project.",
         "Before signing, ask what is delivered: pages, copy, starter SEO, domain ownership, maintenance.",
         "Genesis Connect Studio works from Aubervilliers for Paris businesses, by phone, WhatsApp or form.",
       ],
       zh: [
-        "在巴黎，“agence web Paris”每月约390次搜索。地图结果通常先出现，客户会先比较Google商家、评价，再看服务页。",
+        "在巴黎，地图结果通常先出现，客户会先比较Google商家、评价，再看服务页。",
         "公开标价并不相同。展示型网站中位标价约1200欧元，代理成交中位价更接近3500欧元，法兰西岛项目约7500欧元。",
         "签约前要问清交付内容：页面、文案、基础SEO、域名归属与维护。",
         "Genesis Connect Studio从欧贝维利耶服务巴黎企业，可通过电话、WhatsApp或表单联系。",
@@ -96,17 +96,17 @@ export const journalPosts: JournalPost[] = [
     },
     body: {
       fr: [
-        "« Maintenance informatique » représente environ 1 900 recherches par mois en France. En local, la requête devient « maintenance informatique Paris » ou le nom de la commune. Search Console du site Genesis a déjà montré « maintenance informatique pme », sans clic : la page doit donc répondre clairement.",
+        "En local, une PME cherche souvent une maintenance informatique avec le nom de sa commune. La page doit répondre clairement : postes, sauvegardes, messagerie et délais.",
         "Pour une PME, la maintenance utile couvre les postes, les mises à jour, les sauvegardes, la messagerie Microsoft 365 ou Google Workspace, et un délai de rappel. Le dépannage grand public, virus ou réparation de PC personnel, n’est pas le même métier.",
         "Depuis Aubervilliers, nous suivons des entreprises de Saint-Denis, La Courneuve, Bobigny et Paris nord. Le premier échange sert à lister le parc, les accès et les urgences.",
       ],
       en: [
-        "“Maintenance informatique” is about 1,900 searches a month in France. Locally, the query becomes the city name. The page must answer clearly.",
+        "Locally, an SME often looks for IT maintenance together with the town name. The page must answer clearly: computers, backups, email and response times.",
         "For an SME, useful maintenance covers computers, updates, backups, Microsoft 365 or Google Workspace, and a callback delay.",
         "From Aubervilliers, we support businesses in Saint-Denis, La Courneuve, Bobigny and north Paris.",
       ],
       zh: [
-        "“Maintenance informatique”在法国每月约1900次搜索。到了本地，查询会变成城市名。页面必须清楚回答。",
+        "到了本地，中小企业常把IT维护与城市名一起搜索。页面必须清楚回答：电脑、备份、邮箱与响应时间。",
         "对中小企业，有效维护包括电脑、更新、备份、Microsoft 365或Google Workspace，以及回电时限。",
         "我们从欧贝维利耶服务圣但尼、拉库尔讷沃、博比尼与巴黎北部企业。",
       ],
@@ -154,23 +154,23 @@ export const journalPosts: JournalPost[] = [
       zh: "在蒙特勒伊建站：客户真正搜索什么",
     },
     description: {
-      fr: "Montreuil a un volume mesurable sur la création de site. Voici comment une page locale doit y répondre.",
-      en: "Montreuil has measurable website-creation demand. Here is how a local page should answer it.",
-      zh: "蒙特勒伊的建站搜索量可测量。本地页面应如何回应。",
+      fr: "Ce qu’une page locale doit montrer aux clients de Montreuil qui cherchent un site internet.",
+      en: "What a local page should show Montreuil clients looking for a website.",
+      zh: "蒙特勒伊客户寻找网站时，本地页面应展示什么。",
     },
     body: {
       fr: [
-        "« Création site internet Montreuil » tourne autour de 50 recherches par mois. C’est moins que Paris, et c’est justement pour cela qu’une page dédiée peut remonter plus vite.",
+        "À Montreuil, une page dédiée peut parler du quartier, du métier et du contact, plus clairement qu’une page Paris trop large.",
         "Les clients de Montreuil cherchent souvent un prestataire de quartier : Bas-Montreuil, Croix-de-Chavaux, proximité de Paris 20. Le site doit montrer le métier, des preuves, et un contact immédiat.",
         "Nous relions la page Montreuil aux pages Paris, Pantin et au journal, pour que Google et les visiteurs comprennent la zone réelle d’intervention depuis Aubervilliers.",
       ],
       en: [
-        "“Création site internet Montreuil” is about 50 searches a month. That is less than Paris, which is why a dedicated page can rise faster.",
+        "In Montreuil, a dedicated page can speak about the neighbourhood, the trade and contact more clearly than a broad Paris page.",
         "Montreuil clients often look for a neighbourhood provider. The site should show the trade, proof, and immediate contact.",
         "We link the Montreuil page to Paris, Pantin and the journal so the real service area from Aubervilliers is clear.",
       ],
       zh: [
-        "“Création site internet Montreuil”每月约50次搜索。少于巴黎，因此独立页面可能更快上升。",
+        "在蒙特勒伊，独立页面可以更清楚地写街区、行业与联系方式，而不是套用过宽的巴黎页。",
         "蒙特勒伊客户常找街区服务商。网站应展示行业、证明与即时联系。",
         "我们将蒙特勒伊页连接到巴黎、庞坦与日志，说明从欧贝维利耶出发的真实服务范围。",
       ],
@@ -186,23 +186,23 @@ export const journalPosts: JournalPost[] = [
       zh: "斯特拉斯堡网站：真实需求，远程交付",
     },
     description: {
-      fr: "Strasbourg a un volume web élevé. Genesis Connect y intervient à distance depuis Aubervilliers, sans fausse adresse locale.",
-      en: "Strasbourg has high web demand. Genesis Connect serves it remotely from Aubervilliers, without a fake local address.",
-      zh: "斯特拉斯堡网站需求较高。Genesis Connect从欧贝维利耶远程服务，不虚构本地地址。",
+      fr: "Strasbourg a une vraie demande de sites internet. Genesis Connect y intervient à distance depuis Aubervilliers, sans fausse adresse locale.",
+      en: "Strasbourg has real website demand. Genesis Connect serves it remotely from Aubervilliers, without a fake local address.",
+      zh: "斯特拉斯堡有真实的建站需求。Genesis Connect从欧贝维利耶远程服务，不虚构本地地址。",
     },
     body: {
       fr: [
-        "« Création site internet Strasbourg » représente environ 880 recherches par mois, et « agence web Strasbourg » entre 500 et 1 300. C’est l’un des plus gros volumes hors Paris parmi les villes déjà citées sur le site.",
+        "À Strasbourg, les entreprises cherchent souvent un site vitrine, parfois bilingue, une fiche Google tenue à jour, et la reprise d’un ancien site.",
         "Le studio n’est pas à Strasbourg. Le travail se fait à distance : brief, maquette, mise en ligne, SEO. Une page Strasbourg honnête dit cela clairement, au lieu d’inventer un bureau alsacien.",
         "Les besoins fréquents : site vitrine, parfois bilingue, fiche Google, et reprise d’un ancien site. Colmar et Mulhouse suivent la même organisation à distance.",
       ],
       en: [
-        "“Création site internet Strasbourg” is about 880 searches a month. It is one of the strongest volumes outside Paris among cities already named on the site.",
+        "In Strasbourg, businesses often need a showcase site, sometimes bilingual, an up-to-date Google listing, and help taking over an old site.",
         "The studio is not in Strasbourg. Work is remote: brief, design, launch, SEO. An honest Strasbourg page says so, instead of inventing an Alsace office.",
         "Frequent needs: showcase site, sometimes bilingual, Google listing, and taking over an old site.",
       ],
       zh: [
-        "“Création site internet Strasbourg”每月约880次搜索，是网站已提及城市中巴黎以外较强的需求之一。",
+        "在斯特拉斯堡，企业常需要展示网站、有时双语、及时更新的Google商家，以及接手旧站。",
         "工作室不在斯特拉斯堡。工作远程完成：需求、设计、上线、SEO。诚实的斯特拉斯堡页面会写明这一点。",
         "常见需求：展示网站、有时双语、Google商家，以及接手旧站。",
       ],
