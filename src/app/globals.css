@@ -130,6 +130,11 @@ body {
   }
 }
 
+html[data-custom-cursor="on"],
+html[data-custom-cursor="on"] * {
+  cursor: none !important;
+}
+
 body[data-maintenance="true"] {
   cursor: auto;
 }
