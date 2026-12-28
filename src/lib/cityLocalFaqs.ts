@@ -121,9 +121,9 @@ export const cityLocalFaqs: Record<string, CityLocalFaq> = {
       zh: "斯特拉斯堡项目是否远程完成，且不设阿尔萨斯办公室？",
     },
     a: {
-      fr: "Oui. Le studio reste à Aubervilliers. Brief, site, SEO et suivi se font à distance, avec des points visio. Nous ne publions pas d’adresse à Strasbourg.",
-      en: "Yes. The studio stays in Aubervilliers. Brief, site, SEO and follow-up are remote, with video calls. We do not publish a Strasbourg street address.",
-      zh: "是。工作室仍在欧贝维利耶。需求、网站、SEO与跟进远程完成，并通过视频会议沟通。我们不公布斯特拉斯堡街道地址。",
+      fr: "Oui. Un bureau à Strasbourg est prévu, sans adresse publiée tant qu’il n’est pas ouvert. En attendant, le studio reste à Aubervilliers. Brief, site, SEO et suivi se font à distance, avec des points visio.",
+      en: "Yes. A Strasbourg office is planned, with no street address published until it opens. Until then, the studio stays in Aubervilliers. Brief, site, SEO and follow-up are remote, with video calls.",
+      zh: "是。斯特拉斯堡办公室即将设立，开业前不公布街道地址。在此之前，工作室仍在欧贝维利耶。需求、网站、SEO与跟进远程完成，并通过视频会议沟通。",
     },
   },
   bondy: {
@@ -244,6 +244,18 @@ export const cityLocalFaqs: Record<string, CityLocalFaq> = {
       fr: "Oui. Mulhouse a une demande distincte : le site montre l’activité locale, le contact et, si besoin, une version bilingue. Aucune adresse mulhousienne n’est publiée.",
       en: "Yes. Mulhouse has distinct demand: the site shows the local activity, contact details and, when needed, a bilingual version. No Mulhouse street address is published.",
       zh: "是。米卢斯需求不同：网站展示本地业务、联系方式，必要时提供双语版本。不公布米卢斯街道地址。",
+    },
+  },
+  lille: {
+    q: {
+      fr: "Un projet à Lille se fait-il à distance, en attendant le bureau prévu ?",
+      en: "Is a Lille project handled remotely, while the planned office is not yet open?",
+      zh: "里尔项目是否在办公室开业前远程完成？",
+    },
+    a: {
+      fr: "Oui. Un bureau à Lille est prévu, sans adresse publiée tant qu’il n’est pas ouvert. En attendant, le studio reste au 93300 Aubervilliers. Brief, site, SEO et suivi se font à distance, avec des points visio. Le contact publié reste 07 76 10 31 57, lundi–vendredi 09:00–17:00.",
+      en: "Yes. A Lille office is planned, with no street address published until it opens. Until then, the studio stays at 93300 Aubervilliers. Brief, site, SEO and follow-up are remote, with video calls. The published contact stays 07 76 10 31 57, Monday–Friday 09:00–17:00.",
+      zh: "是。里尔办公室即将设立，开业前不公布街道地址。在此之前，工作室仍在93300 Aubervilliers。需求、网站、SEO与跟进远程完成，并通过视频会议沟通。对外公布的联系方式仍是07 76 10 31 57，周一至周五09:00–17:00。",
     },
   },
 };

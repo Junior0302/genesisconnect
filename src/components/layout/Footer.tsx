@@ -38,6 +38,9 @@ export default function Footer() {
           <p className="text-xs font-light text-[#FAF9F6]/65 sm:text-sm">
             {t("based_in")}
           </p>
+          <p className="text-xs font-light text-[#FAF9F6]/65 sm:text-sm">
+            {t("offices")}
+          </p>
         </div>
 
         <div className="flex flex-col gap-2 sm:gap-3">

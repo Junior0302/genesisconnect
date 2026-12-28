@@ -13,6 +13,8 @@ import {
   helpEmail,
   siteName,
   studioAddress,
+  publicStudioLocation,
+  businessPhone,
 } from "@/lib/seo";
 
 type Locale = "fr" | "en" | "zh";
@@ -78,7 +80,7 @@ export default async function PrivacyPage({
       sections: [
         {
           title: "Responsable du traitement",
-          text: `${companyLegalName}, ${companyLegalForm.toLowerCase()}, nom commercial ${companyTradeName}, SIREN ${companySiren}, SIRET ${companySiret}, APE ${companyNaf}, ${studioAddress.streetAddress}, ${studioAddress.postalCode} ${studioAddress.addressLocality}. Contact : ${businessEmail}.`,
+          text: `${companyLegalName}, ${companyLegalForm.toLowerCase()}, nom commercial ${companyTradeName}, SIREN ${companySiren}, SIRET ${companySiret}, APE ${companyNaf}. Siège (création d'entreprise) : ${studioAddress.streetAddress}, ${studioAddress.postalCode} ${studioAddress.addressLocality}. Bureau (fiche Google) : ${publicStudioLocation}. Contact : ${businessEmail}, ${businessPhone}. Horaires : lundi–vendredi 09:00–17:00.`,
         },
         {
           title: "Données collectées",
@@ -121,7 +123,7 @@ export default async function PrivacyPage({
       sections: [
         {
           title: "Data controller",
-          text: `${companyLegalName}, sole proprietor, trade name ${companyTradeName}, SIREN ${companySiren}, SIRET ${companySiret}, APE ${companyNaf}, ${studioAddress.streetAddress}, ${studioAddress.postalCode} ${studioAddress.addressLocality}, France. Contact: ${businessEmail}.`,
+          text: `${companyLegalName}, sole proprietor, trade name ${companyTradeName}, SIREN ${companySiren}, SIRET ${companySiret}, APE ${companyNaf}. Registered office: ${studioAddress.streetAddress}, ${studioAddress.postalCode} ${studioAddress.addressLocality}, France. Office (Google listing): ${publicStudioLocation}. Contact: ${businessEmail}, ${businessPhone}. Hours: Monday–Friday 09:00–17:00.`,
         },
         {
           title: "Collected data",
@@ -163,7 +165,7 @@ export default async function PrivacyPage({
       sections: [
         {
           title: "数据处理负责人",
-          text: `${companyLegalName}，个体经营者，商号 ${companyTradeName}，SIREN ${companySiren}，SIRET ${companySiret}，APE ${companyNaf}，${studioAddress.streetAddress}, ${studioAddress.postalCode} ${studioAddress.addressLocality}, France。联系方式：${businessEmail}。`,
+          text: `${companyLegalName}，个体经营者，商号 ${companyTradeName}，SIREN ${companySiren}，SIRET ${companySiret}，APE ${companyNaf}。注册地址：${studioAddress.streetAddress}, ${studioAddress.postalCode} ${studioAddress.addressLocality}, France。办公室（Google商家）：${publicStudioLocation}。联系方式：${businessEmail}，${businessPhone}。营业时间：周一至周五 09:00–17:00。`,
         },
         {
           title: "收集的数据",

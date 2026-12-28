@@ -43,7 +43,7 @@ export const legalStudioAddress = `${studioAddress.streetAddress}, ${studioAddre
 
 /** NAP public aligné sur la fiche Google validée (adresse de rue non publiée). */
 export const businessNap = {
-  name: siteName,
+  name: companyTradeName,
   email: businessEmail,
   phone: businessPhone,
   phoneHref: businessPhoneHref,
