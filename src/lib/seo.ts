@@ -35,13 +35,18 @@ export const studioAddress = {
   longitude: 2.3668,
 };
 
-/** NAP unique (doit rester identique partout : site, schema, GBP) */
+/** Adresse publique de la fiche Google validée : rue masquée, code postal et ville visibles. */
+export const publicStudioLocation = `${studioAddress.postalCode} ${studioAddress.addressLocality}`;
+
+/** Adresse de création d'entreprise / registre, distincte du bureau publié sur Maps. */
+export const legalStudioAddress = `${studioAddress.streetAddress}, ${studioAddress.postalCode} ${studioAddress.addressLocality}`;
+
+/** NAP public aligné sur la fiche Google validée (adresse de rue non publiée). */
 export const businessNap = {
   name: siteName,
   email: businessEmail,
   phone: businessPhone,
   phoneHref: businessPhoneHref,
-  streetAddress: studioAddress.streetAddress,
   addressLocality: studioAddress.addressLocality,
   postalCode: studioAddress.postalCode,
   addressRegion: studioAddress.addressRegion,
@@ -53,7 +58,7 @@ export const businessNap = {
     {
       days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
       opens: "09:00",
-      closes: "19:00",
+      closes: "17:00",
     },
   ],
 } as const;

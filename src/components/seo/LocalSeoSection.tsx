@@ -9,7 +9,7 @@ import {
   businessPhone,
   businessPhoneHref,
   ileDeFranceCities,
-  studioAddress,
+  publicStudioLocation,
 } from "@/lib/seo";
 import { cityPages } from "@/lib/cityPages";
 
@@ -96,8 +96,7 @@ export default function LocalSeoSection() {
               href="/villes/aubervilliers"
               className="underline decoration-[#FAF9F6]/25 underline-offset-4 transition-colors hover:text-[#FAF9F6]"
             >
-              {studioAddress.streetAddress}, {studioAddress.postalCode}{" "}
-              {studioAddress.addressLocality}
+              {publicStudioLocation}
             </TransitionLink>
           </p>
           <p className="mt-2 text-[#FAF9F6]/70">{t("hours")}</p>

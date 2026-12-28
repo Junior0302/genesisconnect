@@ -67,17 +67,17 @@
     },
     "SeoSection": {
       "title": "Informatique, web et SEO local à Aubervilliers, en Île-de-France et en Alsace",
-      "text": "Genesis Connect accompagne entreprises, entrepreneurs, artisans, commerçants et associations : dépannage informatique, maintenance, cybersécurité, cloud, création de site internet, développement web, SEO local et AI Search Optimization.\n\nBasés à Aubervilliers, nous intervenons en Île-de-France et en Alsace (Strasbourg, Colmar, Mulhouse, Haguenau…) ainsi qu'à distance."
+      "text": "Genesis Connect accompagne entreprises, entrepreneurs, artisans, commerçants et associations : dépannage informatique, maintenance, cybersécurité, cloud, création de site internet, développement web, SEO local et AI Search Optimization.\n\nLe bureau actuel est à Aubervilliers, adresse publiée sur la fiche Google : 93300 Aubervilliers. Nous intervenons déjà en Île-de-France et en Alsace. D’autres bureaux sont prévus, notamment à Strasbourg et à Lille, pour être plus proches des entreprises et plus visibles localement."
     },
     "LocalSeo": {
       "eyebrow": "SEO local & zones d'intervention",
       "title": "Aubervilliers, Île-de-France et Alsace",
-      "text": "NAP cohérent, contenu local et données structurées pour renforcer votre visibilité Google Maps, SEO local et citations dans les moteurs IA.",
+      "text": "La fiche Google validée publie 93300 Aubervilliers, sans rue. C’est l’adresse du bureau. L’adresse de création d’entreprise, 12 rue Henri Murger, reste dans les mentions légales. D’autres bureaux arrivent, dont Strasbourg et Lille. Téléphone 07 76 10 31 57, lundi–vendredi 09:00–17:00.",
       "idfTitle": "Île-de-France",
       "idfText": "Accompagnement digital et informatique pour Paris et la petite/grande couronne : sites, SEO local, maintenance et cybersécurité.",
       "alsaceTitle": "Alsace / Grand Est",
       "alsaceText": "Intervention et suivi pour Strasbourg et l'Alsace : création de site, référencement local, support IT et transformation numérique.",
-      "hours": "Lundi–vendredi 09:00–19:00",
+      "hours": "Lundi–vendredi 09:00–17:00",
       "ctaCities": "Villes",
       "ctaJournal": "Journal",
       "faqTitle": "Questions fréquentes (SEO & local)",
@@ -86,7 +86,7 @@
       "faqs": {
         "0": {
           "q": "Intervenez-vous en Alsace et en Île-de-France ?",
-          "a": "Oui. Notre studio est à Aubervilliers (12 rue Henri Murger, 93300). Nous couvrons l'Île-de-France et l'Alsace (Strasbourg, Schiltigheim, Illkirch, Colmar, Mulhouse, Haguenau…) avec un suivi à distance quand c'est pertinent."
+          "a": "Oui. Le bureau actuel est à Aubervilliers, adresse de la fiche Google validée : 93300 Aubervilliers. Nous couvrons l’Île-de-France et l’Alsace. D’autres bureaux sont prévus, notamment à Strasbourg et à Lille. L’adresse de création d’entreprise, 12 rue Henri Murger, figure dans les mentions légales."
         },
         "1": {
           "q": "Proposez-vous du SEO local Paris et Strasbourg ?",
@@ -142,7 +142,8 @@
       "mailLabel": "Adresse directe",
       "mailPreview": "contact@genesisconnectstudio.com",
       "phoneLabel": "Téléphone",
-      "hours": "Lundi–vendredi 09:00–19:00",
+      "hours": "Lundi–vendredi 09:00–17:00",
+      "offices": "Bureau actuel : 93300 Aubervilliers, adresse de la fiche Google. D’autres bureaux arrivent, notamment à Strasbourg et à Lille.",
       "cities": "Villes",
       "journal": "Journal"
     },
@@ -366,7 +367,7 @@
       "Publisher": {
         "title": "01. Éditeur du Site",
         "text1": "Le site <strong>Genesis Connect</strong> est édité par :",
-        "text2": "<strong>Tamba Niaty Junior</strong><br></br>Entrepreneur individuel<br></br>Nom commercial : Genesis Connect Studio<br></br>Siège : 12 rue Henri Murger, 93300 Aubervilliers<br></br>SIREN : 132 459 421<br></br>SIRET : 132 459 421 00013<br></br>Immatriculé au RNE le 12/11/2026<br></br>Code APE : 6201Z — Programmation informatique<br></br>Activité principale : conseil en informatique",
+        "text2": "<strong>Tamba Niaty Junior</strong><br></br>Entrepreneur individuel<br></br>Nom commercial : Genesis Connect Studio<br></br>Siège (création d'entreprise) : 12 rue Henri Murger, 93300 Aubervilliers<br></br>Bureau (fiche Google) : 93300 Aubervilliers<br></br>SIREN : 132 459 421<br></br>SIRET : 132 459 421 00013<br></br>Immatriculé au RNE le 12/11/2026<br></br>Code APE : 6201Z — Programmation informatique<br></br>Activité principale : conseil en informatique",
         "text3": "<strong>Directeur de la publication :</strong> Tamba Niaty Junior<br></br><strong>Contact :</strong> contact@genesisconnectstudio.com"
       },
       "Hosting": {
@@ -430,7 +431,7 @@
     "cookies": "Cookies",
     "location": "Localisation",
     "based_in": "Basé en France. Opère dans le monde entier.",
-    "hours": "Lundi–vendredi 09:00–19:00",
+    "hours": "Lundi–vendredi 09:00–17:00",
     "contact": "Contact",
     "connect": "Suivez-nous",
     "legal": "Mentions légales",

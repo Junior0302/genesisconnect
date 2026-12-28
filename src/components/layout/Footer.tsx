@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { businessEmail, businessPhone, businessPhoneHref, studioAddress } from "@/lib/seo";
+import { businessEmail, businessPhone, businessPhoneHref, publicStudioLocation } from "@/lib/seo";
 import { socialLinks } from "@/lib/socialLinks";
 import TransitionLink from "../ui/TransitionLink";
 import SoundToggle from "../ui/SoundToggle";
@@ -30,9 +30,7 @@ export default function Footer() {
             href="/villes/aubervilliers"
             className="font-serif text-base leading-snug transition-colors hover:text-[#D4AF37] sm:text-lg md:text-xl"
           >
-            {studioAddress.streetAddress},
-            <br />
-            {studioAddress.postalCode} {studioAddress.addressLocality}
+            {publicStudioLocation}
           </TransitionLink>
           <p className="text-xs font-light text-[#FAF9F6]/65 sm:text-sm">
             {t("hours")}

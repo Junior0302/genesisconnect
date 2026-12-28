@@ -377,9 +377,9 @@ export const cityPages: CityPage[] = [
       zh: "斯特拉斯堡与欧洲都会区需要清晰网站，有时需要双语。工作室仍在欧贝维利耶，以远程和视频会议协作。",
     },
     localFocus: {
-      fr: "À Strasbourg, beaucoup d’entreprises ont besoin d’un site clair, parfois bilingue français-allemand, et d’un SEO local sur l’Eurométropole. Nous ne prétendons pas avoir un bureau strasbourgeois. Nous livrons le site, la structure SEO et le suivi. Schiltigheim, Illkirch-Graffenstaden et Haguenau font partie de la même zone de travail à distance.",
-      en: "In Strasbourg, many firms need a clear site, sometimes French-German, and local SEO across the Eurometropolis. We do not claim a Strasbourg office. We deliver the site, SEO structure and follow-up.",
-      zh: "斯特拉斯堡许多企业需要清晰网站，有时需法德双语，以及欧洲都会区本地SEO。我们不宣称在斯特拉斯堡设有办公室。",
+      fr: "À Strasbourg, beaucoup d’entreprises ont besoin d’un site clair, parfois bilingue français-allemand, et d’un SEO local sur l’Eurométropole. Un bureau à Strasbourg est prévu, sans adresse publiée tant qu’il n’est pas ouvert. En attendant, le studio reste à Aubervilliers. Nous livrons le site, la structure SEO et le suivi. Schiltigheim, Illkirch-Graffenstaden et Haguenau font partie de la même zone de travail.",
+      en: "In Strasbourg, many firms need a clear site, sometimes French-German, and local SEO across the Eurometropolis. A Strasbourg office is planned; no street address is published until it opens. Until then, the studio stays in Aubervilliers. We deliver the site, SEO structure and follow-up.",
+      zh: "斯特拉斯堡许多企业需要清晰网站，有时需法德双语，以及欧洲都会区本地SEO。斯特拉斯堡办公室即将设立，开业前不公布街道地址。在此之前，工作室仍在欧贝维利耶。",
     },
     searches: {
       fr: [

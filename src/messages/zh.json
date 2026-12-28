@@ -67,17 +67,17 @@
     },
     "SeoSection": {
       "title": "欧贝维利耶、法兰西岛与阿尔萨斯的 IT、网站与本地 SEO",
-      "text": "Genesis Connect 为企业与协会提供 IT 支持、网络安全、云、网站建设、Web 开发、本地 SEO 与 AI Search Optimization。\n\n位于欧贝维利耶（Aubervilliers），服务法兰西岛与阿尔萨斯（斯特拉斯堡、科尔马、米卢斯、阿格诺等），并支持远程协作。"
+      "text": "Genesis Connect 为企业与协会提供 IT 支持、网络安全、云、网站建设、Web 开发、本地 SEO 与 AI Search Optimization。\n\n当前办公室位于欧贝维利耶，与 Google 商家一致：93300 Aubervilliers。我们已服务法兰西岛与阿尔萨斯。更多办公室即将设立，包括斯特拉斯堡与里尔，以便更接近当地企业。"
     },
     "LocalSeo": {
       "eyebrow": "本地 SEO 与服务区域",
       "title": "欧贝维利耶、法兰西岛与阿尔萨斯",
-      "text": "统一 NAP、本地内容与结构化数据，强化 Google Maps、本地 SEO 与 AI 搜索引用。",
+      "text": "已验证的 Google 商家页公布 93300 Aubervilliers，不含街道。这是办公室地址。企业注册地址 12 rue Henri Murger 保留在法律声明中。更多办公室即将设立，包括斯特拉斯堡与里尔。电话 07 76 10 31 57，周一至周五 09:00–17:00。",
       "idfTitle": "法兰西岛",
       "idfText": "为巴黎及周边提供数字与 IT 支持：网站、本地 SEO、维护与网络安全。",
       "alsaceTitle": "阿尔萨斯 / 大东部",
       "alsaceText": "覆盖斯特拉斯堡与阿尔萨斯：网站建设、本地 SEO、IT 支持与数字化转型。",
-      "hours": "周一至周五 09:00–19:00",
+      "hours": "周一至周五 09:00–17:00",
       "ctaCities": "城市",
       "ctaJournal": "日志",
       "faqTitle": "常见问题（SEO 与本地）",
@@ -86,7 +86,7 @@
       "faqs": {
         "0": {
           "q": "是否覆盖阿尔萨斯与法兰西岛？",
-          "a": "是。工作室位于欧贝维利耶（12 rue Henri Murger, 93300）。我们覆盖法兰西岛与阿尔萨斯，并在合适时提供远程支持。"
+          "a": "是。当前办公室位于欧贝维利耶，与已验证的 Google 商家地址一致：93300 Aubervilliers。我们覆盖法兰西岛与阿尔萨斯。更多办公室即将设立，包括斯特拉斯堡与里尔。企业注册地址 12 rue Henri Murger 见法律声明。"
         },
         "1": {
           "q": "是否提供巴黎与斯特拉斯堡本地 SEO？",
@@ -142,7 +142,8 @@
       "mailLabel": "直接邮箱",
       "mailPreview": "contact@genesisconnectstudio.com",
       "phoneLabel": "电话",
-      "hours": "周一至周五 09:00–19:00",
+      "hours": "周一至周五 09:00–17:00",
+      "offices": "当前办公室：93300 Aubervilliers，与 Google 商家地址一致。更多办公室即将设立，包括斯特拉斯堡与里尔。",
       "cities": "城市",
       "journal": "日志"
     },
@@ -366,7 +367,7 @@
       "Publisher": {
         "title": "01. 网站发布者",
         "text1": "<strong>Genesis Connect</strong> 网站发布者为：",
-        "text2": "<strong>Tamba Niaty Junior</strong><br></br>个体经营者（entrepreneur individuel）<br></br>商号：Genesis Connect Studio<br></br>注册地址：12 rue Henri Murger, 93300 Aubervilliers, France<br></br>SIREN：132 459 421<br></br>SIRET：132 459 421 00013<br></br>于 2026 年 11 月 12 日登记于法国国家企业登记册（RNE）<br></br>APE 代码：6201Z — 计算机编程<br></br>主营业务：信息技术咨询",
+        "text2": "<strong>Tamba Niaty Junior</strong><br></br>个体经营者（entrepreneur individuel）<br></br>商号：Genesis Connect Studio<br></br>注册地址（企业设立）：12 rue Henri Murger, 93300 Aubervilliers, France<br></br>办公室（Google 商家）：93300 Aubervilliers, France<br></br>SIREN：132 459 421<br></br>SIRET：132 459 421 00013<br></br>于 2026 年 11 月 12 日登记于法国国家企业登记册（RNE）<br></br>APE 代码：6201Z — 计算机编程<br></br>主营业务：信息技术咨询",
         "text3": "<strong>出版总监：</strong> Tamba Niaty Junior<br></br><strong>联系方式：</strong> contact@genesisconnectstudio.com"
       },
       "Hosting": {
@@ -430,7 +431,7 @@
     "cookies": "Cookies",
     "location": "位置",
     "based_in": "总部位于法国。服务全球。",
-    "hours": "周一至周五 09:00–19:00",
+    "hours": "周一至周五 09:00–17:00",
     "contact": "联系",
     "connect": "连接",
     "legal": "法律信息",

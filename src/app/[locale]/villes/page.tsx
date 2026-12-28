@@ -13,7 +13,7 @@ const hubCopy = {
       "Pages locales Genesis Connect Studio : Aubervilliers, Paris, 93, Vincennes, Boulogne, Nanterre, Créteil, Strasbourg, Colmar et Mulhouse.",
     eyebrow: "Zones",
     heading: "Villes où nous intervenons",
-    lead: "Chaque page décrit une zone réelle, depuis le studio d’Aubervilliers. Les communes du 93 sont souvent plus simples à suivre depuis le studio que Paris.",
+    lead: "Chaque page décrit une zone réelle, depuis le bureau d’Aubervilliers publié sur Google. D’autres bureaux sont prévus, notamment à Strasbourg et à Lille. Aucune adresse de rue n’est inventée pour ces villes.",
   },
   en: {
     title: "Service cities | Genesis Connect Studio",
@@ -21,7 +21,7 @@ const hubCopy = {
       "Local Genesis Connect Studio pages: Aubervilliers, Paris, Seine-Saint-Denis, Vincennes, Boulogne, Nanterre, Créteil, Strasbourg, Colmar and Mulhouse.",
     eyebrow: "Areas",
     heading: "Cities we serve",
-    lead: "Each page describes a real service area from the Aubervilliers studio. Towns in the 93 are often simpler to follow from the studio than Paris.",
+    lead: "Each page describes a real service area from the Aubervilliers office published on Google. More offices are planned, including Strasbourg and Lille. No street address is invented for those cities.",
   },
   zh: {
     title: "服务城市 | Genesis Connect Studio",
@@ -29,7 +29,7 @@ const hubCopy = {
       "Genesis Connect Studio本地页面：欧贝维利耶、巴黎、93省、万塞讷、布洛涅、楠泰尔、克雷泰伊、斯特拉斯堡、科尔马与米卢斯。",
     eyebrow: "区域",
     heading: "我们服务的城市",
-    lead: "每个页面说明从欧贝维利耶工作室出发的真实服务范围。93省城市通常比巴黎更容易讲清楚。",
+    lead: "每个页面说明从 Google 公布的欧贝维利耶办公室出发的真实服务范围。更多办公室即将设立，包括斯特拉斯堡与里尔。这些城市不会虚构街道地址。",
   },
 } as const;
 
